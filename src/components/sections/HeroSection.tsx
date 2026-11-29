@@ -123,21 +123,42 @@ export function HeroSection({ profile }: HeroSectionProps) {
               className="absolute inset-0 rotate-3 rounded-3xl border border-white/90 bg-gradient-to-br from-indigo-100/65 via-white/55 to-violet-100/65 shadow-[var(--shadow-glass)]"
             />
 
-            {/* Upright Crisp Portrait Glass Card */}
+            {/* Upright Crisp Portrait Glass Card (Transparent Cutout on Luminous Stage) */}
             <div className="glass-card relative h-full w-full overflow-hidden rounded-3xl p-2.5">
-              <div className="relative h-full w-full overflow-hidden rounded-[18px] bg-gradient-to-b from-slate-50 to-indigo-50/40">
+              <div className="relative h-full w-full overflow-hidden rounded-[20px] bg-gradient-to-br from-[#EEF2FF] via-[#F8FAFC] to-[#EDE9FE]">
+                {/* Soft Luminous Halo Behind Subject */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute top-8 left-1/2 h-56 w-56 -translate-x-1/2 rounded-full bg-white/90 blur-2xl"
+                />
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -bottom-8 -right-8 h-48 w-48 rounded-full bg-indigo-200/50 blur-2xl"
+                />
+                {/* Subtle Analytical Coordinate Grid Accent */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 opacity-[0.22]"
+                  style={{
+                    backgroundImage:
+                      "linear-gradient(to right, #cbd5e1 1px, transparent 1px), linear-gradient(to bottom, #cbd5e1 1px, transparent 1px)",
+                    backgroundSize: "28px 28px",
+                  }}
+                />
+
                 <Image
-                  src="/images/rohman-portrait.jpg"
+                  src="/images/rohman-portrait.webp"
                   alt="Mohamad Nur Rohman — Mathematics Universitas Sebelas Maret, Google Student Ambassador, Head of Division Novo Club"
                   fill
                   priority
                   sizes="(max-width: 768px) 340px, 380px"
-                  className="object-cover object-top"
+                  className="object-contain object-bottom pt-3 drop-shadow-[0_14px_24px_rgba(15,23,42,0.12)]"
                 />
-                {/* Subtle bottom ambient fade for badge contrast */}
+
+                {/* Soft bottom glassblend */}
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-slate-900/20 via-transparent to-transparent"
+                  className="pointer-events-none absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-indigo-950/10 via-transparent to-transparent"
                 />
               </div>
             </div>

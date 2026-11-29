@@ -73,16 +73,16 @@ export function CaseStudiesSection({
   return (
     <section
       id="work"
-      className="scroll-mt-28 border-y border-white/70 bg-[var(--bg-section-alt)] py-14 sm:py-20"
+      className="aurora-band scroll-mt-28 border-y border-white/75 py-14 sm:py-20"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         {/* Header + Link to GitHub Lab */}
         <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div className="max-w-2xl">
-            <p className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-indigo-500">
+            <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-indigo-600">
               {t("KARYA & STUDI KASUS", "FEATURED WORK")}
             </p>
-            <h2 className="mt-2 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+            <h2 className="mt-2 text-2xl font-semibold tracking-[-0.025em] text-slate-950 sm:text-3xl">
               {t(
                 "Studi Kasus Terpilih & Proyek Kolaboratif",
                 "Selected Case Studies & Collaborative Projects"
@@ -98,9 +98,9 @@ export function CaseStudiesSection({
 
           <a
             href="#codelab"
-            className="inline-flex items-center gap-1.5 self-start rounded-full border border-slate-200 bg-white px-4 py-2 text-xs font-semibold text-slate-700 transition-colors hover:bg-slate-50 hover:text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 sm:self-auto"
+            className="inline-flex items-center gap-1.5 self-start rounded-full border border-indigo-100 bg-white/85 px-4 py-2 text-xs font-medium text-slate-800 shadow-2xs transition-colors hover:bg-white hover:text-indigo-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 sm:self-auto"
           >
-            <Code2 className="h-3.5 w-3.5 text-indigo-500" aria-hidden="true" />
+            <Code2 className="h-3.5 w-3.5 text-indigo-600" aria-hidden="true" />
             <span>{t("Buka GitHub Lab", "GitHub Code Lab")}</span>
             <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
           </a>
@@ -122,10 +122,10 @@ export function CaseStudiesSection({
                 type="button"
                 onClick={() => setSelectedPillar(option)}
                 aria-pressed={isActive}
-                className={`min-h-9 cursor-pointer rounded-full px-4 py-1.5 text-xs font-semibold transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 ${
+                className={`min-h-9 cursor-pointer rounded-full px-4 py-1.5 text-xs font-medium transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 ${
                   isActive
-                    ? "bg-[#0B0F19] text-white shadow-xs"
-                    : "border border-slate-200/90 bg-white/80 text-slate-600 hover:bg-white hover:text-slate-900"
+                    ? "btn-aurora text-white"
+                    : "border border-indigo-100/90 bg-white/80 text-slate-600 hover:bg-white hover:text-slate-900"
                 }`}
               >
                 {label}

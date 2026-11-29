@@ -42,18 +42,18 @@ export function LeadershipVoiceSection({
   return (
     <section
       id="leadership"
-      className="scroll-mt-28 border-y border-white/70 bg-[var(--bg-section-alt)] py-14 sm:py-20"
+      className="aurora-band scroll-mt-28 border-y border-white/75 py-14 sm:py-20"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         {/* Section Heading */}
         <div className="max-w-3xl">
-          <p className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-indigo-500">
+          <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-indigo-600">
             {t(
               "KEPEMIMPINAN, SUARA PUBLIK & KREDENSIAL",
               "LEADERSHIP, PUBLIC VOICE & CREDENTIALS"
             )}
           </p>
-          <h2 className="mt-2 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+          <h2 className="mt-2 text-2xl font-semibold tracking-[-0.025em] text-slate-950 sm:text-3xl">
             {t(
               "Rekam Jejak Kepemimpinan, Jurnalisme Riset & Sertifikasi Terverifikasi",
               "Leadership Track Record, Public Storytelling & Verified Licenses"
@@ -73,10 +73,10 @@ export function LeadershipVoiceSection({
           <div className="lg:col-span-7">
             <div className="mb-4 flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-violet-100/80 text-violet-700">
+                <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-500 to-violet-600 text-white shadow-2xs">
                   <Briefcase className="h-4 w-4" aria-hidden="true" />
                 </span>
-                <h3 className="text-base font-bold text-slate-900 sm:text-lg">
+                <h3 className="text-base font-semibold text-slate-950 sm:text-lg">
                   {t("Kepemimpinan & Kolaborasi Utama", "Selected Leadership & Impact")}
                 </h3>
               </div>
@@ -95,10 +95,10 @@ export function LeadershipVoiceSection({
                   >
                     <div className="flex flex-wrap items-start justify-between gap-2">
                       <div>
-                        <h4 className="text-base font-bold text-slate-900 sm:text-lg">
+                        <h4 className="text-base font-semibold text-slate-950 sm:text-lg">
                           {pick(exp.role)}
                         </h4>
-                        <p className="text-xs font-semibold text-indigo-600 sm:text-sm">
+                        <p className="text-xs font-medium text-indigo-600 sm:text-sm">
                           {exp.organization}
                         </p>
                       </div>

@@ -1,27 +1,38 @@
 @import "tailwindcss";
 
 /* ============================================================================
- * DESIGN.md — Luminous Soft-Glassmorphism & Analytical Clarity Design Tokens
+ * Luminous Aurora Glass & Modern Swiss Fintech Design Tokens
  * ============================================================================ */
 :root {
-  /* A. Canvas & Ambient Mesh */
-  --bg-canvas: #f4f6fc;
-  --bg-section-alt: rgba(255, 255, 255, 0.45);
-  --glow-indigo: #e0e7ff;
-  --glow-violet: #ede9fe;
-  --glow-sky: #e0f2fe;
+  /* A. Luminous Aurora Mesh Tokens */
+  --bg-canvas: #eef2ff;
+  --bg-section-alt: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.56) 0%,
+    rgba(238, 242, 255, 0.44) 50%,
+    rgba(245, 243, 255, 0.54) 100%
+  );
+  --glow-indigo: #c7d2fe;
+  --glow-violet: #ddd6fe;
+  --glow-sky: #bae6fd;
 
   /* B. Typography & Brand Accents */
   --text-primary: #0f172a;
   --text-secondary: #475569;
   --text-muted: #64748b;
-  --overline-accent: #6366f1;
-  --brand-gradient: linear-gradient(90deg, #6366f1 0%, #8b5cf6 55%, #60a5fa 100%);
+  --overline-accent: #4f46e5;
+  --brand-gradient: linear-gradient(
+    95deg,
+    #3730a3 0%,
+    #4f46e5 32%,
+    #7c3aed 68%,
+    #0284c7 100%
+  );
 
   /* C. Interactive Pills & Status */
-  --cta-primary: #0b0f19;
-  --cta-primary-hover: #1e293b;
-  --pill-border: #e2e8f0;
+  --cta-primary: #1e1b4b;
+  --cta-primary-hover: #312e81;
+  --pill-border: #dbe4f3;
   --pill-hover: #f8fafc;
   --availability-dot: #10b981;
 
@@ -35,11 +46,13 @@
   --pillar-team-bg: #ecfeff;
   --pillar-team-fg: #0891b2;
 
-  /* E. Soft Ambient Glass Shadow */
-  --shadow-glass: 0 12px 36px -12px rgba(99, 102, 241, 0.09),
-    0 4px 14px -4px rgba(15, 23, 42, 0.04);
-  --shadow-glass-hover: 0 18px 42px -12px rgba(99, 102, 241, 0.15),
-    0 6px 18px -4px rgba(15, 23, 42, 0.06);
+  /* E. Luminous Indigo-Violet Glass Shadows */
+  --shadow-glass: 0 16px 40px -14px rgba(79, 70, 229, 0.14),
+    0 4px 16px -4px rgba(15, 23, 42, 0.05),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.9);
+  --shadow-glass-hover: 0 22px 48px -12px rgba(79, 70, 229, 0.22),
+    0 8px 20px -6px rgba(124, 58, 237, 0.09),
+    inset 0 1px 0 0 #ffffff;
 }
 
 @theme inline {
@@ -52,7 +65,8 @@
   --color-cta-hover: var(--cta-primary-hover);
   --color-availability: var(--availability-dot);
 
-  --font-sans: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-outfit), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
 }
 
@@ -60,21 +74,54 @@ body {
   background-color: var(--bg-canvas);
   color: var(--text-primary);
   font-family: var(--font-sans);
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
 }
 
-/* Soft Glassmorphism Surface Utilities (DESIGN.md Section 2B & Section 4) */
+/* Modern Swiss Fintech Display Headings (Sleek, Lean, Authoritative) */
+h1,
+h2,
+h3,
+h4,
+.font-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.025em;
+}
+
+/* Luminous Multi-Stop Aurora Mesh Canvas */
+.aurora-canvas {
+  background-color: #f1f4fd;
+  background-image:
+    radial-gradient(at 88% 6%, rgba(99, 102, 241, 0.22) 0px, transparent 48%),
+    radial-gradient(at 12% 14%, rgba(14, 165, 233, 0.16) 0px, transparent 46%),
+    radial-gradient(at 78% 42%, rgba(139, 92, 246, 0.17) 0px, transparent 52%),
+    radial-gradient(at 16% 68%, rgba(56, 189, 248, 0.15) 0px, transparent 50%),
+    radial-gradient(at 82% 88%, rgba(99, 102, 241, 0.18) 0px, transparent 52%),
+    linear-gradient(180deg, #f5f7ff 0%, #eef2ff 45%, #f3f0ff 75%, #f0f7ff 100%);
+}
+
+.aurora-band {
+  background-image: var(--bg-section-alt);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* Luminous Frosted Glass Surfaces */
 .glass-card {
-  background-color: rgba(255, 255, 255, 0.75);
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.84) 0%,
+    rgba(255, 255, 255, 0.68) 100%
+  );
   backdrop-filter: blur(24px);
   -webkit-backdrop-filter: blur(24px);
-  border: 1px solid rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.92);
   box-shadow: var(--shadow-glass);
 }
 
 .glass-card-interactive {
-  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 200ms cubic-bezier(0.22, 1, 0.36, 1),
-    border-color 200ms ease;
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 220ms ease;
 }
 
 .glass-card-interactive:hover {
@@ -84,7 +131,11 @@ body {
 }
 
 .glass-card-elevated {
-  background-color: rgba(255, 255, 255, 0.9);
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.95) 0%,
+    rgba(248, 250, 255, 0.88) 100%
+  );
   backdrop-filter: blur(32px);
   -webkit-backdrop-filter: blur(32px);
   border: 1px solid #ffffff;
@@ -94,10 +145,32 @@ body {
 .glass-inner-stage {
   background-image: linear-gradient(
     135deg,
-    rgba(238, 242, 255, 0.85) 0%,
-    rgba(248, 250, 252, 0.95) 50%,
-    rgba(250, 245, 255, 0.75) 100%
+    rgba(224, 231, 255, 0.72) 0%,
+    rgba(248, 250, 252, 0.92) 50%,
+    rgba(237, 233, 254, 0.78) 100%
   );
+}
+
+/* Executive Aurora CTA Pill */
+.btn-aurora {
+  background-image: linear-gradient(
+    135deg,
+    #1e1b4b 0%,
+    #3730a3 50%,
+    #4f46e5 100%
+  );
+  color: #ffffff;
+  box-shadow: 0 10px 24px -8px rgba(67, 56, 202, 0.48),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.22);
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 200ms ease,
+    filter 200ms ease;
+}
+
+.btn-aurora:hover {
+  filter: brightness(1.08);
+  box-shadow: 0 14px 28px -8px rgba(79, 70, 229, 0.58),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.3);
 }
 
 .text-brand-gradient {
@@ -107,7 +180,7 @@ body {
   color: transparent;
 }
 
-/* Accessibility: Respect Reduced Motion (DESIGN.md Section 7) */
+/* Accessibility: Respect Reduced Motion */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -132,8 +205,11 @@ body {
 
 @media print {
   html,
-  body {
+  body,
+  .aurora-canvas,
+  .aurora-band {
     background: #ffffff !important;
+    background-image: none !important;
     color: #000000 !important;
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
@@ -143,6 +219,7 @@ body {
   .glass-card-elevated,
   .glass-inner-stage {
     background: #ffffff !important;
+    background-image: none !important;
     backdrop-filter: none !important;
     -webkit-backdrop-filter: none !important;
     box-shadow: none !important;

@@ -56,10 +56,10 @@ export function GitHubLabSection({ repos, githubUrl }: GitHubLabSectionProps) {
       {/* Header */}
       <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div className="max-w-2xl">
-          <p className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-indigo-500">
+          <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-indigo-600">
             {t("LABORATORIUM KODE TERBUKA", "OPEN CODE & DATA LAB")}
           </p>
-          <h2 className="mt-2 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+          <h2 className="mt-2 text-2xl font-semibold tracking-[-0.025em] text-slate-950 sm:text-3xl">
             {t(
               "Eksperimen Komputasi & Repositori GitHub Otomatis",
               "Live Repositories & Computational Notebooks"
@@ -77,7 +77,7 @@ export function GitHubLabSection({ repos, githubUrl }: GitHubLabSectionProps) {
           href={githubUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-1.5 self-start rounded-full border border-slate-200 bg-white px-4 py-2 text-xs font-semibold text-slate-800 transition-colors hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 sm:self-auto"
+          className="inline-flex items-center gap-1.5 self-start rounded-full border border-indigo-100 bg-white/85 px-4 py-2 text-xs font-medium text-slate-800 shadow-2xs transition-colors hover:bg-white hover:text-indigo-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 sm:self-auto"
         >
           <span>@nur-rohman2084</span>
           <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -91,10 +91,10 @@ export function GitHubLabSection({ repos, githubUrl }: GitHubLabSectionProps) {
             type="button"
             onClick={() => setSelectedTopic("all")}
             aria-pressed={selectedTopic === "all"}
-            className={`min-h-9 cursor-pointer rounded-full px-3.5 py-1.5 font-mono text-xs font-semibold transition-all ${
+            className={`min-h-9 cursor-pointer rounded-full px-3.5 py-1.5 font-mono text-xs font-medium transition-all ${
               selectedTopic === "all"
-                ? "bg-[#0B0F19] text-white"
-                : "border border-slate-200 bg-white/80 text-slate-600 hover:bg-white hover:text-slate-900"
+                ? "btn-aurora text-white"
+                : "border border-indigo-100 bg-white/80 text-slate-600 hover:bg-white hover:text-slate-900"
             }`}
           >
             {t("Semua Repo", "All Repos")}
@@ -105,10 +105,10 @@ export function GitHubLabSection({ repos, githubUrl }: GitHubLabSectionProps) {
               type="button"
               onClick={() => setSelectedTopic(topic)}
               aria-pressed={selectedTopic === topic}
-              className={`min-h-9 cursor-pointer rounded-full px-3.5 py-1.5 font-mono text-xs font-semibold transition-all ${
+              className={`min-h-9 cursor-pointer rounded-full px-3.5 py-1.5 font-mono text-xs font-medium transition-all ${
                 selectedTopic === topic
-                  ? "bg-[#0B0F19] text-white"
-                  : "border border-slate-200 bg-white/80 text-slate-600 hover:bg-white hover:text-slate-900"
+                  ? "btn-aurora text-white"
+                  : "border border-indigo-100 bg-white/80 text-slate-600 hover:bg-white hover:text-slate-900"
               }`}
             >
               #{topic}

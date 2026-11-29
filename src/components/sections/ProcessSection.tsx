@@ -51,10 +51,10 @@ export function ProcessSection() {
       className="scroll-mt-28 mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8"
     >
       <div className="max-w-2xl">
-        <p className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-indigo-500">
+        <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-indigo-600">
           {t("METODOLOGI KERJA", "MY PROCESS")}
         </p>
-        <h2 className="mt-2 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+        <h2 className="mt-2 text-2xl font-semibold tracking-[-0.025em] text-slate-950 sm:text-3xl">
           {t(
             "Alur Pemecahan Masalah Analitis & Kolaboratif",
             "Analytical & Collaborative Problem-Solving Flow"
@@ -68,17 +68,17 @@ export function ProcessSection() {
             <article className="glass-card glass-card-interactive relative flex w-full flex-col justify-between overflow-hidden rounded-3xl p-6">
               <div>
                 <div className="flex items-center justify-between">
-                  <span className="font-mono text-3xl font-bold tracking-tight text-indigo-500/35 sm:text-4xl">
+                  <span className="text-brand-gradient font-mono text-3xl font-semibold tracking-tight opacity-75 sm:text-4xl">
                     {step.num}
                   </span>
                   {idx < steps.length - 1 && (
                     <ArrowRight
-                      className="hidden h-4 w-4 text-slate-300 lg:block"
+                      className="hidden h-4 w-4 text-indigo-300 lg:block"
                       aria-hidden="true"
                     />
                   )}
                 </div>
-                <h3 className="mt-4 text-base font-bold text-slate-900 sm:text-lg">
+                <h3 className="mt-4 text-base font-semibold text-slate-950 sm:text-lg">
                   {t(step.titleId, step.titleEn)}
                 </h3>
                 <p className="mt-2 text-xs leading-relaxed text-slate-600 sm:text-sm">

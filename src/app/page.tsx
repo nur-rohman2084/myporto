@@ -16,22 +16,22 @@ export default async function PublicPortfolioPage() {
   const data = await getPortfolioData();
 
   return (
-    <div className="relative min-h-screen overflow-x-clip bg-[var(--bg-canvas)]">
-      {/* Ambient Soft Mesh Glows (DESIGN.md Section 2A — Pure CSS, Zero Clutter) */}
+    <div className="aurora-canvas relative isolate min-h-screen overflow-x-clip">
+      {/* Luminous Aurora Ambient Orbs (Visible Layer z-0 inside isolate context) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none fixed inset-0 -z-10 overflow-hidden"
+        className="pointer-events-none fixed inset-0 z-0 overflow-hidden print:hidden"
       >
-        <div className="absolute -top-24 right-[-6%] h-[420px] w-[420px] rounded-full bg-[#E0E7FF] opacity-60 blur-[100px]" />
-        <div className="absolute top-[34%] -left-24 h-[380px] w-[380px] rounded-full bg-[#E0F2FE] opacity-45 blur-[96px]" />
-        <div className="absolute top-[62%] right-[8%] h-[460px] w-[460px] rounded-full bg-[#EDE9FE] opacity-50 blur-[120px]" />
+        <div className="absolute -top-28 right-[-4%] h-[500px] w-[500px] rounded-full bg-gradient-to-br from-indigo-400/30 via-violet-400/25 to-sky-300/20 blur-[110px]" />
+        <div className="absolute top-[28%] -left-28 h-[440px] w-[440px] rounded-full bg-gradient-to-tr from-sky-400/25 via-cyan-300/20 to-indigo-300/20 blur-[105px]" />
+        <div className="absolute top-[58%] right-[4%] h-[520px] w-[520px] rounded-full bg-gradient-to-bl from-violet-400/25 via-indigo-300/20 to-fuchsia-300/15 blur-[120px]" />
       </div>
 
       {/* 1. Sticky Floating Capsule Navbar (ID | EN Switcher) */}
       <Navbar profile={data.profile} />
 
       {/* Main Content */}
-      <main>
+      <main className="relative z-10">
         {/* 2. Split Hero (7:5 + Portrait + Floating Sparkline Card) */}
         <HeroSection profile={data.profile} />
 
@@ -62,7 +62,9 @@ export default async function PublicPortfolioPage() {
       </main>
 
       {/* 9. Clean Contact Footer + Discreet Lock Icon to /cv-studio */}
-      <Footer profile={data.profile} />
+      <div className="relative z-10">
+        <Footer profile={data.profile} />
+      </div>
     </div>
   );
 }

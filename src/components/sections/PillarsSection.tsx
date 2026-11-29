@@ -104,10 +104,10 @@ export function PillarsSection({ skills }: PillarsSectionProps) {
     >
       {/* Section Header */}
       <div className="max-w-2xl">
-        <p className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-indigo-500">
+        <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-indigo-600">
           {t("CARA SAYA BEKERJA", "HOW I WORK")}
         </p>
-        <h2 className="mt-2 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+        <h2 className="mt-2 text-2xl font-semibold tracking-[-0.025em] text-slate-950 sm:text-3xl">
           {t(
             "Empat Pilar Kapabilitas yang Saling Menguatkan",
             "The 4 Core Capability Pillars"
@@ -143,22 +143,22 @@ export function PillarsSection({ skills }: PillarsSectionProps) {
                   >
                     <IconComponent className="h-5 w-5" aria-hidden="true" />
                   </span>
-                  <span className="rounded-full bg-slate-900/5 px-2.5 py-1 font-mono text-[11px] font-semibold text-slate-600">
+                  <span className="rounded-full bg-indigo-950/5 px-2.5 py-1 font-mono text-[11px] font-medium text-slate-600">
                     {t(pillar.subtitleId, pillar.subtitleEn)}
                   </span>
                 </div>
 
-                <h3 className="mt-5 text-lg font-bold tracking-tight text-slate-900 sm:text-xl">
+                <h3 className="mt-5 text-lg font-semibold tracking-[-0.02em] text-slate-950 sm:text-xl">
                   {pillar.key}
                 </h3>
                 <p className="mt-2 text-xs leading-relaxed text-slate-600 sm:text-sm">
                   {t(pillar.summaryId, pillar.summaryEn)}
                 </p>
 
-                <ul className="mt-4 space-y-2.5 border-t border-slate-200/75 pt-4">
+                <ul className="mt-4 space-y-2.5 border-t border-indigo-100/80 pt-4">
                   {pillarSkills.slice(0, 4).map((skill) => (
                     <li key={skill.id} className="text-xs leading-snug">
-                      <span className="block font-semibold text-slate-800">
+                      <span className="block font-medium text-slate-800">
                         {skill.skillName}
                       </span>
                       {pick(skill.proof) && (

@@ -36,22 +36,22 @@
   --pill-hover: #f8fafc;
   --availability-dot: #10b981;
 
-  /* D. 4 Core Pillars — Pastel Squircle Badges */
+  /* D. 4 Core Pillars — Pastel Squircle Badges (WCAG AA Contrast >= 4.5:1) */
   --pillar-math-bg: #eef2ff;
-  --pillar-math-fg: #4f46e5;
+  --pillar-math-fg: #4338ca;
   --pillar-story-bg: #fff7ed;
-  --pillar-story-fg: #ea580c;
+  --pillar-story-fg: #c2410c;
   --pillar-leader-bg: #f5f3ff;
-  --pillar-leader-fg: #7c3aed;
+  --pillar-leader-fg: #6d28d9;
   --pillar-team-bg: #ecfeff;
-  --pillar-team-fg: #0891b2;
+  --pillar-team-fg: #0e7490;
 
   /* E. Luminous Indigo-Violet Glass Shadows */
-  --shadow-glass: 0 16px 40px -14px rgba(79, 70, 229, 0.14),
-    0 4px 16px -4px rgba(15, 23, 42, 0.05),
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.9);
-  --shadow-glass-hover: 0 22px 48px -12px rgba(79, 70, 229, 0.22),
-    0 8px 20px -6px rgba(124, 58, 237, 0.09),
+  --shadow-glass: 0 14px 34px -14px rgba(15, 23, 42, 0.08),
+    0 4px 14px -4px rgba(15, 23, 42, 0.04),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.92);
+  --shadow-glass-hover: 0 20px 42px -12px rgba(30, 41, 59, 0.14),
+    0 8px 18px -6px rgba(15, 23, 42, 0.06),
     inset 0 1px 0 0 #ffffff;
 }
 
@@ -85,18 +85,24 @@ h4,
 .font-display {
   font-family: var(--font-display);
   letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+p,
+li {
+  text-wrap: pretty;
 }
 
 /* Luminous Multi-Stop Aurora Mesh Canvas */
 .aurora-canvas {
-  background-color: #f1f4fd;
+  background-color: #f4f6fc;
   background-image:
-    radial-gradient(at 88% 6%, rgba(99, 102, 241, 0.22) 0px, transparent 48%),
-    radial-gradient(at 12% 14%, rgba(14, 165, 233, 0.16) 0px, transparent 46%),
-    radial-gradient(at 78% 42%, rgba(139, 92, 246, 0.17) 0px, transparent 52%),
-    radial-gradient(at 16% 68%, rgba(56, 189, 248, 0.15) 0px, transparent 50%),
-    radial-gradient(at 82% 88%, rgba(99, 102, 241, 0.18) 0px, transparent 52%),
-    linear-gradient(180deg, #f5f7ff 0%, #eef2ff 45%, #f3f0ff 75%, #f0f7ff 100%);
+    radial-gradient(at 88% 6%, rgba(99, 102, 241, 0.16) 0px, transparent 48%),
+    radial-gradient(at 12% 14%, rgba(14, 165, 233, 0.12) 0px, transparent 46%),
+    radial-gradient(at 78% 42%, rgba(139, 92, 246, 0.12) 0px, transparent 52%),
+    radial-gradient(at 16% 68%, rgba(56, 189, 248, 0.11) 0px, transparent 50%),
+    radial-gradient(at 82% 88%, rgba(99, 102, 241, 0.14) 0px, transparent 52%),
+    linear-gradient(180deg, #f8faff 0%, #f1f5fe 45%, #f6f4ff 75%, #f3f8ff 100%);
 }
 
 .aurora-band {
@@ -109,12 +115,12 @@ h4,
 .glass-card {
   background: linear-gradient(
     145deg,
-    rgba(255, 255, 255, 0.84) 0%,
-    rgba(255, 255, 255, 0.68) 100%
+    rgba(255, 255, 255, 0.92) 0%,
+    rgba(255, 255, 255, 0.82) 100%
   );
   backdrop-filter: blur(24px);
   -webkit-backdrop-filter: blur(24px);
-  border: 1px solid rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.95);
   box-shadow: var(--shadow-glass);
 }
 
@@ -125,7 +131,7 @@ h4,
 }
 
 .glass-card-interactive:hover {
-  transform: translateY(-4px);
+  transform: translateY(-3px);
   border-color: #ffffff;
   box-shadow: var(--shadow-glass-hover);
 }
@@ -174,10 +180,7 @@ h4,
 }
 
 .text-brand-gradient {
-  background-image: var(--brand-gradient);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: #3730a3;
 }
 
 /* Accessibility: Respect Reduced Motion */

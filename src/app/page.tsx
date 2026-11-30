@@ -17,22 +17,40 @@ export default async function PublicPortfolioPage() {
 
   return (
     <div className="aurora-canvas relative isolate min-h-screen overflow-x-clip">
-      {/* Luminous Aurora Ambient Orbs (Visible Layer z-0 inside isolate context) */}
+      {/* Luminous Aurora Ambient Orbs (Softened for calm analytical reading) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none fixed inset-0 z-0 overflow-hidden print:hidden"
+        className="pointer-events-none fixed inset-0 -z-10 overflow-hidden print:hidden"
       >
-        <div className="absolute -top-28 right-[-4%] h-[500px] w-[500px] rounded-full bg-gradient-to-br from-indigo-400/30 via-violet-400/25 to-sky-300/20 blur-[110px]" />
-        <div className="absolute top-[28%] -left-28 h-[440px] w-[440px] rounded-full bg-gradient-to-tr from-sky-400/25 via-cyan-300/20 to-indigo-300/20 blur-[105px]" />
-        <div className="absolute top-[58%] right-[4%] h-[520px] w-[520px] rounded-full bg-gradient-to-bl from-violet-400/25 via-indigo-300/20 to-fuchsia-300/15 blur-[120px]" />
+        <div
+          className="absolute -top-28 right-[-4%] h-[480px] w-[480px] rounded-full blur-[115px]"
+          style={{
+            background:
+              "radial-gradient(circle, rgba(165, 180, 252, 0.28) 0%, rgba(196, 181, 253, 0.18) 55%, transparent 100%)",
+          }}
+        />
+        <div
+          className="absolute top-[30%] -left-28 h-[420px] w-[420px] rounded-full blur-[110px]"
+          style={{
+            background:
+              "radial-gradient(circle, rgba(186, 230, 253, 0.26) 0%, rgba(165, 243, 252, 0.16) 55%, transparent 100%)",
+          }}
+        />
+        <div
+          className="absolute top-[60%] right-[4%] h-[480px] w-[480px] rounded-full blur-[120px]"
+          style={{
+            background:
+              "radial-gradient(circle, rgba(199, 210, 254, 0.24) 0%, rgba(221, 214, 254, 0.16) 55%, transparent 100%)",
+          }}
+        />
       </div>
 
       {/* 1. Sticky Floating Capsule Navbar (ID | EN Switcher) */}
       <Navbar profile={data.profile} />
 
-      {/* Main Content */}
-      <main className="relative z-10">
-        {/* 2. Split Hero (7:5 + Portrait + Floating Sparkline Card) */}
+      {/* Main Content (No z-10 trap so portals/modals always layer above sticky Navbar) */}
+      <main className="relative">
+        {/* 2. Split Hero (7:5 + Portrait + Verified Metric Cards) */}
         <HeroSection profile={data.profile} />
 
         {/* 3. About & Quick Metrics Strip */}
@@ -62,7 +80,7 @@ export default async function PublicPortfolioPage() {
       </main>
 
       {/* 9. Clean Contact Footer + Discreet Lock Icon to /cv-studio */}
-      <div className="relative z-10">
+      <div className="relative">
         <Footer profile={data.profile} />
       </div>
     </div>

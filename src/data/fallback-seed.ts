@@ -49,8 +49,8 @@ export const FALLBACK_RAW_PROFILE_ROWS: RawProfileRow[] = [
   },
   {
     "key": "bio_short",
-    "value_id": "Mahasiswa S1 Matematika Universitas Sebelas Maret (UNS) yang memadukan ketajaman pemodelan kuantitatif, analitik bisnis berbasis data, jurnalisme riset, dan kepemimpinan lintas fungsi. Terpilih sebagai Google Student Ambassador 2025 dan Head of Division Event Project di Novo Club Batch 4, dengan rekam jejak memimpin 20+ anggota lintas divisi serta mengelola program berevaluasi 90% tingkat kepuasan peserta.",
-    "value_en": "Mathematics undergraduate at Universitas Sebelas Maret (UNS) combining quantitative modeling rigor, data-driven business analytics, research journalism, and cross-functional leadership. Selected as a 2025 Google Student Ambassador and Head of Division (Event Project) at Novo Club Batch 4, with a proven track record leading 20+ cross-divisional members and delivering programs with a 90% participant satisfaction rate."
+    "value_id": "Mahasiswa S1 Matematika Universitas Sebelas Maret (UNS) yang memadukan pemodelan kuantitatif, analitik bisnis (Python, SQL, Power BI), dan jurnalisme riset. Terpilih sebagai Google Student Ambassador 2025 & Head of Division Novo Club Batch 4—memimpin 20+ staf lintas divisi dengan 90% kepuasan peserta.",
+    "value_en": "Mathematics undergraduate at Universitas Sebelas Maret (UNS) combining quantitative modeling, business analytics (Python, SQL, Power BI), and research journalism. Selected as a 2025 Google Student Ambassador & Head of Division at Novo Club Batch 4—leading 20+ cross-functional staff with 90% attendee satisfaction."
   },
   {
     "key": "about_title",
@@ -344,7 +344,7 @@ const RAW_CASE_STUDIES = [
     "cv_bullets_id": "Mengembangkan pipeline K-Means Clustering menggunakan Python (Scikit-Learn, Pandas) atas 4 indikator IPM BPS pada 38 provinsi Indonesia dan memvisualisasikannya ke dalam dashboard interaktif Streamlit & Plotly.|Memetakan 3 zona ketimpangan wilayah (Maju, Middle-Income Trap, Tertinggal) serta membuktikan korelasi kuat Rata-rata Lama Sekolah terhadap pengeluaran per kapita sebagai dasar rekomendasi kebijakan asimetris.",
     "cv_bullets_en": "Engineered a K-Means Clustering pipeline in Python (Scikit-Learn, Pandas) across 4 official BPS Human Development Index indicators for all 38 Indonesian provinces, deployed via an interactive Streamlit & Plotly dashboard.|Mapped 3 structural welfare zones (Advanced, Middle-Income Trap, Underserved) and quantified the strong correlation between Mean Years of Schooling and per-capita expenditure to formulate asymmetric policy interventions.",
     "tech_stack": "Python, Scikit-Learn, Pandas, Plotly, Streamlit",
-    "github_repo": "indonesia-ipm-clustering",
+    "github_repo": "",
     "live_url": "",
     "doc_url": "",
     "thumbnail_url": "/images/projects/ipm-clustering-streamlit.svg",
@@ -370,7 +370,7 @@ const RAW_CASE_STUDIES = [
     "cv_bullets_id": "Memimpin perumusan kerangka sertifikasi matematis berbasis Analisis Real (Lipschitz, Rolle, MVT) dalam tim riset 3 orang untuk mengaudit keandalan struktural 9 model Machine Learning pada sistem sensor nonlinear.|Menurunkan tingkat kegagalan struktural pemilihan model sebesar 84,2% (dari 6,33% menjadi 1,00% pada 600 replikasi simulasi Monte Carlo) tanpa mengorbankan akurasi RMSE prediksi.",
     "cv_bullets_en": "Led the mathematical formulation of a Real Analysis certification framework (Lipschitz continuity, Rolle & Mean Value Theorems) in a 3-person team to audit 9 Machine Learning regression models on nonlinear sensor systems.|Cut structural model-selection failure rates by 84.2% (from 6.33% down to 1.00% across 600 Monte Carlo replications) without sacrificing predictive RMSE accuracy.",
     "tech_stack": "Python, Scikit-Learn, SciPy, Monte Carlo Simulation, Real Analysis, LaTeX",
-    "github_repo": "tbp-analisis-real-sensor-ml",
+    "github_repo": "",
     "live_url": "",
     "doc_url": "",
     "thumbnail_url": "/images/projects/sensor-nonlinear-real-analysis.svg",

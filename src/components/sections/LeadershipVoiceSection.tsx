@@ -6,8 +6,18 @@ import {
   BadgeCheck,
   BookOpenText,
   Briefcase,
+  ChevronDown,
+  ChevronUp,
+  FileText,
 } from "lucide-react";
+import { useState } from "react";
 import { useLanguage } from "@/context/LanguageContext";
+import {
+  localizeImpactMetric,
+  localizePeriod,
+  localizePublicationCategory,
+  localizeSkillTag,
+} from "@/lib/i18n-format";
 import type {
   CertificationItem,
   ExperienceItem,
@@ -22,20 +32,31 @@ interface LeadershipVoiceSectionProps {
 }
 
 const CATEGORY_BADGE_STYLE: Record<PublicationCategory, string> = {
-  "Research Journalism": "bg-indigo-50 text-indigo-700 border-indigo-200/70",
-  "AI & Tech Advocacy": "bg-violet-50 text-violet-700 border-violet-200/70",
-  "Data Infographic": "bg-amber-50 text-amber-700 border-amber-200/70",
-  "Analytical Essay": "bg-cyan-50 text-cyan-700 border-cyan-200/70",
+  "Research Journalism": "bg-indigo-50 text-indigo-800 border-indigo-200/80",
+  "AI & Tech Advocacy": "bg-violet-50 text-violet-800 border-violet-200/80",
+  "Data Infographic": "bg-amber-50 text-amber-800 border-amber-200/80",
+  "Analytical Essay": "bg-cyan-50 text-cyan-800 border-cyan-200/80",
 };
+
+const INITIAL_VISIBLE_ROLES = 4;
 
 export function LeadershipVoiceSection({
   experiences,
   publications,
   certifications,
 }: LeadershipVoiceSectionProps) {
-  const { pick, pickList, t } = useLanguage();
+  const { lang, pick, pickList, t } = useLanguage();
+  const [showAllRoles, setShowAllRoles] = useState(false);
 
   const webExperiences = experiences.filter((item) => item.showInWeb);
+  const visibleExperiences = showAllRoles
+    ? webExperiences
+    : webExperiences.slice(0, INITIAL_VISIBLE_ROLES);
+  const hiddenRolesCount = Math.max(
+    0,
+    webExperiences.length - INITIAL_VISIBLE_ROLES
+  );
+
   const webPublications = publications.filter((item) => item.showInWeb);
   const webCertifications = certifications.filter((item) => item.showInWeb);
 
@@ -47,83 +68,84 @@ export function LeadershipVoiceSection({
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         {/* Section Heading */}
         <div className="max-w-3xl">
-          <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-indigo-600">
+          <h2 className="text-2xl font-semibold tracking-[-0.025em] text-slate-950 sm:text-3xl">
             {t(
-              "KEPEMIMPINAN, SUARA PUBLIK & KREDENSIAL",
-              "LEADERSHIP, PUBLIC VOICE & CREDENTIALS"
-            )}
-          </p>
-          <h2 className="mt-2 text-2xl font-semibold tracking-[-0.025em] text-slate-950 sm:text-3xl">
-            {t(
-              "Rekam Jejak Kepemimpinan, Jurnalisme Riset & Sertifikasi Terverifikasi",
+              "Rekam Jejak Kepemimpinan, Jurnalisme Riset & Sertifikasi",
               "Leadership Track Record, Public Storytelling & Verified Licenses"
             )}
           </h2>
           <p className="mt-2 text-sm leading-relaxed text-slate-600 sm:text-base">
             {t(
-              "Bukti nyata eksekusi lintas organisasi, komunikasi publik berbasis riset, serta lisensi kompetensi terkurasi.",
+              "Bukti nyata eksekusi lintas organisasi, komunikasi publik berbasis riset primer, serta lisensi kompetensi terverifikasi.",
               "Concrete evidence of cross-functional leadership, primary-source public communication, and verified technical competencies."
             )}
           </p>
         </div>
 
-        {/* 2-Column Bento Layout (DESIGN.md Section 5.7) */}
+        {/* 2-Column Bento Layout */}
         <div className="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-12">
           {/* Left Column (7/12): Leadership & Collaboration Timeline */}
           <div className="lg:col-span-7">
             <div className="mb-4 flex items-center justify-between">
-              <div className="flex items-center gap-2">
-                <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-500 to-violet-600 text-white shadow-2xs">
+              <div className="flex items-center gap-2.5">
+                <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-slate-900 text-white shadow-2xs">
                   <Briefcase className="h-4 w-4" aria-hidden="true" />
                 </span>
                 <h3 className="text-base font-semibold text-slate-950 sm:text-lg">
-                  {t("Kepemimpinan & Kolaborasi Utama", "Selected Leadership & Impact")}
+                  {t(
+                    "Kepemimpinan & Kolaborasi Utama",
+                    "Selected Leadership & Impact"
+                  )}
                 </h3>
               </div>
-              <span className="font-mono text-xs text-slate-500">
+              <span className="font-mono text-xs font-medium text-slate-600">
                 {webExperiences.length} {t("Peran Inti", "Key Roles")}
               </span>
             </div>
 
             <div className="space-y-4">
-              {webExperiences.map((exp) => {
+              {visibleExperiences.map((exp) => {
                 const bullets = pickList(exp.bullets);
+                const localizedMetric = localizeImpactMetric(
+                  exp.impactMetric,
+                  lang
+                );
                 return (
                   <article
                     key={exp.id}
-                    className="glass-card glass-card-interactive rounded-3xl p-5 sm:p-6"
+                    className="glass-card rounded-3xl p-5 sm:p-6"
                   >
                     <div className="flex flex-wrap items-start justify-between gap-2">
                       <div>
                         <h4 className="text-base font-semibold text-slate-950 sm:text-lg">
                           {pick(exp.role)}
                         </h4>
-                        <p className="text-xs font-medium text-indigo-600 sm:text-sm">
+                        <p className="text-xs font-semibold text-indigo-700 sm:text-sm">
                           {exp.organization}
                         </p>
                       </div>
 
                       <div className="flex flex-wrap items-center gap-2">
-                        {exp.impactMetric && (
-                          <span className="rounded-full border border-emerald-200/80 bg-emerald-50/90 px-2.5 py-1 font-mono text-[11px] font-semibold text-emerald-700">
-                            {exp.impactMetric}
+                        {localizedMetric && (
+                          <span className="rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-1 font-mono text-xs font-semibold text-emerald-800">
+                            {localizedMetric}
                           </span>
                         )}
-                        <span className="font-mono text-xs text-slate-500">
-                          {pick(exp.period)}
+                        <span className="font-mono text-xs font-medium text-slate-600">
+                          {localizePeriod(pick(exp.period), lang)}
                         </span>
                       </div>
                     </div>
 
                     <ul className="mt-3.5 space-y-2 border-t border-slate-200/75 pt-3.5">
-                      {bullets.map((bullet, idx) => (
+                      {bullets.slice(0, 2).map((bullet, idx) => (
                         <li
                           key={idx}
-                          className="flex items-start gap-2.5 text-xs leading-relaxed text-slate-600 sm:text-sm"
+                          className="flex items-start gap-2.5 text-xs leading-relaxed text-slate-700 sm:text-sm"
                         >
                           <span
                             aria-hidden="true"
-                            className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-indigo-500"
+                            className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-indigo-600"
                           />
                           <span>{bullet}</span>
                         </li>
@@ -133,71 +155,111 @@ export function LeadershipVoiceSection({
                 );
               })}
             </div>
+
+            {hiddenRolesCount > 0 && (
+              <button
+                type="button"
+                onClick={() => setShowAllRoles((prev) => !prev)}
+                aria-expanded={showAllRoles}
+                className="mt-4 inline-flex min-h-10 w-full cursor-pointer items-center justify-center gap-2 rounded-2xl border border-slate-200/90 bg-white/85 px-4 py-2.5 text-xs font-semibold text-slate-800 shadow-2xs transition-colors hover:bg-white hover:text-slate-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+              >
+                {showAllRoles ? (
+                  <>
+                    <span>
+                      {t("Ringkas daftar peran", "Show top 4 core roles")}
+                    </span>
+                    <ChevronUp className="h-4 w-4" aria-hidden="true" />
+                  </>
+                ) : (
+                  <>
+                    <span>
+                      {t(
+                        `Tampilkan ${hiddenRolesCount} peran kepemimpinan lainnya`,
+                        `View ${hiddenRolesCount} more leadership roles`
+                      )}
+                    </span>
+                    <ChevronDown className="h-4 w-4" aria-hidden="true" />
+                  </>
+                )}
+              </button>
+            )}
           </div>
 
           {/* Right Column (5/12): Stories/Publications + Verified Certifications */}
           <div className="flex flex-col gap-8 lg:col-span-5">
-            {/* Right Top: Stories & Publications */}
+            {/* Right Top: Stories & Publications (Clean Editorial List Container) */}
             <div>
-              <div className="mb-4 flex items-center gap-2">
-                <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-amber-100/80 text-amber-700">
+              <div className="mb-4 flex items-center gap-2.5">
+                <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-amber-100 text-amber-800">
                   <BookOpenText className="h-4 w-4" aria-hidden="true" />
                 </span>
-                <h3 className="text-base font-bold text-slate-900 sm:text-lg">
+                <h3 className="text-base font-bold text-slate-950 sm:text-lg">
                   {t("Riset, Cerita Data & Advokasi AI", "Stories & Public Voice")}
                 </h3>
               </div>
 
-              <div className="space-y-3.5">
+              <div className="glass-card divide-y divide-slate-200/80 rounded-3xl p-2">
                 {webPublications.map((pub) => (
-                  <article
-                    key={pub.id}
-                    className="glass-card glass-card-interactive rounded-3xl p-5"
-                  >
+                  <article key={pub.id} className="p-4">
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <span
-                        className={`rounded-full border px-2.5 py-0.5 text-[11px] font-semibold ${CATEGORY_BADGE_STYLE[pub.category]}`}
+                        className={`rounded-full border px-2.5 py-0.5 text-xs font-semibold ${CATEGORY_BADGE_STYLE[pub.category]}`}
                       >
-                        {pub.category}
+                        {localizePublicationCategory(pub.category, lang)}
                       </span>
-                      <span className="font-mono text-xs text-slate-400">
-                        {pub.date}
+                      <span className="font-mono text-xs font-medium text-slate-600">
+                        {localizePeriod(pub.date, lang)}
                       </span>
                     </div>
 
-                    <h4 className="mt-2.5 text-sm font-bold leading-snug text-slate-900 sm:text-base">
+                    <h4 className="mt-2.5 text-sm font-bold leading-snug text-slate-950 sm:text-base">
                       {pick(pub.title)}
                     </h4>
-                    <p className="mt-1 text-xs font-medium text-slate-500">
+                    <p className="mt-1 text-xs font-semibold text-slate-600">
                       {pub.publisher}
                     </p>
-                    <p className="mt-2 text-xs leading-relaxed text-slate-600">
+                    <p className="mt-1.5 text-xs leading-relaxed text-slate-700">
                       {pick(pub.summary)}
                     </p>
 
-                    {pub.linkUrl && (
+                    {pub.linkUrl ? (
                       <a
                         href={pub.linkUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-indigo-600 hover:text-indigo-700"
+                        className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-indigo-700 hover:text-indigo-900"
                       >
-                        <span>{t("Baca Selengkapnya", "Read Publication")}</span>
+                        <span>
+                          {t("Baca Selengkapnya", "Read Publication")}
+                        </span>
                         <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                       </a>
+                    ) : (
+                      <p className="mt-2.5 inline-flex items-center gap-1.5 font-mono text-xs font-medium text-slate-600">
+                        <FileText
+                          className="h-3.5 w-3.5 text-slate-500"
+                          aria-hidden="true"
+                        />
+                        <span>
+                          {t(
+                            "Arsip Redaksi / Modul Terdokumentasi",
+                            "Editorial Archive / Documented Module"
+                          )}
+                        </span>
+                      </p>
                     )}
                   </article>
                 ))}
               </div>
             </div>
 
-            {/* Right Bottom: Verified Licenses & Certifications (Clean LinkedIn-style rows) */}
+            {/* Right Bottom: Verified Licenses & Certifications */}
             <div>
-              <div className="mb-4 flex items-center gap-2">
-                <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-indigo-100/80 text-indigo-700">
+              <div className="mb-4 flex items-center gap-2.5">
+                <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-indigo-100 text-indigo-800">
                   <Award className="h-4 w-4" aria-hidden="true" />
                 </span>
-                <h3 className="text-base font-bold text-slate-900 sm:text-lg">
+                <h3 className="text-base font-bold text-slate-950 sm:text-lg">
                   {t(
                     "Lisensi & Sertifikasi Terverifikasi",
                     "Verified Licenses & Certifications"
@@ -205,28 +267,28 @@ export function LeadershipVoiceSection({
                 </h3>
               </div>
 
-              <div className="glass-card divide-y divide-slate-200/75 rounded-3xl p-2">
+              <div className="glass-card divide-y divide-slate-200/80 rounded-3xl p-2">
                 {webCertifications.map((cert) => (
                   <div key={cert.id} className="p-4">
                     <div className="flex items-start justify-between gap-3">
                       <div className="min-w-0 flex-1">
                         <div className="flex items-center gap-1.5">
                           <BadgeCheck
-                            className="h-4 w-4 shrink-0 text-indigo-600"
+                            className="h-4 w-4 shrink-0 text-indigo-700"
                             aria-hidden="true"
                           />
-                          <h4 className="text-sm font-bold text-slate-900">
+                          <h4 className="text-sm font-bold text-slate-950">
                             {pick(cert.name)}
                           </h4>
                         </div>
-                        <p className="mt-0.5 text-xs font-medium text-slate-600">
+                        <p className="mt-1 text-xs font-medium text-slate-700">
                           {cert.issuer} ·{" "}
-                          <span className="font-mono text-slate-500">
-                            {cert.issueDate}
+                          <span className="font-mono text-slate-600">
+                            {localizePeriod(cert.issueDate, lang)}
                           </span>
                         </p>
                         {cert.credentialId && (
-                          <p className="mt-1 font-mono text-[11px] text-slate-400">
+                          <p className="mt-1 font-mono text-xs text-slate-600">
                             ID: {cert.credentialId}
                           </p>
                         )}
@@ -237,9 +299,9 @@ export function LeadershipVoiceSection({
                           href={cert.credentialUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex shrink-0 items-center gap-1 rounded-full border border-slate-200 bg-white px-3 py-1.5 font-mono text-[11px] font-semibold text-slate-800 transition-colors hover:border-indigo-300 hover:bg-indigo-50/60 hover:text-indigo-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+                          className="inline-flex shrink-0 items-center gap-1 rounded-full border border-slate-300 bg-white px-3 py-1.5 font-mono text-xs font-semibold text-slate-800 transition-colors hover:border-indigo-300 hover:bg-indigo-50/70 hover:text-indigo-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
                         >
-                          <span>Verify</span>
+                          <span>{t("Verifikasi", "Verify")}</span>
                           <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
                         </a>
                       )}
@@ -249,9 +311,9 @@ export function LeadershipVoiceSection({
                       {cert.skillTags.map((tag) => (
                         <span
                           key={tag}
-                          className="rounded-lg bg-slate-100/90 px-2 py-0.5 font-mono text-[10px] font-medium text-slate-600"
+                          className="rounded-lg bg-slate-100 px-2.5 py-0.5 font-mono text-xs font-medium text-slate-700"
                         >
-                          {tag}
+                          {localizeSkillTag(tag, lang)}
                         </span>
                       ))}
                     </div>

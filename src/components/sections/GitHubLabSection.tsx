@@ -3,7 +3,7 @@
 import { ArrowUpRight, ExternalLink, FolderGit2, Star } from "lucide-react";
 import { useState } from "react";
 import { useLanguage } from "@/context/LanguageContext";
-import type { GitHubLabRepo } from "@/types/portfolio";
+import type { GitHubLabRepo, Language } from "@/types/portfolio";
 
 interface GitHubLabSectionProps {
   repos: GitHubLabRepo[];
@@ -19,7 +19,50 @@ const LANGUAGE_DOT_COLORS: Record<string, string> = {
   R: "#198CE7",
 };
 
-function formatShortDate(iso: string, lang: "id" | "en"): string {
+const BILINGUAL_REPO_COPY: Record<
+  string,
+  {
+    title: { id: string; en: string };
+    desc: { id: string; en: string };
+    stackLabel?: string;
+  }
+> = {
+  "pemodelan-matematika": {
+    title: {
+      id: "Pemodelan Matematika — Simulasi Karhutla RDA 2D",
+      en: "Mathematical Modeling — 2D RDA Peat-Fire Simulation",
+    },
+    desc: {
+      id: "Simulasi numerik PDE Reaksi–Difusi–Adveksi (RDA) 2D penyebaran kebakaran lahan gambut Kalimantan Tengah menggunakan data angin/kelembapan ERA5 & hotspot satelit VIIRS.",
+      en: "Numerical 2D Reaction–Diffusion–Advection (RDA) PDE simulation for Central Kalimantan peatland fire spread using ERA5 wind/soil-moisture & VIIRS satellite hotspots.",
+    },
+    stackLabel: "Jupyter Notebook · Python",
+  },
+  "arsip1.0": {
+    title: {
+      id: "Archive Academy — Platform EdTech Kearsipan Gamifikasi",
+      en: "Archive Academy — Gamified EdTech Platform",
+    },
+    desc: {
+      id: "Aplikasi web pembelajaran kearsipan bergamifikasi berbasis React, Express.js REST API, dan SQLite dengan peta interaktif 8 pos siswa serta dashboard analitik pengajar.",
+      en: "Full-stack gamified archiving learning platform built with React, Express.js REST API, and SQLite featuring an interactive 8-turret student map and teacher analytics dashboard.",
+    },
+    stackLabel: "TypeScript · React",
+  },
+  datsa: {
+    title: {
+      id: "Datsa — Estimator Beban & Tarif Listrik Rumah Tangga ML",
+      en: "Datsa — Household Power & Tariff ML Estimator",
+    },
+    desc: {
+      id: "Aplikasi web regresi linier Python & Scikit-Learn untuk memprediksi beban konsumsi listrik rumah tangga serta klasifikasi golongan tarif berdasarkan profil perangkat.",
+      en: "Python & Scikit-Learn linear regression web application predicting household electrical load and tariff classification across appliance usage features.",
+    },
+    stackLabel: "Python · Scikit-Learn",
+  },
+};
+
+function formatShortDate(iso: string, lang: Language): string {
   const parsed = new Date(iso);
   if (Number.isNaN(parsed.getTime())) return iso;
   return new Intl.DateTimeFormat(lang === "id" ? "id-ID" : "en-US", {
@@ -32,7 +75,6 @@ export function GitHubLabSection({ repos, githubUrl }: GitHubLabSectionProps) {
   const { lang, t } = useLanguage();
   const [selectedTopic, setSelectedTopic] = useState<string>("all");
 
-  // Collect distinct meaningful topics (excluding generic 'portfolio' / 'portfolio-featured')
   const availableTopics = Array.from(
     new Set(
       repos.flatMap((r) =>
@@ -43,8 +85,11 @@ export function GitHubLabSection({ repos, githubUrl }: GitHubLabSectionProps) {
     )
   );
 
+  // Only show topic filter bar when there are > 4 repositories so filters don't collapse 3 cards to 1
+  const showTopicFilter = repos.length > 4 && availableTopics.length > 0;
+
   const visibleRepos =
-    selectedTopic === "all"
+    !showTopicFilter || selectedTopic === "all"
       ? repos
       : repos.filter((repo) => repo.topics.includes(selectedTopic));
 
@@ -56,18 +101,15 @@ export function GitHubLabSection({ repos, githubUrl }: GitHubLabSectionProps) {
       {/* Header */}
       <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div className="max-w-2xl">
-          <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-indigo-600">
-            {t("LABORATORIUM KODE TERBUKA", "OPEN CODE & DATA LAB")}
-          </p>
-          <h2 className="mt-2 text-2xl font-semibold tracking-[-0.025em] text-slate-950 sm:text-3xl">
+          <h2 className="text-2xl font-semibold tracking-[-0.025em] text-slate-950 sm:text-3xl">
             {t(
-              "Eksperimen Komputasi & Repositori GitHub Otomatis",
+              "Eksperimen Komputasi & Repositori GitHub",
               "Live Repositories & Computational Notebooks"
             )}
           </h2>
           <p className="mt-2 text-sm leading-relaxed text-slate-600 sm:text-base">
             {t(
-              "Tersinkronisasi otomatis dari akun GitHub nur-rohman2084 untuk repositori pemodelan matematika, machine learning, dan aplikasi web.",
+              "Tersinkronisasi otomatis dari GitHub nur-rohman2084 untuk repositori pemodelan matematika, machine learning, dan aplikasi web.",
               "Automatically synchronized from github.com/nur-rohman2084 across mathematical modeling, machine learning, and web applications."
             )}
           </p>
@@ -77,15 +119,15 @@ export function GitHubLabSection({ repos, githubUrl }: GitHubLabSectionProps) {
           href={githubUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-1.5 self-start rounded-full border border-indigo-100 bg-white/85 px-4 py-2 text-xs font-medium text-slate-800 shadow-2xs transition-colors hover:bg-white hover:text-indigo-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 sm:self-auto"
+          className="inline-flex items-center gap-1.5 self-start rounded-full border border-slate-200/90 bg-white/90 px-4 py-2 text-xs font-semibold text-slate-800 shadow-2xs transition-colors hover:bg-white hover:text-slate-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 sm:self-auto"
         >
           <span>@nur-rohman2084</span>
           <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
         </a>
       </div>
 
-      {/* Topic Filter Chips */}
-      {availableTopics.length > 0 && (
+      {/* Topic Filter Chips (Shown only when repo count > 4) */}
+      {showTopicFilter && (
         <div className="mt-6 flex flex-wrap gap-2">
           <button
             type="button"
@@ -94,7 +136,7 @@ export function GitHubLabSection({ repos, githubUrl }: GitHubLabSectionProps) {
             className={`min-h-9 cursor-pointer rounded-full px-3.5 py-1.5 font-mono text-xs font-medium transition-all ${
               selectedTopic === "all"
                 ? "btn-aurora text-white"
-                : "border border-indigo-100 bg-white/80 text-slate-600 hover:bg-white hover:text-slate-900"
+                : "border border-slate-200 bg-white/85 text-slate-700 hover:bg-white hover:text-slate-950"
             }`}
           >
             {t("Semua Repo", "All Repos")}
@@ -108,7 +150,7 @@ export function GitHubLabSection({ repos, githubUrl }: GitHubLabSectionProps) {
               className={`min-h-9 cursor-pointer rounded-full px-3.5 py-1.5 font-mono text-xs font-medium transition-all ${
                 selectedTopic === topic
                   ? "btn-aurora text-white"
-                  : "border border-indigo-100 bg-white/80 text-slate-600 hover:bg-white hover:text-slate-900"
+                  : "border border-slate-200 bg-white/85 text-slate-700 hover:bg-white hover:text-slate-950"
               }`}
             >
               #{topic}
@@ -120,30 +162,40 @@ export function GitHubLabSection({ repos, githubUrl }: GitHubLabSectionProps) {
       {/* Repository Glass Cards */}
       <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
         {visibleRepos.map((repo) => {
+          const localizedCopy = BILINGUAL_REPO_COPY[repo.name.toLowerCase()];
+          const displayTitle = localizedCopy
+            ? localizedCopy.title[lang]
+            : repo.displayTitle;
+          const displayDesc = localizedCopy
+            ? localizedCopy.desc[lang]
+            : repo.description;
+          const displayLanguage =
+            localizedCopy?.stackLabel ?? repo.primaryLanguage ?? "Code";
+
           const dotColor =
             (repo.primaryLanguage &&
               LANGUAGE_DOT_COLORS[repo.primaryLanguage]) ||
-            "#6366F1";
+            "#4F46E5";
 
           return (
             <article
               key={repo.id}
-              className="glass-card glass-card-interactive flex h-full flex-col justify-between rounded-3xl p-6"
+              className="glass-card flex h-full flex-col justify-between rounded-3xl p-6"
             >
               <div>
                 <div className="flex items-start justify-between gap-2">
-                  <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-slate-900/5 text-slate-800">
+                  <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-slate-900/6 text-slate-800">
                     <FolderGit2 className="h-5 w-5" aria-hidden="true" />
                   </span>
 
                   <div className="flex items-center gap-2">
                     {repo.isFeaturedRepo && (
-                      <span className="rounded-full bg-indigo-50 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-indigo-600">
-                        Featured
+                      <span className="rounded-full bg-indigo-50 px-2.5 py-0.5 font-mono text-xs font-semibold text-indigo-800">
+                        {t("Unggulan", "Featured")}
                       </span>
                     )}
                     {repo.starsCount > 0 && (
-                      <span className="inline-flex items-center gap-1 font-mono text-xs text-slate-500">
+                      <span className="inline-flex items-center gap-1 font-mono text-xs text-slate-600">
                         <Star className="h-3.5 w-3.5" aria-hidden="true" />
                         <span>{repo.starsCount}</span>
                       </span>
@@ -151,29 +203,29 @@ export function GitHubLabSection({ repos, githubUrl }: GitHubLabSectionProps) {
                   </div>
                 </div>
 
-                <h3 className="mt-4 text-base font-bold text-slate-900 sm:text-lg">
-                  {repo.displayTitle}
+                <h3 className="mt-4 text-base font-bold text-slate-950 sm:text-lg">
+                  {displayTitle}
                 </h3>
-                <p className="mt-0.5 font-mono text-xs text-slate-400">
+                <p className="mt-0.5 font-mono text-xs font-medium text-slate-600">
                   {repo.name}
                 </p>
 
-                <p className="mt-2.5 text-xs leading-relaxed text-slate-600 sm:text-sm">
-                  {repo.description}
+                <p className="mt-2.5 text-xs leading-relaxed text-slate-700 sm:text-sm">
+                  {displayDesc}
                 </p>
               </div>
 
               <div className="mt-6 border-t border-slate-200/75 pt-4">
-                <div className="flex items-center justify-between text-xs text-slate-500">
-                  <span className="inline-flex items-center gap-1.5 font-mono font-medium text-slate-700">
+                <div className="flex items-center justify-between text-xs text-slate-600">
+                  <span className="inline-flex items-center gap-1.5 font-mono font-medium text-slate-800">
                     <span
                       aria-hidden="true"
                       className="h-2.5 w-2.5 rounded-full"
                       style={{ backgroundColor: dotColor }}
                     />
-                    <span>{repo.primaryLanguage ?? "Code"}</span>
+                    <span>{displayLanguage}</span>
                   </span>
-                  <span className="font-mono text-[11px]">
+                  <span className="font-mono text-xs">
                     {t("Diperbarui", "Updated")}{" "}
                     {formatShortDate(repo.updatedAt, lang)}
                   </span>
@@ -184,7 +236,7 @@ export function GitHubLabSection({ repos, githubUrl }: GitHubLabSectionProps) {
                     href={repo.htmlUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex min-h-9 flex-1 items-center justify-center gap-1.5 rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-slate-800 transition-colors hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+                    className="inline-flex min-h-9 flex-1 items-center justify-center gap-1.5 rounded-full border border-slate-300 bg-white px-3.5 py-1.5 text-xs font-semibold text-slate-800 transition-colors hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
                   >
                     <span>{t("Kode Sumber", "Source Code")}</span>
                     <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -195,7 +247,7 @@ export function GitHubLabSection({ repos, githubUrl }: GitHubLabSectionProps) {
                       href={repo.homepageUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex min-h-9 flex-1 items-center justify-center gap-1.5 rounded-full bg-[#0B0F19] px-3.5 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-[#1E293B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+                      className="btn-aurora inline-flex min-h-9 flex-1 items-center justify-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
                     >
                       <span>{t("Demo Langsung", "Live App")}</span>
                       <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />

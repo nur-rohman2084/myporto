@@ -74,9 +74,13 @@ export function LanguageProvider({
     getServerSnapshot
   );
 
-  // Synchronize <html lang="..."> external DOM attribute whenever `lang` changes
+  // Synchronize <html lang="..."> and document.title whenever `lang` changes
   useEffect(() => {
     document.documentElement.lang = lang;
+    document.title =
+      lang === "id"
+        ? "Mohamad Nur Rohman — Pemimpin Analitis & Pencerita Data"
+        : "Mohamad Nur Rohman — Analytical Leader & Data Storyteller";
   }, [lang]);
 
   const setLang = useCallback((nextLang: Language) => {

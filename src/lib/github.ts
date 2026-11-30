@@ -49,7 +49,9 @@ export interface GitHubFetchResult {
  * filtering non-fork, non-empty (`size > 0`) repositories carrying topic `portfolio`
  * with 30-minute ISR caching and zero-downtime fallback resilience.
  */
-export async function fetchGitHubPortfolioRepos(): Promise<GitHubFetchResult> {
+export async function fetchGitHubPortfolioRepos(options?: {
+  forceFresh?: boolean;
+}): Promise<GitHubFetchResult> {
   const username = (process.env.GITHUB_USERNAME || "nur-rohman2084").trim();
   const token = (process.env.GITHUB_TOKEN || "").trim();
 
@@ -68,13 +70,18 @@ export async function fetchGitHubPortfolioRepos(): Promise<GitHubFetchResult> {
   )}/repos?per_page=100&sort=updated`;
 
   try {
-    const response = await fetch(endpoint, {
-      headers,
-      next: {
-        revalidate: PORTFOLIO_REVALIDATE_SECONDS,
-        tags: [PORTFOLIO_CACHE_TAG],
-      },
-    });
+    const response = await fetch(
+      endpoint,
+      options?.forceFresh
+        ? { headers, cache: "no-store" }
+        : {
+            headers,
+            next: {
+              revalidate: PORTFOLIO_REVALIDATE_SECONDS,
+              tags: [PORTFOLIO_CACHE_TAG],
+            },
+          }
+    );
 
     if (!response.ok) {
       return { repos: FALLBACK_GITHUB_REPOS, source: "fallback" };

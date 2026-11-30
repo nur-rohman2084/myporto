@@ -54,9 +54,9 @@ Tujuan: Menghadirkan halaman portofolio bergaya *Modern Editorial* yang memukau 
 ## Phase 5: Pembangunan Private ATS CV Studio (`/cv-studio`)
 Tujuan: Memberikan mesin cetak PDF CV 1 halaman pribadi yang otomatis mengikuti pembaruan Google Sheets.
 
-- [ ] **5.1** Membangun endpoint keamanan server `POST /api/cv/unlock` (verifikasi `CV_ACCESS_PIN` dengan `timingSafeEqual`, proteksi *rate-limit*, dan penyuntikan `PRIVATE_PHONE_NUMBER` dari server env) serta `POST /api/revalidate` (*Sync Data Sekarang*).
-- [ ] **5.2** Membangun halaman `/cv-studio` dengan layar kunci PIN, pemilih bahasa (`ID` / `EN`), dan pemilih fokus posisi (`All-Rounder`, `Data & Business Analyst`, `Leadership, Strategy & MT`).
-- [ ] **5.3** Membangun komponen cetak `AtsCvDocument` 1 halaman A4 presisi (`@media print`) yang menghasilkan PDF teks murni ramah ATS dengan penamaan file otomatis.
+- [x] **5.1** Membangun endpoint keamanan server `POST /api/cv/unlock` (verifikasi `CV_ACCESS_PIN` dengan `timingSafeEqual`, proteksi *rate-limit*, dan penyuntikan `PRIVATE_PHONE_NUMBER` dari server env) serta `POST /api/revalidate` (*Sync Data Sekarang*).
+- [x] **5.2** Membangun halaman `/cv-studio` dengan layar kunci PIN, pemilih bahasa (`ID` / `EN`), dan pemilih fokus posisi (`All-Rounder`, `Data & Business Analyst`, `Leadership, Strategy & MT`).
+- [x] **5.3** Membangun komponen cetak `AtsCvDocument` 1 halaman A4 presisi (`@media print`) yang menghasilkan PDF teks murni ramah ATS dengan penamaan file otomatis.
 
 ---
 

@@ -200,7 +200,7 @@ h4,
  * ============================================================================ */
 @page {
   size: A4 portrait;
-  margin: 12mm 14mm;
+  margin: 10mm 12mm;
 }
 
 @media print {
@@ -211,6 +211,8 @@ h4,
     background: #ffffff !important;
     background-image: none !important;
     color: #000000 !important;
+    margin: 0 !important;
+    padding: 0 !important;
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
   }
@@ -224,5 +226,17 @@ h4,
     -webkit-backdrop-filter: none !important;
     box-shadow: none !important;
     border-color: #000000 !important;
+  }
+
+  .ats-cv-sheet {
+    width: 100% !important;
+    max-width: none !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    box-shadow: none !important;
+    background: #ffffff !important;
+    color: #000000 !important;
   }
 }

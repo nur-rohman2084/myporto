@@ -127,19 +127,25 @@ interface ParsedTabResult<T> {
 
 async function fetchRawSheetCsv(
   sheetsId: string,
-  tabName: string
+  tabName: string,
+  forceFresh = false
 ): Promise<string | null> {
   const url = `https://docs.google.com/spreadsheets/d/${encodeURIComponent(
     sheetsId
   )}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(tabName)}`;
 
   try {
-    const response = await fetch(url, {
-      next: {
-        revalidate: PORTFOLIO_REVALIDATE_SECONDS,
-        tags: [PORTFOLIO_CACHE_TAG],
-      },
-    });
+    const response = await fetch(
+      url,
+      forceFresh
+        ? { cache: "no-store" }
+        : {
+            next: {
+              revalidate: PORTFOLIO_REVALIDATE_SECONDS,
+              tags: [PORTFOLIO_CACHE_TAG],
+            },
+          }
+    );
 
     if (!response.ok) return null;
 
@@ -189,9 +195,10 @@ export function parseTabRowsGracefully<T>(
 async function loadValidatedTab<T>(
   sheetsId: string,
   tabName: string,
-  schema: z.ZodType<T>
+  schema: z.ZodType<T>,
+  forceFresh = false
 ): Promise<ParsedTabResult<T>> {
-  const csv = await fetchRawSheetCsv(sheetsId, tabName);
+  const csv = await fetchRawSheetCsv(sheetsId, tabName, forceFresh);
   if (!csv) {
     return { items: [], isLive: false, skippedRows: 0 };
   }
@@ -226,8 +233,11 @@ export interface SheetsIngestionResult {
  * Automatically falls back to `fallback-seed.ts` per tab if `GOOGLE_SHEETS_ID` is unset,
  * unpublished, or temporarily unreachable.
  */
-export async function fetchPortfolioSheetsData(): Promise<SheetsIngestionResult> {
+export async function fetchPortfolioSheetsData(options?: {
+  forceFresh?: boolean;
+}): Promise<SheetsIngestionResult> {
   const sheetsId = (process.env.GOOGLE_SHEETS_ID || "").trim();
+  const forceFresh = Boolean(options?.forceFresh);
 
   if (PLACEHOLDER_IDS.has(sheetsId)) {
     return {
@@ -251,19 +261,41 @@ export async function fetchPortfolioSheetsData(): Promise<SheetsIngestionResult>
     publicationsRes,
     certificationsRes,
   ] = await Promise.all([
-    loadValidatedTab(sheetsId, SHEET_TABS.profile, RawProfileRowSchema),
-    loadValidatedTab(sheetsId, SHEET_TABS.skills, RawPillarSkillRowSchema),
-    loadValidatedTab(sheetsId, SHEET_TABS.caseStudies, RawCaseStudyRowSchema),
-    loadValidatedTab(sheetsId, SHEET_TABS.experiences, RawExperienceRowSchema),
+    loadValidatedTab(
+      sheetsId,
+      SHEET_TABS.profile,
+      RawProfileRowSchema,
+      forceFresh
+    ),
+    loadValidatedTab(
+      sheetsId,
+      SHEET_TABS.skills,
+      RawPillarSkillRowSchema,
+      forceFresh
+    ),
+    loadValidatedTab(
+      sheetsId,
+      SHEET_TABS.caseStudies,
+      RawCaseStudyRowSchema,
+      forceFresh
+    ),
+    loadValidatedTab(
+      sheetsId,
+      SHEET_TABS.experiences,
+      RawExperienceRowSchema,
+      forceFresh
+    ),
     loadValidatedTab(
       sheetsId,
       SHEET_TABS.publications,
-      RawStoryPublicationRowSchema
+      RawStoryPublicationRowSchema,
+      forceFresh
     ),
     loadValidatedTab(
       sheetsId,
       SHEET_TABS.certifications,
-      RawCertificationRowSchema
+      RawCertificationRowSchema,
+      forceFresh
     ),
   ]);
 
@@ -319,10 +351,12 @@ export async function fetchPortfolioSheetsData(): Promise<SheetsIngestionResult>
  * Unified server-side data aggregator combining Google Sheets (6 Tabs)
  * and GitHub REST API (`nur-rohman2084`) with ISR 30m caching & fallback seed.
  */
-export async function getPortfolioData(): Promise<PortfolioDataBundle> {
+export async function getPortfolioData(options?: {
+  forceFresh?: boolean;
+}): Promise<PortfolioDataBundle> {
   const [sheetsData, githubData] = await Promise.all([
-    fetchPortfolioSheetsData(),
-    fetchGitHubPortfolioRepos(),
+    fetchPortfolioSheetsData(options),
+    fetchGitHubPortfolioRepos(options),
   ]);
 
   return {

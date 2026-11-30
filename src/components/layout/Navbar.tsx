@@ -58,8 +58,12 @@ export function Navbar({ profile }: NavbarProps) {
           onClick={() => setActiveSection("")}
           className="group flex items-center gap-2.5 rounded-full pr-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
         >
-          <span className="btn-aurora flex h-9 w-9 shrink-0 items-center justify-center rounded-full font-mono text-xs font-semibold tracking-wider text-white transition-transform duration-200 group-hover:scale-105">
-            MR
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-full border border-slate-200/80 bg-white shadow-2xs transition-transform duration-200 group-hover:scale-105">
+            <img
+              src="/images/logo-mr.jpg"
+              alt={pick(profile.full_name)}
+              className="h-full w-full object-cover"
+            />
           </span>
           <div className="leading-tight">
             <span className="font-display block text-sm font-semibold tracking-[-0.015em] text-slate-950">

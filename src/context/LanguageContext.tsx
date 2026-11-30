@@ -6,12 +6,13 @@ import {
   useContext,
   useEffect,
   useMemo,
-  useState,
+  useSyncExternalStore,
   type ReactNode,
 } from "react";
 import type { BilingualText, Language } from "@/types/portfolio";
 
 const STORAGE_KEY = "rohman-portfolio-lang";
+const LANG_CHANGE_EVENT = "rohman-portfolio-lang-change";
 
 interface LanguageContextValue {
   lang: Language;
@@ -26,6 +27,23 @@ const LanguageContext = createContext<LanguageContextValue | undefined>(
   undefined
 );
 
+function subscribeToLanguageStore(onStoreChange: () => void): () => void {
+  if (typeof window === "undefined") {
+    return () => {};
+  }
+  const handleStorage = (event: StorageEvent) => {
+    if (!event.key || event.key === STORAGE_KEY) {
+      onStoreChange();
+    }
+  };
+  window.addEventListener("storage", handleStorage);
+  window.addEventListener(LANG_CHANGE_EVENT, onStoreChange);
+  return () => {
+    window.removeEventListener("storage", handleStorage);
+    window.removeEventListener(LANG_CHANGE_EVENT, onStoreChange);
+  };
+}
+
 export function LanguageProvider({
   children,
   defaultLanguage = "en",
@@ -33,48 +51,47 @@ export function LanguageProvider({
   children: ReactNode;
   defaultLanguage?: Language;
 }) {
-  const [lang, setLangState] = useState<Language>(defaultLanguage);
-
-  useEffect(() => {
+  const getClientSnapshot = useCallback((): Language => {
     try {
       const saved = window.localStorage.getItem(STORAGE_KEY);
       if (saved === "id" || saved === "en") {
-        setLangState(saved);
-        document.documentElement.lang = saved;
-      } else {
-        document.documentElement.lang = defaultLanguage;
+        return saved;
       }
-    } catch {
-      document.documentElement.lang = defaultLanguage;
-    }
-  }, [defaultLanguage]);
-
-  const setLang = useCallback((nextLang: Language) => {
-    setLangState(nextLang);
-    try {
-      window.localStorage.setItem(STORAGE_KEY, nextLang);
     } catch {
       // Ignore private-browsing storage restrictions
     }
-    if (typeof document !== "undefined") {
-      document.documentElement.lang = nextLang;
+    return defaultLanguage;
+  }, [defaultLanguage]);
+
+  const getServerSnapshot = useCallback(
+    (): Language => defaultLanguage,
+    [defaultLanguage]
+  );
+
+  const lang = useSyncExternalStore(
+    subscribeToLanguageStore,
+    getClientSnapshot,
+    getServerSnapshot
+  );
+
+  // Synchronize <html lang="..."> external DOM attribute whenever `lang` changes
+  useEffect(() => {
+    document.documentElement.lang = lang;
+  }, [lang]);
+
+  const setLang = useCallback((nextLang: Language) => {
+    try {
+      window.localStorage.setItem(STORAGE_KEY, nextLang);
+      window.dispatchEvent(new Event(LANG_CHANGE_EVENT));
+    } catch {
+      // Ignore private-browsing storage restrictions
     }
   }, []);
 
   const toggleLang = useCallback(() => {
-    setLangState((prev) => {
-      const next: Language = prev === "id" ? "en" : "id";
-      try {
-        window.localStorage.setItem(STORAGE_KEY, next);
-      } catch {
-        // Ignore private-browsing storage restrictions
-      }
-      if (typeof document !== "undefined") {
-        document.documentElement.lang = next;
-      }
-      return next;
-    });
-  }, []);
+    const next: Language = lang === "id" ? "en" : "id";
+    setLang(next);
+  }, [lang, setLang]);
 
   const t = useCallback(
     (idText: string, enText: string) => (lang === "id" ? idText : enText),

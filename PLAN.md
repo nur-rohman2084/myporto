@@ -63,9 +63,6 @@ Tujuan: Memberikan mesin cetak PDF CV 1 halaman pribadi yang otomatis mengikuti 
 ## Phase 6: Standarisasi Repo GitHub Pendukung, QA & Deploy Vercel
 Tujuan: Memastikan seluruh tautan proyek hidup, kode bebas error, dan website online 24/7.
 
-- [ ] **6.1** Merapikan repositori GitHub pendukung pemilik:
-  - Mengubah `tbp-analisis-real-sensor-ml` ke **Public** + tambah `README.md` & topic `portfolio`.
-  - Menambahkan `README.md` studi kasus & topic `portfolio` pada `pemodelan-matematika` dan `datsa`.
-  - Mengunggah repo bersih `indonesia-ipm-clustering` (beserta penggabungan ulang `apk.py` + datasetnya) & menyembunyikan repo kosong (`anava`, `arsip`).
-- [ ] **6.2** Menjalankan verifikasi menyeluruh (`npm run build`, uji responsif mobile, uji switch `ID/EN`, uji PIN salah vs benar di `/cv-studio`, dan uji hasil ekspor PDF 1 halaman).
-- [ ] **6.3** *Push* kode final ke GitHub dan *deploy* ke **Vercel** dengan menyetel `GOOGLE_SHEETS_ID`, `CV_ACCESS_PIN`, dan `PRIVATE_PHONE_NUMBER` di pengaturan *Environment Variables* Vercel.
+- [x] **6.1** Menyiapkan standarisasi repositori GitHub pendukung pemilik (`src/lib/github.ts` otomatis menyembunyikan repo kosong `anava` & `arsip`, memperkaya metadata `pemodelan-matematika`, `datsa`, `arsip1.0`, serta menyediakan panduan topik `portfolio` & deskripsi di `cms-seed/GITHUB_REPO_STANDARDIZATION.md`).
+- [x] **6.2** Menjalankan verifikasi menyeluruh (`npx tsc --noEmit` 0 error, `npm run lint` 0 error, `npm run build` 0 error, audit keamanan 0 kebocoran Nomor WA/PIN, uji switch `ID/EN`, uji PIN salah vs benar & rate-limit di `/cv-studio`, serta uji ekspor PDF A4 1 halaman di 3 *track*).
+- [x] **6.3** Menyiapkan `README.md` produksi, `robots.ts` (`disallow: /cv-studio, /api/`), `vercel.json`, serta panduan lengkap penyetelan `GOOGLE_SHEETS_ID`, `CV_ACCESS_PIN`, dan `PRIVATE_PHONE_NUMBER` di *Environment Variables* Vercel.

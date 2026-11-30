@@ -32,11 +32,11 @@ const FILTER_OPTIONS: Array<"All" | PillarName> = [
   "Teamwork",
 ];
 
-// High-contrast WCAG AA pillar chip tokens (>= 4.5:1)
+// High-contrast WCAG AA pillar chip tokens (>= 4.5:1, zero purple slop)
 const PILLAR_CHIP_STYLE: Record<PillarName, string> = {
-  Math: "bg-[#EEF2FF] text-[#4338CA]",
+  Math: "bg-[#EFF6FF] text-[#1D4ED8]",
   Storytelling: "bg-[#FFF7ED] text-[#C2410C]",
-  Leadership: "bg-[#F5F3FF] text-[#6D28D9]",
+  Leadership: "bg-[#ECFDF5] text-[#047857]",
   Teamwork: "bg-[#ECFEFF] text-[#0E7490]",
 };
 
@@ -184,9 +184,9 @@ export function CaseStudiesSection({
 
           <a
             href="#codelab"
-            className="inline-flex items-center gap-1.5 self-start rounded-full border border-slate-200/90 bg-white/90 px-4 py-2 text-xs font-semibold text-slate-800 shadow-2xs transition-colors hover:bg-white hover:text-slate-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 sm:self-auto"
+            className="inline-flex items-center gap-1.5 self-start rounded-full border border-slate-200/90 bg-white/90 px-4 py-2 text-xs font-semibold text-slate-800 shadow-2xs transition-colors hover:bg-white hover:text-slate-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 sm:self-auto"
           >
-            <Code2 className="h-3.5 w-3.5 text-indigo-700" aria-hidden="true" />
+            <Code2 className="h-3.5 w-3.5 text-blue-800" aria-hidden="true" />
             <span>{t("Buka GitHub Lab", "GitHub Code Lab")}</span>
             <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
           </a>
@@ -368,7 +368,7 @@ export function CaseStudiesSection({
               <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div className="rounded-2xl border border-slate-200/80 bg-white/85 p-4 sm:p-5">
                   <div className="flex items-center gap-2">
-                    <span className="font-mono text-xs font-bold text-indigo-700">
+                    <span className="font-mono text-xs font-bold text-blue-800">
                       01
                     </span>
                     <h4 className="text-xs font-bold uppercase tracking-wider text-slate-900">
@@ -380,13 +380,13 @@ export function CaseStudiesSection({
                   </p>
                 </div>
 
-                <div className="rounded-2xl border border-indigo-100 bg-indigo-50/45 p-4 sm:p-5">
+                <div className="rounded-2xl border border-blue-100 bg-blue-50/45 p-4 sm:p-5">
                   <div className="flex items-center gap-2">
-                    <span className="font-mono text-xs font-bold text-indigo-700">
+                    <span className="font-mono text-xs font-bold text-blue-800">
                       02
                     </span>
                     <Layers
-                      className="h-3.5 w-3.5 text-indigo-700"
+                      className="h-3.5 w-3.5 text-blue-800"
                       aria-hidden="true"
                     />
                     <h4 className="text-xs font-bold uppercase tracking-wider text-slate-900">
@@ -493,7 +493,7 @@ export function CaseStudiesSection({
                     <div className="flex flex-wrap items-center gap-2">
                       <span className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-slate-100/90 px-3 py-1.5 font-mono text-xs font-medium text-slate-700">
                         <FileCheck2
-                          className="h-3.5 w-3.5 text-indigo-700"
+                          className="h-3.5 w-3.5 text-blue-800"
                           aria-hidden="true"
                         />
                         <span>
@@ -512,7 +512,7 @@ export function CaseStudiesSection({
                         href={`mailto:nurrhmn2084@gmail.com?subject=${encodeURIComponent(
                           `Artifact Request: ${pick(activeStudy.title)}`
                         )}`}
-                        className="inline-flex items-center gap-1.5 rounded-full border border-indigo-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-indigo-800 transition-colors hover:bg-indigo-50"
+                        className="inline-flex items-center gap-1.5 rounded-full border border-blue-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-blue-800 transition-colors hover:bg-blue-50"
                       >
                         <Mail className="h-3.5 w-3.5" aria-hidden="true" />
                         <span>

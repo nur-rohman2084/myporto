@@ -36,8 +36,8 @@ const PILLARS_CONFIG: PillarMeta[] = [
       "Membedah masalah secara kuantitatif melalui pemodelan PDE, skema data terstruktur, dan uji statistik.",
     summaryEn:
       "Deconstructing problems systematically via PDE modeling, structured data schemas, and statistical validation.",
-    badgeBg: "#EEF2FF",
-    badgeFg: "#4338CA",
+    badgeBg: "#EFF6FF",
+    badgeFg: "#1D4ED8",
     Icon: Sigma,
   },
   {
@@ -60,8 +60,8 @@ const PILLARS_CONFIG: PillarMeta[] = [
       "Merumuskan peta jalan program, mengelola anggaran taktis (RAB), serta memandu keputusan berbasis evaluasi.",
     summaryEn:
       "Setting strategic roadmaps, managing tactical budgets (RAB), and guiding decisions with measurable feedback.",
-    badgeBg: "#F5F3FF",
-    badgeFg: "#6D28D9",
+    badgeBg: "#ECFDF5",
+    badgeFg: "#047857",
     Icon: Compass,
   },
   {
@@ -207,7 +207,7 @@ export function PillarsSection({ skills }: PillarsSectionProps) {
                 <a
                   href="#work"
                   onClick={() => handleSelectPillarProof(pillar.key)}
-                  className="inline-flex items-center gap-1 rounded-lg py-1 text-xs font-semibold text-indigo-700 transition-colors hover:text-indigo-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+                  className="inline-flex items-center gap-1 rounded-lg py-1 text-xs font-semibold text-blue-800 transition-colors hover:text-blue-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900"
                 >
                   <span>
                     {t(
@@ -226,7 +226,7 @@ export function PillarsSection({ skills }: PillarsSectionProps) {
       {/* Tools & Analytical Stack Strip */}
       <div className="glass-card mt-8 rounded-3xl p-5 sm:p-6">
         <div className="flex items-center gap-2.5">
-          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-2xl bg-indigo-50 text-indigo-700">
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-2xl bg-blue-50 text-blue-800">
             <Wrench className="h-4 w-4" aria-hidden="true" />
           </span>
           <div>

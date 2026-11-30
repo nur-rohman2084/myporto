@@ -32,8 +32,8 @@ interface LeadershipVoiceSectionProps {
 }
 
 const CATEGORY_BADGE_STYLE: Record<PublicationCategory, string> = {
-  "Research Journalism": "bg-indigo-50 text-indigo-800 border-indigo-200/80",
-  "AI & Tech Advocacy": "bg-violet-50 text-violet-800 border-violet-200/80",
+  "Research Journalism": "bg-blue-50 text-blue-800 border-blue-200/80",
+  "AI & Tech Advocacy": "bg-teal-50 text-teal-800 border-teal-200/80",
   "Data Infographic": "bg-amber-50 text-amber-800 border-amber-200/80",
   "Analytical Essay": "bg-cyan-50 text-cyan-800 border-cyan-200/80",
 };
@@ -120,7 +120,7 @@ export function LeadershipVoiceSection({
                         <h4 className="text-base font-semibold text-slate-950 sm:text-lg">
                           {pick(exp.role)}
                         </h4>
-                        <p className="text-xs font-semibold text-indigo-700 sm:text-sm">
+                        <p className="text-xs font-semibold text-blue-800 sm:text-sm">
                           {exp.organization}
                         </p>
                       </div>
@@ -145,7 +145,7 @@ export function LeadershipVoiceSection({
                         >
                           <span
                             aria-hidden="true"
-                            className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-indigo-600"
+                            className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-blue-700"
                           />
                           <span>{bullet}</span>
                         </li>
@@ -161,7 +161,7 @@ export function LeadershipVoiceSection({
                 type="button"
                 onClick={() => setShowAllRoles((prev) => !prev)}
                 aria-expanded={showAllRoles}
-                className="mt-4 inline-flex min-h-10 w-full cursor-pointer items-center justify-center gap-2 rounded-2xl border border-slate-200/90 bg-white/85 px-4 py-2.5 text-xs font-semibold text-slate-800 shadow-2xs transition-colors hover:bg-white hover:text-slate-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+                className="mt-4 inline-flex min-h-10 w-full cursor-pointer items-center justify-center gap-2 rounded-2xl border border-slate-200/90 bg-white/85 px-4 py-2.5 text-xs font-semibold text-slate-800 shadow-2xs transition-colors hover:bg-white hover:text-slate-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900"
               >
                 {showAllRoles ? (
                   <>
@@ -227,7 +227,7 @@ export function LeadershipVoiceSection({
                         href={pub.linkUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-indigo-700 hover:text-indigo-900"
+                        className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-blue-800 hover:text-blue-950"
                       >
                         <span>
                           {t("Baca Selengkapnya", "Read Publication")}
@@ -256,7 +256,7 @@ export function LeadershipVoiceSection({
             {/* Right Bottom: Verified Licenses & Certifications */}
             <div>
               <div className="mb-4 flex items-center gap-2.5">
-                <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-indigo-100 text-indigo-800">
+                <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-blue-100 text-blue-800">
                   <Award className="h-4 w-4" aria-hidden="true" />
                 </span>
                 <h3 className="text-base font-bold text-slate-950 sm:text-lg">
@@ -274,7 +274,7 @@ export function LeadershipVoiceSection({
                       <div className="min-w-0 flex-1">
                         <div className="flex items-center gap-1.5">
                           <BadgeCheck
-                            className="h-4 w-4 shrink-0 text-indigo-700"
+                            className="h-4 w-4 shrink-0 text-blue-800"
                             aria-hidden="true"
                           />
                           <h4 className="text-sm font-bold text-slate-950">
@@ -299,7 +299,7 @@ export function LeadershipVoiceSection({
                           href={cert.credentialUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex shrink-0 items-center gap-1 rounded-full border border-slate-300 bg-white px-3 py-1.5 font-mono text-xs font-semibold text-slate-800 transition-colors hover:border-indigo-300 hover:bg-indigo-50/70 hover:text-indigo-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+                          className="inline-flex shrink-0 items-center gap-1 rounded-full border border-slate-300 bg-white px-3 py-1.5 font-mono text-xs font-semibold text-slate-800 transition-colors hover:border-blue-300 hover:bg-blue-50/70 hover:text-blue-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900"
                         >
                           <span>{t("Verifikasi", "Verify")}</span>
                           <ArrowUpRight className="h-3 w-3" aria-hidden="true" />

@@ -57,7 +57,7 @@ export function Footer({ profile }: FooterProps) {
 
               <div className="mt-6 flex flex-wrap items-center gap-3 text-xs font-medium text-slate-700 sm:text-sm">
                 <span className="inline-flex items-center gap-1.5 rounded-full border border-slate-200/90 bg-white/90 px-3.5 py-1.5 text-slate-800">
-                  <MapPin className="h-3.5 w-3.5 text-indigo-700" aria-hidden="true" />
+                  <MapPin className="h-3.5 w-3.5 text-blue-800" aria-hidden="true" />
                   <span>{pick(profile.location_public)}</span>
                 </span>
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-3.5 py-1.5 font-mono text-xs font-semibold text-emerald-800">
@@ -80,7 +80,7 @@ export function Footer({ profile }: FooterProps) {
                   type="button"
                   onClick={handleCopyEmail}
                   aria-label={t("Salin alamat email", "Copy email address")}
-                  className="inline-flex shrink-0 cursor-pointer items-center gap-1 rounded-xl border border-slate-200 bg-slate-50 px-2.5 py-1.5 font-mono text-xs font-semibold text-slate-800 transition-colors hover:bg-indigo-50 hover:text-indigo-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+                  className="inline-flex shrink-0 cursor-pointer items-center gap-1 rounded-xl border border-slate-200 bg-slate-50 px-2.5 py-1.5 font-mono text-xs font-semibold text-slate-800 transition-colors hover:bg-blue-50 hover:text-blue-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900"
                 >
                   {copied ? (
                     <>

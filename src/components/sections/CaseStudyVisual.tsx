@@ -17,7 +17,7 @@ export function CaseStudyVisual({ slug }: CaseStudyVisualProps) {
     return (
       <div className="flex h-full w-full flex-col justify-between p-4">
         <div className="flex items-center justify-between gap-2">
-          <span className="rounded-full bg-white/95 px-2.5 py-0.5 font-mono text-xs font-semibold text-indigo-800 shadow-2xs">
+          <span className="rounded-full bg-white/95 px-2.5 py-0.5 font-mono text-xs font-semibold text-blue-800 shadow-2xs">
             Power BI · Star-Schema
           </span>
           <span className="font-mono text-xs font-bold text-emerald-800">
@@ -26,8 +26,8 @@ export function CaseStudyVisual({ slug }: CaseStudyVisualProps) {
         </div>
         <div className="mt-2.5 space-y-1.5 px-1">
           {[
-            { label: "SEO Search", val: "4.46x", width: "92%", color: "bg-indigo-600" },
-            { label: "IG Organic", val: "3.16x", width: "68%", color: "bg-violet-600" },
+            { label: "SEO Search", val: "4.46x", width: "92%", color: "bg-blue-700" },
+            { label: "IG Organic", val: "3.16x", width: "68%", color: "bg-teal-600" },
             { label: "Email CRM", val: "1.85x", width: "44%", color: "bg-sky-600" },
             { label: "Paid Ads", val: "0.01x", width: "8%", color: "bg-rose-500" },
           ].map((bar) => (
@@ -78,10 +78,10 @@ export function CaseStudyVisual({ slug }: CaseStudyVisualProps) {
           <circle cx="46" cy="60" r="5" fill="#EA580C" fillOpacity="0.85" />
           <circle cx="58" cy="56" r="4.5" fill="#EA580C" fillOpacity="0.85" />
           <circle cx="52" cy="65" r="4" fill="#EA580C" fillOpacity="0.85" />
-          <circle cx="112" cy="42" r="5" fill="#4F46E5" fillOpacity="0.85" />
-          <circle cx="126" cy="38" r="5.5" fill="#4F46E5" fillOpacity="0.85" />
-          <circle cx="138" cy="45" r="4.5" fill="#4F46E5" fillOpacity="0.85" />
-          <circle cx="120" cy="49" r="4" fill="#4F46E5" fillOpacity="0.85" />
+          <circle cx="112" cy="42" r="5" fill="#1D4ED8" fillOpacity="0.85" />
+          <circle cx="126" cy="38" r="5.5" fill="#1D4ED8" fillOpacity="0.85" />
+          <circle cx="138" cy="45" r="4.5" fill="#1D4ED8" fillOpacity="0.85" />
+          <circle cx="120" cy="49" r="4" fill="#1D4ED8" fillOpacity="0.85" />
           <circle cx="192" cy="22" r="5.5" fill="#059669" fillOpacity="0.9" />
           <circle cx="206" cy="18" r="6" fill="#059669" fillOpacity="0.9" />
           <circle cx="182" cy="27" r="4.5" fill="#059669" fillOpacity="0.9" />
@@ -95,7 +95,7 @@ export function CaseStudyVisual({ slug }: CaseStudyVisualProps) {
         </svg>
         <div className="flex items-center justify-between text-xs text-slate-700">
           <span>BPS 2025 (RLS · HLS · UHH)</span>
-          <span className="font-mono font-semibold text-indigo-800">
+          <span className="font-mono font-semibold text-blue-800">
             Streamlit + Plotly
           </span>
         </div>
@@ -107,7 +107,7 @@ export function CaseStudyVisual({ slug }: CaseStudyVisualProps) {
     return (
       <div className="flex h-full w-full flex-col justify-between p-4">
         <div className="flex items-center justify-between gap-2">
-          <span className="rounded-full bg-white/95 px-2.5 py-0.5 font-mono text-xs font-semibold text-indigo-800 shadow-2xs">
+          <span className="rounded-full bg-white/95 px-2.5 py-0.5 font-mono text-xs font-semibold text-blue-800 shadow-2xs">
             {t("Analisis Real · 9 Model ML", "Real Analysis · 9 ML Models")}
           </span>
           <span className="font-mono text-xs font-bold text-emerald-800">
@@ -137,11 +137,11 @@ export function CaseStudyVisual({ slug }: CaseStudyVisualProps) {
           <path
             d="M 20 74 C 65 36, 118 16, 152 16 C 182 16, 204 24, 220 32"
             fill="none"
-            stroke="#4338CA"
+            stroke="#1D4ED8"
             strokeWidth="2.5"
             strokeLinecap="round"
           />
-          <circle cx="152" cy="16" r="4" fill="#4338CA" />
+          <circle cx="152" cy="16" r="4" fill="#1D4ED8" />
           <circle cx="83" cy="38" r="3.5" fill="#D97706" />
         </svg>
         <div className="flex items-center justify-between text-xs text-slate-700">
@@ -174,7 +174,7 @@ export function CaseStudyVisual({ slug }: CaseStudyVisualProps) {
             <radialGradient id="hotspotGlow" cx="55%" cy="52%" r="42%">
               <stop offset="0%" stopColor="#EF4444" stopOpacity="0.78" />
               <stop offset="55%" stopColor="#F59E0B" stopOpacity="0.42" />
-              <stop offset="100%" stopColor="#E0E7FF" stopOpacity="0.0" />
+              <stop offset="100%" stopColor="#DBEAFE" stopOpacity="0.0" />
             </radialGradient>
           </defs>
           <rect x="16" y="10" width="208" height="68" rx="8" fill="#F8FAFC" />
@@ -189,11 +189,11 @@ export function CaseStudyVisual({ slug }: CaseStudyVisualProps) {
             strokeWidth="1.5"
             strokeDasharray="3 2"
           />
-          <path d="M 38 60 L 62 50" stroke="#4338CA" strokeWidth="1.6" strokeLinecap="round" />
-          <path d="M 58 49 L 62 50 L 60 54" fill="none" stroke="#4338CA" strokeWidth="1.6" />
-          <path d="M 46 34 L 70 24" stroke="#4338CA" strokeWidth="1.6" strokeLinecap="round" />
-          <path d="M 66 23 L 70 24 L 68 28" fill="none" stroke="#4338CA" strokeWidth="1.6" />
-          <path d="M 172 58 L 196 48" stroke="#4338CA" strokeWidth="1.6" strokeLinecap="round" />
+          <path d="M 38 60 L 62 50" stroke="#1D4ED8" strokeWidth="1.6" strokeLinecap="round" />
+          <path d="M 58 49 L 62 50 L 60 54" fill="none" stroke="#1D4ED8" strokeWidth="1.6" />
+          <path d="M 46 34 L 70 24" stroke="#1D4ED8" strokeWidth="1.6" strokeLinecap="round" />
+          <path d="M 66 23 L 70 24 L 68 28" fill="none" stroke="#1D4ED8" strokeWidth="1.6" />
+          <path d="M 172 58 L 196 48" stroke="#1D4ED8" strokeWidth="1.6" strokeLinecap="round" />
         </svg>
         <div className="flex items-center justify-between text-xs text-slate-700">
           <span>{t("Angin & Kelembapan ERA5", "ERA5 Wind & Moisture")}</span>
@@ -209,7 +209,7 @@ export function CaseStudyVisual({ slug }: CaseStudyVisualProps) {
     return (
       <div className="flex h-full w-full flex-col justify-between p-4">
         <div className="flex items-center justify-between gap-2">
-          <span className="rounded-full bg-white/95 px-2.5 py-0.5 font-mono text-xs font-semibold text-violet-800 shadow-2xs">
+          <span className="rounded-full bg-white/95 px-2.5 py-0.5 font-mono text-xs font-semibold text-teal-800 shadow-2xs">
             PRD · Youth Fintech
           </span>
           <span className="font-mono text-xs font-bold text-emerald-800">
@@ -226,7 +226,7 @@ export function CaseStudyVisual({ slug }: CaseStudyVisualProps) {
             </span>
           </div>
           <div className="mt-2.5 h-2.5 w-full overflow-hidden rounded-full bg-white/90">
-            <div className="h-full w-[82%] rounded-full bg-indigo-600" />
+            <div className="h-full w-[82%] rounded-full bg-teal-700" />
           </div>
           <div className="mt-2.5 flex items-center justify-between text-xs text-slate-700">
             <span>{t("Napas Kas: +19 Hari", "Runway: +19 Days")}</span>
@@ -237,7 +237,7 @@ export function CaseStudyVisual({ slug }: CaseStudyVisualProps) {
         </div>
         <div className="flex items-center justify-between text-xs text-slate-700">
           <span>{t("9 Modul Preventif", "9 Preventive Modules")}</span>
-          <span className="font-mono font-semibold text-violet-800">
+          <span className="font-mono font-semibold text-teal-800">
             Freemium + B2B
           </span>
         </div>
@@ -249,7 +249,7 @@ export function CaseStudyVisual({ slug }: CaseStudyVisualProps) {
   return (
     <div className="flex h-full w-full flex-col justify-between p-4">
       <div className="flex items-center justify-between gap-2">
-        <span className="rounded-full bg-white/95 px-2.5 py-0.5 font-mono text-xs font-semibold text-indigo-800 shadow-2xs">
+        <span className="rounded-full bg-white/95 px-2.5 py-0.5 font-mono text-xs font-semibold text-blue-800 shadow-2xs">
           Fourier · Laplace 2D · ML
         </span>
         <span className="font-mono text-xs font-bold text-slate-900">
@@ -264,13 +264,13 @@ export function CaseStudyVisual({ slug }: CaseStudyVisualProps) {
         <path
           d="M 16 68 Q 70 6, 120 44 T 224 22"
           fill="none"
-          stroke="#7C3AED"
+          stroke="#0F766E"
           strokeWidth="2"
         />
         <path
           d="M 16 68 Q 120 8, 224 68"
           fill="none"
-          stroke="#4338CA"
+          stroke="#1D4ED8"
           strokeWidth="2.4"
         />
         <path
@@ -283,7 +283,7 @@ export function CaseStudyVisual({ slug }: CaseStudyVisualProps) {
       </svg>
       <div className="flex items-center justify-between text-xs text-slate-700">
         <span>Sturm–Liouville PDE</span>
-        <span className="font-mono font-semibold text-indigo-800">
+        <span className="font-mono font-semibold text-blue-800">
           {t("Prediktor Surrogate", "Surrogate Predictor")}
         </span>
       </div>

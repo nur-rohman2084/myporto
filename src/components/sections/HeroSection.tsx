@@ -68,16 +68,16 @@ export function HeroSection({ profile }: HeroSectionProps) {
           {/* Primary Name (H1) & Capability Role */}
           <h1 className="font-display mt-5 text-4xl font-semibold tracking-[-0.03em] text-slate-950 sm:text-5xl lg:text-[3.5rem] lg:leading-[1.08]">
             {pick(profile.full_name)}
-            <span className="font-display mt-2 block text-2xl font-medium tracking-[-0.02em] text-indigo-800 sm:text-3xl lg:text-[2.1rem] lg:leading-tight">
+            <span className="font-display mt-2 block text-2xl font-medium tracking-[-0.02em] text-blue-800 sm:text-3xl lg:text-[2.1rem] lg:leading-tight">
               {pick(profile.headline)}
             </span>
           </h1>
 
           {/* Core Brand Statement & Concise Executive Bio */}
-          <p className="mt-4 text-base font-medium leading-relaxed text-slate-800 sm:text-[1.0625rem]">
+          <p className="mt-4 max-w-[60ch] text-base font-medium leading-relaxed text-slate-800 sm:text-[1.0625rem]">
             {pick(profile.subheadline)}
           </p>
-          <p className="mt-2.5 max-w-2xl text-sm leading-relaxed text-slate-600 sm:text-base">
+          <p className="mt-2.5 max-w-[60ch] text-sm leading-relaxed text-slate-600 sm:text-base">
             {pick(profile.bio_short)}
           </p>
 
@@ -85,7 +85,7 @@ export function HeroSection({ profile }: HeroSectionProps) {
           <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
             <a
               href="#work"
-              className="btn-aurora inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-medium tracking-[-0.01em] hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+              className="btn-aurora inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-medium tracking-[-0.01em] hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900"
             >
               <span>{t("Jelajahi Studi Kasus", "Explore My Work")}</span>
               <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
@@ -95,19 +95,19 @@ export function HeroSection({ profile }: HeroSectionProps) {
               href={profile.linkedin_url}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-slate-200/90 bg-white/90 px-5 py-3 text-sm font-medium text-slate-800 shadow-2xs backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 hover:border-slate-300 hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+              className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-slate-200/90 bg-white/90 px-5 py-3 text-sm font-medium text-slate-800 shadow-2xs backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 hover:border-slate-300 hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900"
             >
               <span>{t("Terhubung di LinkedIn", "Connect on LinkedIn")}</span>
-              <ArrowUpRight className="h-4 w-4 text-indigo-700" aria-hidden="true" />
+              <ArrowUpRight className="h-4 w-4 text-blue-800" aria-hidden="true" />
             </a>
 
             <a
               href={`mailto:${profile.email}?subject=${encodeURIComponent(
                 "Internship / Collaboration Inquiry — Mohamad Nur Rohman"
               )}`}
-              className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-transparent px-4 py-3 text-sm font-medium text-slate-700 transition-colors hover:bg-white/75 hover:text-slate-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+              className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-transparent px-4 py-3 text-sm font-medium text-slate-700 transition-colors hover:bg-white/75 hover:text-slate-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900"
             >
-              <Mail className="h-4 w-4 text-indigo-700" aria-hidden="true" />
+              <Mail className="h-4 w-4 text-blue-800" aria-hidden="true" />
               <span>{t("Kirim Email", "Send Email")}</span>
             </a>
           </div>
@@ -117,7 +117,7 @@ export function HeroSection({ profile }: HeroSectionProps) {
             <div className="flex flex-wrap items-center gap-x-3 gap-y-2 text-xs font-semibold text-slate-700 sm:text-sm">
               {ecosystemBadges.map((item, idx) => (
                 <span key={item} className="inline-flex items-center gap-3">
-                  <span className="transition-colors hover:text-indigo-800">
+                  <span className="transition-colors hover:text-blue-800">
                     {item}
                   </span>
                   {idx < ecosystemBadges.length - 1 && (
@@ -131,34 +131,34 @@ export function HeroSection({ profile }: HeroSectionProps) {
           </div>
         </div>
 
-        {/* Right Column (5/12): Luminous Portrait Stage + Verified Impact Cards */}
+        {/* Right Column (5/12): Daylight Studio Portrait Stage + Verified Impact Cards */}
         <div className="relative mx-auto w-full max-w-[332px] sm:max-w-[368px] lg:col-span-5">
           <div className="relative mx-auto h-[375px] w-full sm:h-[445px]">
-            {/* Layer 1: Soft Ambient Indigo-Sky Halo */}
+            {/* Layer 1: Soft Ambient Daylight Halo */}
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute -inset-4 rounded-[36px] bg-sky-200/40 blur-2xl"
+              className="pointer-events-none absolute -inset-4 rounded-[36px] bg-sky-200/35 blur-2xl"
             />
 
             {/* Layer 2: Soft Rotated Glass Backplate */}
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-0 rotate-[2.5deg] rounded-[28px] border border-white/90 bg-white/55 shadow-md backdrop-blur-md"
+              className="pointer-events-none absolute inset-0 rotate-[2deg] rounded-[28px] border border-slate-200/80 bg-white/60 shadow-sm backdrop-blur-md"
             />
 
             {/* Layer 3: Upright Crisp Glass Frame */}
             <div className="glass-card absolute inset-0 overflow-hidden rounded-[28px] p-2.5">
-              {/* Layer 4: Inner Studio Stage */}
-              <div className="relative h-full w-full overflow-hidden rounded-[20px] bg-gradient-to-b from-[#DBEAFE] via-[#E0E7FF] to-[#E9D5FF]">
+              {/* Layer 4: Inner Daylight Studio Stage (Zero Purple/Lavender) */}
+              <div className="relative h-full w-full overflow-hidden rounded-[20px] bg-gradient-to-b from-[#F1F5F9] via-[#E2E8F0] to-[#DBEAFE]">
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute top-6 left-1/2 h-64 w-64 -translate-x-1/2 rounded-full bg-white/85 blur-2xl"
+                  className="pointer-events-none absolute top-6 left-1/2 h-64 w-64 -translate-x-1/2 rounded-full bg-white/90 blur-2xl"
                 />
 
-                {/* Subtle Concentric Orbital Rings */}
+                {/* Subtle Concentric Orbital Ring */}
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute top-10 left-1/2 h-64 w-64 -translate-x-1/2 rounded-full border border-white/65"
+                  className="pointer-events-none absolute top-10 left-1/2 h-64 w-64 -translate-x-1/2 rounded-full border border-white/75"
                 />
 
                 {/* Transparent WebP Portrait */}
@@ -171,12 +171,12 @@ export function HeroSection({ profile }: HeroSectionProps) {
                   fetchPriority="high"
                   loading="eager"
                   decoding="sync"
-                  className="relative z-10 h-full w-full select-none object-contain object-bottom pt-3 drop-shadow-[0_18px_28px_rgba(30,27,75,0.2)]"
+                  className="relative z-10 h-full w-full select-none object-contain object-bottom pt-3 drop-shadow-[0_16px_26px_rgba(15,23,42,0.18)]"
                 />
 
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-14 bg-gradient-to-t from-slate-950/12 via-transparent to-transparent"
+                  className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-14 bg-gradient-to-t from-slate-950/10 via-transparent to-transparent"
                 />
               </div>
             </div>

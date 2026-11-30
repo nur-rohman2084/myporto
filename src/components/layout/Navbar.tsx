@@ -128,10 +128,10 @@ export function Navbar({ profile }: NavbarProps) {
 
           <a
             href="#contact"
-            className="hidden items-center gap-1.5 rounded-full border border-slate-300/90 bg-white px-4 py-2 text-xs font-semibold text-slate-900 shadow-2xs transition-colors hover:border-slate-400 hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 sm:inline-flex sm:text-sm"
+            className="hidden items-center gap-1.5 rounded-full border border-slate-300/90 bg-white px-4 py-2 text-xs font-semibold text-slate-900 shadow-2xs transition-colors hover:border-slate-400 hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 sm:inline-flex sm:text-sm"
           >
             <span>{t("Hubungi Saya", "Let's Talk")}</span>
-            <ArrowUpRight className="h-3.5 w-3.5 text-indigo-700" aria-hidden="true" />
+            <ArrowUpRight className="h-3.5 w-3.5 text-blue-800" aria-hidden="true" />
           </a>
 
           <button

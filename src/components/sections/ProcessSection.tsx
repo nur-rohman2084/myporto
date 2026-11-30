@@ -78,7 +78,7 @@ export function ProcessSection() {
               className="py-4 first:pt-0 last:pb-0 sm:py-0 lg:px-6 lg:first:pl-0 lg:last:pr-0"
             >
               <div className="flex items-center justify-between">
-                <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-indigo-50 text-indigo-800">
+                <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-blue-50 text-blue-800">
                   <StepIcon className="h-4 w-4" aria-hidden="true" />
                 </span>
                 {idx < steps.length - 1 && (

@@ -78,7 +78,7 @@ export function AboutSection({ profile }: AboutSectionProps) {
                     <h3 className="text-sm font-semibold text-slate-950 sm:text-base">
                       {pick(profile.education_uni)}
                     </h3>
-                    <span className="font-mono text-xs font-semibold text-indigo-700">
+                    <span className="font-mono text-xs font-semibold text-blue-800">
                       {pick(profile.education_period)}
                     </span>
                   </div>

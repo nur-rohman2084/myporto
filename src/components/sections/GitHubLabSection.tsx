@@ -175,7 +175,7 @@ export function GitHubLabSection({ repos, githubUrl }: GitHubLabSectionProps) {
           const dotColor =
             (repo.primaryLanguage &&
               LANGUAGE_DOT_COLORS[repo.primaryLanguage]) ||
-            "#4F46E5";
+            "#1D4ED8";
 
           return (
             <article
@@ -190,7 +190,7 @@ export function GitHubLabSection({ repos, githubUrl }: GitHubLabSectionProps) {
 
                   <div className="flex items-center gap-2">
                     {repo.isFeaturedRepo && (
-                      <span className="rounded-full bg-indigo-50 px-2.5 py-0.5 font-mono text-xs font-semibold text-indigo-800">
+                      <span className="rounded-full bg-blue-50 px-2.5 py-0.5 font-mono text-xs font-semibold text-blue-800">
                         {t("Unggulan", "Featured")}
                       </span>
                     )}

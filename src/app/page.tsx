@@ -17,30 +17,23 @@ export default async function PublicPortfolioPage() {
 
   return (
     <div className="aurora-canvas relative isolate min-h-screen overflow-x-clip">
-      {/* Luminous Aurora Ambient Orbs (Softened for calm analytical reading) */}
+      {/* Subtle Daylight Ambient Light (Zero Purple Haze) */}
       <div
         aria-hidden="true"
         className="pointer-events-none fixed inset-0 -z-10 overflow-hidden print:hidden"
       >
         <div
-          className="absolute -top-28 right-[-4%] h-[480px] w-[480px] rounded-full blur-[115px]"
+          className="absolute -top-28 right-[-4%] h-[460px] w-[460px] rounded-full blur-[120px]"
           style={{
             background:
-              "radial-gradient(circle, rgba(165, 180, 252, 0.28) 0%, rgba(196, 181, 253, 0.18) 55%, transparent 100%)",
+              "radial-gradient(circle, rgba(186, 230, 253, 0.26) 0%, rgba(219, 234, 254, 0.16) 55%, transparent 100%)",
           }}
         />
         <div
-          className="absolute top-[30%] -left-28 h-[420px] w-[420px] rounded-full blur-[110px]"
+          className="absolute top-[34%] -left-28 h-[420px] w-[420px] rounded-full blur-[115px]"
           style={{
             background:
-              "radial-gradient(circle, rgba(186, 230, 253, 0.26) 0%, rgba(165, 243, 252, 0.16) 55%, transparent 100%)",
-          }}
-        />
-        <div
-          className="absolute top-[60%] right-[4%] h-[480px] w-[480px] rounded-full blur-[120px]"
-          style={{
-            background:
-              "radial-gradient(circle, rgba(199, 210, 254, 0.24) 0%, rgba(221, 214, 254, 0.16) 55%, transparent 100%)",
+              "radial-gradient(circle, rgba(224, 242, 254, 0.24) 0%, rgba(241, 245, 249, 0.14) 55%, transparent 100%)",
           }}
         />
       </div>

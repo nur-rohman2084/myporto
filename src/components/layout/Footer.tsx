@@ -115,6 +115,12 @@ export function Footer({ profile }: FooterProps) {
                     rel="noopener noreferrer"
                     className="inline-flex min-h-10 items-center justify-center gap-1.5 rounded-full border border-slate-300 bg-white px-3 py-2 text-xs font-semibold text-slate-800 transition-colors hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
                   >
+                    <img
+                      src="/images/linkedin.webp"
+                      alt=""
+                      aria-hidden="true"
+                      className="h-3.5 w-3.5 shrink-0 object-contain"
+                    />
                     <span>LinkedIn</span>
                     <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                   </a>

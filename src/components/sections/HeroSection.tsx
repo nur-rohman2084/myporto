@@ -97,6 +97,12 @@ export function HeroSection({ profile }: HeroSectionProps) {
               rel="noopener noreferrer"
               className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-slate-200/90 bg-white/90 px-5 py-3 text-sm font-medium text-slate-800 shadow-2xs backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 hover:border-slate-300 hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900"
             >
+              <img
+                src="/images/linkedin.webp"
+                alt=""
+                aria-hidden="true"
+                className="h-4 w-4 shrink-0 object-contain"
+              />
               <span>{t("Terhubung di LinkedIn", "Connect on LinkedIn")}</span>
               <ArrowUpRight className="h-4 w-4 text-blue-800" aria-hidden="true" />
             </a>

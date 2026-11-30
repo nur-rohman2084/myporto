@@ -102,6 +102,16 @@ export function HeroSection({ profile }: HeroSectionProps) {
             </a>
 
             <a
+              href={profile.instagram_url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-slate-200/90 bg-white/90 px-5 py-3 text-sm font-medium text-slate-800 shadow-2xs backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 hover:border-slate-300 hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900"
+            >
+              <span>Instagram</span>
+              <ArrowUpRight className="h-4 w-4 text-blue-800" aria-hidden="true" />
+            </a>
+
+            <a
               href={`mailto:${profile.email}?subject=${encodeURIComponent(
                 "Internship / Collaboration Inquiry — Mohamad Nur Rohman"
               )}`}

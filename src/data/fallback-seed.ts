@@ -103,6 +103,11 @@ export const FALLBACK_RAW_PROFILE_ROWS: RawProfileRow[] = [
     "value_en": "https://github.com/nur-rohman2084"
   },
   {
+    "key": "instagram_url",
+    "value_id": "https://www.instagram.com/nurrohman.mnr/?hl=id",
+    "value_en": "https://www.instagram.com/nurrohman.mnr/?hl=id"
+  },
+  {
     "key": "education_uni",
     "value_id": "Universitas Sebelas Maret (UNS)",
     "value_en": "Universitas Sebelas Maret (UNS)"
@@ -799,6 +804,7 @@ export function buildPortfolioProfile(rows: RawProfileRow[]): PortfolioProfile {
     "email",
     "linkedin_url",
     "github_url",
+    "instagram_url",
     "education_uni",
     "education_major",
     "education_period",
@@ -861,6 +867,10 @@ export function buildPortfolioProfile(rows: RawProfileRow[]): PortfolioProfile {
       "https://www.linkedin.com/in/nurrohman2084"
     ).id,
     github_url: pick("github_url", "https://github.com/nur-rohman2084").id,
+    instagram_url: pick(
+      "instagram_url",
+      "https://www.instagram.com/nurrohman.mnr/?hl=id"
+    ).id,
     education_uni: pick("education_uni", "Universitas Sebelas Maret (UNS)"),
     education_major: pick(
       "education_major",

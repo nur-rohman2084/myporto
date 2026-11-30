@@ -157,6 +157,7 @@ export interface PortfolioProfile {
   email: string;
   linkedin_url: string;
   github_url: string;
+  instagram_url: string;
   education_uni: BilingualText;
   education_major: BilingualText;
   education_period: BilingualText;

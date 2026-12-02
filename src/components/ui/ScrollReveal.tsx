@@ -11,6 +11,7 @@ import {
   ensureGsapRegistered,
   gsap,
   prefersReducedMotion,
+  ScrollTrigger,
 } from "@/lib/motion";
 
 export type RevealVariant =
@@ -32,33 +33,34 @@ interface ScrollRevealProps {
   as?: ElementType;
 }
 
-function getFromVars(variant: RevealVariant): gsap.TweenVars {
+function getFromVars(variant: RevealVariant, fromTop = false): gsap.TweenVars {
   switch (variant) {
     case "fade-down":
-      return { opacity: 0, y: -22 };
+      return { opacity: 0, y: fromTop ? 20 : -22 };
     case "fade-left":
       return { opacity: 0, x: -24 };
     case "fade-right":
       return { opacity: 0, x: 24 };
     case "zoom-in":
-      return { opacity: 0, y: 16, scale: 0.96 };
+      return { opacity: 0, y: fromTop ? -14 : 16, scale: 0.96 };
     case "fade-up":
     default:
-      return { opacity: 0, y: 26 };
+      return { opacity: 0, y: fromTop ? -18 : 26 };
   }
 }
 
 /**
- * GSAP ScrollTrigger once-only (`once: true`) reveal container with `gsap.context()`
- * cleanup. Elements never revert to `opacity: 0` on fast scroll or anchor jumps,
- * and respect `prefers-reduced-motion: reduce`.
+ * Repeatable GSAP ScrollTrigger reveal container with `gsap.context()` cleanup.
+ * Replays smoothly when scrolling both down (`onEnter`) and up (`onEnterBack`),
+ * resets only after leaving the viewport completely, and guarantees visible
+ * elements never get stuck at `opacity: 0` on fast scroll, anchor jumps, or tab filters.
  */
 export function ScrollReveal({
   children,
   className = "",
   variant = "fade-up",
   delay = 0,
-  duration = 720,
+  duration = 680,
   as: Component = "div",
 }: ScrollRevealProps) {
   const ref = useRef<HTMLElement | null>(null);
@@ -70,44 +72,63 @@ export function ScrollReveal({
     ensureGsapRegistered();
 
     const ctx = gsap.context(() => {
+      const playReveal = (fromTop: boolean, useDelay: boolean) => {
+        gsap.fromTo(
+          node,
+          { ...getFromVars(variant, fromTop), willChange: "transform, opacity" },
+          {
+            opacity: 1,
+            x: 0,
+            y: 0,
+            scale: 1,
+            duration: duration / 1000,
+            delay: useDelay ? delay / 1000 : 0,
+            ease: EASE_MOTION,
+            overwrite: "auto",
+            clearProps: "transform,willChange",
+          }
+        );
+      };
+
+      const resetHidden = (forTopReentry: boolean) => {
+        gsap.killTweensOf(node);
+        gsap.set(node, getFromVars(variant, forTopReentry));
+      };
+
       const rect = node.getBoundingClientRect();
+      const inViewportNow =
+        rect.top < window.innerHeight * 0.96 && rect.bottom > window.innerHeight * 0.04;
 
-      // If already scrolled past above the viewport (e.g., direct hash jump), keep visible immediately
-      if (rect.bottom < 0) {
-        gsap.set(node, { clearProps: "transform,opacity,willChange" });
-        return;
+      if (inViewportNow) {
+        playReveal(false, true);
+      } else if (rect.bottom <= window.innerHeight * 0.04) {
+        // Mounted above current scroll position -> prime for smooth re-entry on scroll up
+        resetHidden(true);
+      } else {
+        // Mounted below current scroll position -> prime for smooth entry on scroll down
+        resetHidden(false);
       }
 
-      const fromVars: gsap.TweenVars = {
-        ...getFromVars(variant),
-        willChange: "transform, opacity",
-      };
-
-      const toVars: gsap.TweenVars = {
-        opacity: 1,
-        x: 0,
-        y: 0,
-        scale: 1,
-        duration: duration / 1000,
-        delay: delay / 1000,
-        ease: EASE_MOTION,
-        clearProps: "transform,opacity,willChange",
-      };
-
-      // If already visible inside the viewport on mount (initial hero, tab filter, or expanded cards), animate immediately
-      if (rect.top < window.innerHeight * 0.94) {
-        gsap.fromTo(node, fromVars, toVars);
-        return;
-      }
-
-      gsap.fromTo(node, fromVars, {
-        ...toVars,
-        scrollTrigger: {
-          trigger: node,
-          start: "top 92%",
-          once: true,
-          fastScrollEnd: true,
-          invalidateOnRefresh: true,
+      ScrollTrigger.create({
+        trigger: node,
+        start: "top 94%",
+        end: "bottom 6%",
+        invalidateOnRefresh: true,
+        onEnter: () => playReveal(false, true),
+        onEnterBack: () => playReveal(true, false),
+        onLeave: () => resetHidden(true),
+        onLeaveBack: () => resetHidden(false),
+        onRefresh: (self) => {
+          if (self.isActive) {
+            gsap.killTweensOf(node);
+            gsap.set(node, {
+              opacity: 1,
+              x: 0,
+              y: 0,
+              scale: 1,
+              clearProps: "transform,willChange",
+            });
+          }
         },
       });
     }, node);

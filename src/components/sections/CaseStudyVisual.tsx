@@ -7,6 +7,7 @@ import {
   ensureGsapRegistered,
   gsap,
   prefersReducedMotion,
+  ScrollTrigger,
 } from "@/lib/motion";
 
 interface CaseStudyVisualProps {
@@ -15,7 +16,7 @@ interface CaseStudyVisualProps {
 
 /**
  * Renders crisp, authentic analytical micro-visualizations inside each Case Study
- * `.glass-inner-stage` preview box with once-only GSAP entrance animations
+ * `.glass-inner-stage` preview box with repeatable GSAP entrance animations
  * (bars, scatter, curves, PDE wind arrows, cashflow gauge, thermal modes) and
  * subtle hover micro-accents that preserve full KPI readability.
  */
@@ -32,26 +33,32 @@ export function CaseStudyVisual({ slug }: CaseStudyVisualProps) {
     ensureGsapRegistered();
 
     const ctx = gsap.context(() => {
-      const rect = container.getBoundingClientRect();
-      if (rect.bottom < 0) return;
-
-      const isInitiallyVisible = rect.top < window.innerHeight * 0.94;
+      const bars = container.querySelectorAll<HTMLElement>('[data-anim="bar"]');
+      const drawPaths = container.querySelectorAll<SVGGeometryElement>(
+        '[data-anim="draw-path"]'
+      );
+      const clipRects = container.querySelectorAll<SVGRectElement>(
+        '[data-anim="clip-reveal"]'
+      );
+      const dots = container.querySelectorAll<SVGElement>('[data-anim="dot"]');
+      const glows = container.querySelectorAll<SVGElement>('[data-anim="glow"]');
 
       const tl = gsap.timeline({
+        paused: true,
         defaults: { ease: EASE_MOTION },
-        scrollTrigger: isInitiallyVisible
-          ? undefined
-          : {
-              trigger: container,
-              start: "top 90%",
-              once: true,
-              fastScrollEnd: true,
-              invalidateOnRefresh: true,
-            },
+        onComplete: () => {
+          const targets = [
+            ...Array.from(bars),
+            ...Array.from(dots),
+            ...Array.from(glows),
+          ];
+          if (targets.length > 0) {
+            gsap.set(targets, { clearProps: "transform" });
+          }
+        },
       });
 
       // 1. Horizontal Bars & Gauges (scaleX from left)
-      const bars = container.querySelectorAll<HTMLElement>('[data-anim="bar"]');
       if (bars.length > 0) {
         tl.fromTo(
           bars,
@@ -60,29 +67,21 @@ export function CaseStudyVisual({ slug }: CaseStudyVisualProps) {
             scaleX: 1,
             duration: 0.78,
             stagger: 0.08,
-            clearProps: "transform",
           },
           0.06
         );
       }
 
       // 2. Solid SVG paths drawn with exact stroke-dashoffset
-      const drawPaths = container.querySelectorAll<SVGGeometryElement>(
-        '[data-anim="draw-path"]'
-      );
       if (drawPaths.length > 0) {
         drawPaths.forEach((path, idx) => {
           const length = path.getTotalLength();
-          gsap.set(path, {
-            strokeDasharray: length,
-            strokeDashoffset: length,
-          });
-          tl.to(
+          tl.fromTo(
             path,
+            { strokeDasharray: length, strokeDashoffset: length },
             {
               strokeDashoffset: 0,
               duration: 0.85,
-              clearProps: "strokeDasharray,strokeDashoffset",
             },
             0.08 + idx * 0.1
           );
@@ -90,9 +89,6 @@ export function CaseStudyVisual({ slug }: CaseStudyVisualProps) {
       }
 
       // 3. Clipped Dashed SVG Curves (preserves native stroke-dasharray while drawing left-to-right)
-      const clipRects = container.querySelectorAll<SVGRectElement>(
-        '[data-anim="clip-reveal"]'
-      );
       if (clipRects.length > 0) {
         tl.fromTo(
           clipRects,
@@ -107,7 +103,6 @@ export function CaseStudyVisual({ slug }: CaseStudyVisualProps) {
       }
 
       // 4. Scatter / Threshold Dots
-      const dots = container.querySelectorAll<SVGElement>('[data-anim="dot"]');
       if (dots.length > 0) {
         tl.fromTo(
           dots,
@@ -117,14 +112,12 @@ export function CaseStudyVisual({ slug }: CaseStudyVisualProps) {
             opacity: 1,
             duration: 0.45,
             stagger: 0.04,
-            clearProps: "transform,opacity",
           },
           0.1
         );
       }
 
       // 5. PDE Hotspot Thermal Glow
-      const glows = container.querySelectorAll<SVGElement>('[data-anim="glow"]');
       if (glows.length > 0) {
         tl.fromTo(
           glows,
@@ -133,11 +126,35 @@ export function CaseStudyVisual({ slug }: CaseStudyVisualProps) {
             scale: 1,
             opacity: 1,
             duration: 0.85,
-            clearProps: "transform,opacity",
           },
           0.05
         );
       }
+
+      const rect = container.getBoundingClientRect();
+      const inViewNow =
+        rect.top < window.innerHeight * 0.95 && rect.bottom > window.innerHeight * 0.05;
+      if (inViewNow) {
+        tl.restart();
+      } else {
+        tl.pause(0);
+      }
+
+      ScrollTrigger.create({
+        trigger: container,
+        start: "top 92%",
+        end: "bottom 6%",
+        invalidateOnRefresh: true,
+        onEnter: () => tl.restart(),
+        onEnterBack: () => tl.restart(),
+        onLeave: () => tl.pause(0),
+        onLeaveBack: () => tl.pause(0),
+        onRefresh: (self) => {
+          if (self.isActive) {
+            tl.progress(1);
+          }
+        },
+      });
     }, container);
 
     return () => ctx.revert();

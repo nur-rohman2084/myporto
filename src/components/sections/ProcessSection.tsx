@@ -9,6 +9,7 @@ import {
   ensureGsapRegistered,
   gsap,
   prefersReducedMotion,
+  ScrollTrigger,
 } from "@/lib/motion";
 
 export function ProcessSection() {
@@ -72,36 +73,66 @@ export function ProcessSection() {
     ensureGsapRegistered();
 
     const ctx = gsap.context(() => {
-      const rect = card.getBoundingClientRect();
-
-      // 1. Sequential once-only reveal for the 4 steps (never reverts to opacity: 0)
+      // 1. Sequential repeatable reveal for the 4 steps
       const validSteps = stepRefs.current.filter(
         (el): el is HTMLDivElement => el !== null
       );
 
-      if (validSteps.length > 0 && rect.bottom >= 0) {
-        const isAlreadyVisible = rect.top < window.innerHeight * 0.92;
-        gsap.fromTo(
-          validSteps,
-          { opacity: 0, y: 22, willChange: "transform, opacity" },
-          {
-            opacity: 1,
-            y: 0,
-            duration: 0.7,
-            stagger: 0.11,
-            ease: EASE_MOTION,
-            clearProps: "transform,opacity,willChange",
-            scrollTrigger: isAlreadyVisible
-              ? undefined
-              : {
-                  trigger: card,
-                  start: "top 88%",
-                  once: true,
-                  fastScrollEnd: true,
-                  invalidateOnRefresh: true,
-                },
-          }
-        );
+      if (validSteps.length > 0) {
+        const playSteps = (fromTop: boolean) => {
+          gsap.fromTo(
+            validSteps,
+            {
+              opacity: 0,
+              y: fromTop ? -18 : 22,
+              willChange: "transform, opacity",
+            },
+            {
+              opacity: 1,
+              y: 0,
+              duration: 0.68,
+              stagger: 0.1,
+              ease: EASE_MOTION,
+              overwrite: "auto",
+              clearProps: "transform,willChange",
+            }
+          );
+        };
+
+        const resetSteps = (forTop: boolean) => {
+          gsap.killTweensOf(validSteps);
+          gsap.set(validSteps, { opacity: 0, y: forTop ? -18 : 22 });
+        };
+
+        const rect = card.getBoundingClientRect();
+        const inViewNow =
+          rect.top < window.innerHeight * 0.94 && rect.bottom > window.innerHeight * 0.06;
+        if (inViewNow) {
+          playSteps(false);
+        } else {
+          resetSteps(rect.bottom <= window.innerHeight * 0.06);
+        }
+
+        ScrollTrigger.create({
+          trigger: card,
+          start: "top 90%",
+          end: "bottom 6%",
+          invalidateOnRefresh: true,
+          onEnter: () => playSteps(false),
+          onEnterBack: () => playSteps(true),
+          onLeave: () => resetSteps(true),
+          onLeaveBack: () => resetSteps(false),
+          onRefresh: (self) => {
+            if (self.isActive) {
+              gsap.killTweensOf(validSteps);
+              gsap.set(validSteps, {
+                opacity: 1,
+                y: 0,
+                clearProps: "transform,willChange",
+              });
+            }
+          },
+        });
       }
 
       // 2. Scroll-synchronized SVG line + directional arrow drawing (stroke-dashoffset)

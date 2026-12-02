@@ -9,6 +9,7 @@ import {
   ensureGsapRegistered,
   gsap,
   prefersReducedMotion,
+  ScrollTrigger,
 } from "@/lib/motion";
 import type { PortfolioProfile } from "@/types/portfolio";
 
@@ -51,7 +52,7 @@ export function AboutSection({ profile }: AboutSectionProps) {
   const sectionRef = useRef<HTMLElement | null>(null);
   const counterRefs = useRef<Array<HTMLParagraphElement | null>>([]);
 
-  // Brief once-only count-up animation for 90%, 100+, 20+ when #about enters viewport
+  // Repeatable count-up animation for 90%, 100+, 20+ whenever #about enters viewport
   useEffect(() => {
     const section = sectionRef.current;
     if (!section || prefersReducedMotion()) return;
@@ -59,28 +60,50 @@ export function AboutSection({ profile }: AboutSectionProps) {
     ensureGsapRegistered();
 
     const ctx = gsap.context(() => {
-      QUICK_STATS_META.forEach((stat, idx) => {
-        const el = counterRefs.current[idx];
-        if (!el) return;
+      const activeTweens: gsap.core.Tween[] = [];
 
-        const counter = { value: 0 };
-        gsap.to(counter, {
-          value: stat.target,
-          duration: 1.15,
-          delay: idx * 0.09,
-          ease: EASE_MOTION,
-          snap: { value: 1 },
-          onUpdate: () => {
-            el.textContent = `${Math.round(counter.value)}${stat.suffix}`;
-          },
-          scrollTrigger: {
-            trigger: section,
-            start: "top 86%",
-            once: true,
-            fastScrollEnd: true,
-            invalidateOnRefresh: true,
-          },
+      const runCounters = () => {
+        activeTweens.forEach((tw) => tw.kill());
+        activeTweens.length = 0;
+
+        QUICK_STATS_META.forEach((stat, idx) => {
+          const el = counterRefs.current[idx];
+          if (!el) return;
+
+          const counter = { value: 0 };
+          el.textContent = `0${stat.suffix}`;
+          const tw = gsap.to(counter, {
+            value: stat.target,
+            duration: 1.05,
+            delay: idx * 0.08,
+            ease: EASE_MOTION,
+            snap: { value: 1 },
+            onUpdate: () => {
+              el.textContent = `${Math.round(counter.value)}${stat.suffix}`;
+            },
+          });
+          activeTweens.push(tw);
         });
+      };
+
+      const resetCounters = () => {
+        activeTweens.forEach((tw) => tw.kill());
+        activeTweens.length = 0;
+        QUICK_STATS_META.forEach((stat, idx) => {
+          const el = counterRefs.current[idx];
+          if (el) el.textContent = `0${stat.suffix}`;
+        });
+      };
+
+      ScrollTrigger.create({
+        trigger: section,
+        start: "top 88%",
+        end: "bottom 10%",
+        invalidateOnRefresh: true,
+        onEnter: runCounters,
+        onEnterBack: runCounters,
+        onLeave: resetCounters,
+        onLeaveBack: resetCounters,
       });
     }, section);
 

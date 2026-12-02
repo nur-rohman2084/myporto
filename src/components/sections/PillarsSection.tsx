@@ -8,6 +8,7 @@ import {
   Sigma,
   Wrench,
 } from "lucide-react";
+import { ScrollReveal } from "@/components/ui/ScrollReveal";
 import { useLanguage } from "@/context/LanguageContext";
 import { localizePillarName, localizeSkillName } from "@/lib/i18n-format";
 import type { PillarName, PillarSkill } from "@/types/portfolio";
@@ -138,7 +139,7 @@ export function PillarsSection({ skills }: PillarsSectionProps) {
       className="scroll-mt-28 mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8"
     >
       {/* Section Header */}
-      <div className="max-w-2xl">
+      <ScrollReveal variant="fade-up" className="max-w-2xl">
         <h2 className="text-2xl font-semibold tracking-[-0.025em] text-slate-950 sm:text-3xl">
           {t(
             "Empat Pilar Kapabilitas Utama",
@@ -151,17 +152,20 @@ export function PillarsSection({ skills }: PillarsSectionProps) {
             "Every project and leadership role sits at the intersection of mathematical precision, clear narrative, strategic direction, and team execution."
           )}
         </p>
-      </div>
+      </ScrollReveal>
 
       {/* 4-Pillar Glass Grid (Concise Top 3 Skills per Pillar for Fast HR Scan) */}
       <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-        {PILLARS_CONFIG.map((pillar) => {
+        {PILLARS_CONFIG.map((pillar, idx) => {
           const pillarSkills = skills.filter((s) => s.pillar === pillar.key);
           const IconComponent = pillar.Icon;
 
           return (
-            <article
+            <ScrollReveal
               key={pillar.key}
+              as="article"
+              variant="fade-up"
+              delay={idx * 90}
               className="glass-card flex h-full flex-col justify-between rounded-3xl p-6"
             >
               <div>
@@ -218,13 +222,17 @@ export function PillarsSection({ skills }: PillarsSectionProps) {
                   <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                 </a>
               </div>
-            </article>
+            </ScrollReveal>
           );
         })}
       </div>
 
       {/* Tools & Analytical Stack Strip */}
-      <div className="glass-card mt-8 rounded-3xl p-5 sm:p-6">
+      <ScrollReveal
+        variant="fade-up"
+        delay={120}
+        className="glass-card mt-8 rounded-3xl p-5 sm:p-6"
+      >
         <div className="flex items-center gap-2.5">
           <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-2xl bg-blue-50 text-blue-800">
             <Wrench className="h-4 w-4" aria-hidden="true" />
@@ -255,7 +263,7 @@ export function PillarsSection({ skills }: PillarsSectionProps) {
             </div>
           ))}
         </div>
-      </div>
+      </ScrollReveal>
     </section>
   );
 }

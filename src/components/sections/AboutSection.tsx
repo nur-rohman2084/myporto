@@ -1,6 +1,7 @@
 "use client";
 
 import { GraduationCap } from "lucide-react";
+import { ScrollReveal } from "@/components/ui/ScrollReveal";
 import { useLanguage } from "@/context/LanguageContext";
 import type { PortfolioProfile } from "@/types/portfolio";
 
@@ -38,14 +39,18 @@ export function AboutSection({ profile }: AboutSectionProps) {
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start">
           {/* Left Column: Positioning Title + 3 Quick Metric Tiles */}
           <div className="lg:col-span-6">
-            <h2 className="text-2xl font-semibold tracking-[-0.025em] text-slate-950 sm:text-3xl">
-              {pick(profile.about_title)}
-            </h2>
+            <ScrollReveal variant="fade-up" delay={0}>
+              <h2 className="text-2xl font-semibold tracking-[-0.025em] text-slate-950 sm:text-3xl">
+                {pick(profile.about_title)}
+              </h2>
+            </ScrollReveal>
 
             <div className="mt-6 grid grid-cols-1 gap-3.5 sm:grid-cols-3">
-              {quickStats.map((stat) => (
-                <div
+              {quickStats.map((stat, idx) => (
+                <ScrollReveal
                   key={stat.value}
+                  variant="fade-up"
+                  delay={80 + idx * 90}
                   className="glass-card rounded-2xl p-4"
                 >
                   <p className="font-mono text-2xl font-bold tracking-tight text-slate-950 sm:text-3xl">
@@ -57,13 +62,13 @@ export function AboutSection({ profile }: AboutSectionProps) {
                   <p className="mt-1 text-xs leading-snug text-slate-600">
                     {stat.detail}
                   </p>
-                </div>
+                </ScrollReveal>
               ))}
             </div>
           </div>
 
           {/* Right Column: Narrative + Academic Credentials */}
-          <div className="lg:col-span-6">
+          <ScrollReveal variant="fade-up" delay={140} className="lg:col-span-6">
             <p className="text-sm leading-relaxed text-slate-700 sm:text-base">
               {pick(profile.about_narrative)}
             </p>
@@ -92,7 +97,7 @@ export function AboutSection({ profile }: AboutSectionProps) {
                 </div>
               </div>
             </div>
-          </div>
+          </ScrollReveal>
         </div>
       </div>
     </section>

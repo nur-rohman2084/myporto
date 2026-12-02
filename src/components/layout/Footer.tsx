@@ -10,6 +10,7 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
+import { ScrollReveal } from "@/components/ui/ScrollReveal";
 import { useLanguage } from "@/context/LanguageContext";
 import type { PortfolioProfile } from "@/types/portfolio";
 
@@ -38,7 +39,10 @@ export function Footer({ profile }: FooterProps) {
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         {/* 2-Column Clean Contact Card (Un-nested single glass container) */}
-        <div className="glass-card rounded-3xl p-6 sm:p-10">
+        <ScrollReveal
+          variant="fade-up"
+          className="glass-card rounded-3xl p-6 sm:p-10"
+        >
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center">
             {/* Left Column: Collaboration Pitch & Direct Channels */}
             <div className="lg:col-span-7">
@@ -154,10 +158,14 @@ export function Footer({ profile }: FooterProps) {
               </div>
             </div>
           </div>
-        </div>
+        </ScrollReveal>
 
         {/* Bottom Copyright & Discreet Owner Lock Link to /cv-studio */}
-        <div className="mt-8 flex flex-col items-center justify-between gap-3 px-2 text-xs font-medium text-slate-600 sm:flex-row">
+        <ScrollReveal
+          variant="fade-up"
+          delay={100}
+          className="mt-8 flex flex-col items-center justify-between gap-3 px-2 text-xs font-medium text-slate-600 sm:flex-row"
+        >
           <p>
             © {new Date().getFullYear()} {pick(profile.full_name)}.{" "}
             {t(
@@ -182,7 +190,7 @@ export function Footer({ profile }: FooterProps) {
               <Lock className="h-3.5 w-3.5" aria-hidden="true" />
             </Link>
           </div>
-        </div>
+        </ScrollReveal>
       </div>
     </footer>
   );

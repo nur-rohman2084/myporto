@@ -15,6 +15,7 @@ import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { CaseStudyVisual } from "@/components/sections/CaseStudyVisual";
 import { PILLAR_FILTER_EVENT } from "@/components/sections/PillarsSection";
+import { ScrollReveal } from "@/components/ui/ScrollReveal";
 import { useLanguage } from "@/context/LanguageContext";
 import { localizePeriod, localizePillarName } from "@/lib/i18n-format";
 import type { CaseStudy, PillarName } from "@/types/portfolio";
@@ -166,7 +167,10 @@ export function CaseStudiesSection({
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         {/* Header + Link to GitHub Lab */}
-        <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+        <ScrollReveal
+          variant="fade-up"
+          className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between"
+        >
           <div className="max-w-2xl">
             <h2 className="text-2xl font-semibold tracking-[-0.025em] text-slate-950 sm:text-3xl">
               {t(
@@ -190,116 +194,122 @@ export function CaseStudiesSection({
             <span>{t("Buka GitHub Lab", "GitHub Code Lab")}</span>
             <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
           </a>
-        </div>
+        </ScrollReveal>
 
         {/* Pillar Filter Pills */}
-        <div
-          role="group"
-          aria-label={t("Filter berdasarkan pilar", "Filter case studies by pillar")}
-          className="mt-7 flex flex-wrap gap-2"
-        >
-          {FILTER_OPTIONS.map((option) => {
-            const isActive = selectedPillar === option;
-            const label =
-              option === "All"
-                ? t("Semua Proyek", "All Work")
-                : localizePillarName(option, lang);
-            return (
-              <button
-                key={option}
-                type="button"
-                onClick={() => setSelectedPillar(option)}
-                aria-pressed={isActive}
-                className={`min-h-9 cursor-pointer rounded-full px-4 py-1.5 text-xs font-semibold transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 ${
-                  isActive
-                    ? "btn-aurora text-white"
-                    : "border border-slate-200/90 bg-white/85 text-slate-700 hover:bg-white hover:text-slate-950"
-                }`}
-              >
-                {label}
-              </button>
-            );
-          })}
-        </div>
+        <ScrollReveal variant="fade-up" delay={70}>
+          <div
+            role="group"
+            aria-label={t("Filter berdasarkan pilar", "Filter case studies by pillar")}
+            className="mt-7 flex flex-wrap gap-2"
+          >
+            {FILTER_OPTIONS.map((option) => {
+              const isActive = selectedPillar === option;
+              const label =
+                option === "All"
+                  ? t("Semua Proyek", "All Work")
+                  : localizePillarName(option, lang);
+              return (
+                <button
+                  key={option}
+                  type="button"
+                  onClick={() => setSelectedPillar(option)}
+                  aria-pressed={isActive}
+                  className={`min-h-9 cursor-pointer rounded-full px-4 py-1.5 text-xs font-semibold transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 ${
+                    isActive
+                      ? "btn-aurora text-white"
+                      : "border border-slate-200/90 bg-white/85 text-slate-700 hover:bg-white hover:text-slate-950"
+                  }`}
+                >
+                  {label}
+                </button>
+              );
+            })}
+          </div>
+        </ScrollReveal>
 
         {/* 3-Column Case Study Cards Grid */}
         <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {filteredStudies.map((study) => {
+          {filteredStudies.map((study, idx) => {
             const extraTech = study.techStack.slice(3);
             return (
-              <article
+              <ScrollReveal
                 key={study.slug}
-                className="glass-card glass-card-interactive group flex h-full flex-col overflow-hidden rounded-3xl"
+                variant="fade-up"
+                delay={(idx % 3) * 100}
+                className="h-full"
               >
-                {/* Flush Top Analytical Preview Stage (No nested-card border box) */}
-                <div className="glass-inner-stage h-48 w-full overflow-hidden border-b border-slate-200/70">
-                  <CaseStudyVisual slug={study.slug} />
-                </div>
+                <article className="glass-card glass-card-interactive group flex h-full flex-col overflow-hidden rounded-3xl">
+                  {/* Flush Top Analytical Preview Stage (No nested-card border box) */}
+                  <div className="glass-inner-stage h-48 w-full overflow-hidden border-b border-slate-200/70">
+                    <CaseStudyVisual slug={study.slug} />
+                  </div>
 
-                {/* Card Copy */}
-                <div className="flex flex-1 flex-col justify-between p-5">
-                  <div>
-                    <div className="flex flex-wrap items-center justify-between gap-2">
+                  {/* Card Copy */}
+                  <div className="flex flex-1 flex-col justify-between p-5">
+                    <div>
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <div className="flex flex-wrap gap-1.5">
+                          {study.pillars.map((pillar) => (
+                            <span
+                              key={pillar}
+                              className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${PILLAR_CHIP_STYLE[pillar]}`}
+                            >
+                              {localizePillarName(pillar, lang)}
+                            </span>
+                          ))}
+                        </div>
+                        <span className="font-mono text-xs font-medium text-slate-600">
+                          {localizePeriod(study.period, lang)}
+                        </span>
+                      </div>
+
+                      <h3 className="mt-3 text-lg font-bold leading-snug text-slate-900">
+                        {pick(study.title)}
+                      </h3>
+
+                      <p className="mt-2 line-clamp-3 text-xs leading-relaxed text-slate-600 sm:text-sm">
+                        {pick(study.insight)}
+                      </p>
+                    </div>
+
+                    <div className="mt-5 border-t border-slate-200/75 pt-3.5">
                       <div className="flex flex-wrap gap-1.5">
-                        {study.pillars.map((pillar) => (
+                        {study.techStack.slice(0, 3).map((tech) => (
                           <span
-                            key={pillar}
-                            className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${PILLAR_CHIP_STYLE[pillar]}`}
+                            key={tech}
+                            className="rounded-lg bg-slate-100 px-2.5 py-0.5 font-mono text-xs font-medium text-slate-700"
                           >
-                            {localizePillarName(pillar, lang)}
+                            {tech}
                           </span>
                         ))}
+                        {extraTech.length > 0 && (
+                          <span
+                            title={extraTech.join(", ")}
+                            className="rounded-lg bg-slate-100 px-2 py-0.5 font-mono text-xs font-medium text-slate-600"
+                          >
+                            +{extraTech.length}
+                          </span>
+                        )}
                       </div>
-                      <span className="font-mono text-xs font-medium text-slate-600">
-                        {localizePeriod(study.period, lang)}
-                      </span>
-                    </div>
 
-                    <h3 className="mt-3 text-lg font-bold leading-snug text-slate-900">
-                      {pick(study.title)}
-                    </h3>
-
-                    <p className="mt-2 line-clamp-3 text-xs leading-relaxed text-slate-600 sm:text-sm">
-                      {pick(study.insight)}
-                    </p>
-                  </div>
-
-                  <div className="mt-5 border-t border-slate-200/75 pt-3.5">
-                    <div className="flex flex-wrap gap-1.5">
-                      {study.techStack.slice(0, 3).map((tech) => (
-                        <span
-                          key={tech}
-                          className="rounded-lg bg-slate-100 px-2.5 py-0.5 font-mono text-xs font-medium text-slate-700"
-                        >
-                          {tech}
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          lastTriggerRef.current = e.currentTarget;
+                          setActiveStudy(study);
+                        }}
+                        className="mt-3.5 inline-flex min-h-10 w-full cursor-pointer items-center justify-between rounded-2xl bg-slate-900/[0.05] px-3.5 py-2.5 text-xs font-semibold text-slate-900 transition-colors hover:bg-slate-900 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+                      >
+                        <span>
+                          {t("Bedah Studi Kasus Lengkap", "Read Full Case Study")}
                         </span>
-                      ))}
-                      {extraTech.length > 0 && (
-                        <span
-                          title={extraTech.join(", ")}
-                          className="rounded-lg bg-slate-100 px-2 py-0.5 font-mono text-xs font-medium text-slate-600"
-                        >
-                          +{extraTech.length}
-                        </span>
-                      )}
+                        <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                      </button>
                     </div>
-
-                    <button
-                      type="button"
-                      onClick={(e) => {
-                        lastTriggerRef.current = e.currentTarget;
-                        setActiveStudy(study);
-                      }}
-                      className="mt-3.5 inline-flex min-h-10 w-full cursor-pointer items-center justify-between rounded-2xl bg-slate-900/[0.05] px-3.5 py-2.5 text-xs font-semibold text-slate-900 transition-colors hover:bg-slate-900 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
-                    >
-                      <span>
-                        {t("Bedah Studi Kasus Lengkap", "Read Full Case Study")}
-                      </span>
-                      <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                    </button>
                   </div>
-                </div>
-              </article>
+                </article>
+              </ScrollReveal>
             );
           })}
         </div>

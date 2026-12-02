@@ -11,6 +11,7 @@ import {
   FileText,
 } from "lucide-react";
 import { useState } from "react";
+import { ScrollReveal } from "@/components/ui/ScrollReveal";
 import { useLanguage } from "@/context/LanguageContext";
 import {
   localizeImpactMetric,
@@ -67,7 +68,7 @@ export function LeadershipVoiceSection({
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         {/* Section Heading */}
-        <div className="max-w-3xl">
+        <ScrollReveal variant="fade-up" className="max-w-3xl">
           <h2 className="text-2xl font-semibold tracking-[-0.025em] text-slate-950 sm:text-3xl">
             {t(
               "Rekam Jejak Kepemimpinan, Jurnalisme Riset & Sertifikasi",
@@ -80,13 +81,16 @@ export function LeadershipVoiceSection({
               "Concrete evidence of cross-functional leadership, primary-source public communication, and verified technical competencies."
             )}
           </p>
-        </div>
+        </ScrollReveal>
 
         {/* 2-Column Bento Layout */}
         <div className="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-12">
           {/* Left Column (7/12): Leadership & Collaboration Timeline */}
           <div className="lg:col-span-7">
-            <div className="mb-4 flex items-center justify-between">
+            <ScrollReveal
+              variant="fade-up"
+              className="mb-4 flex items-center justify-between"
+            >
               <div className="flex items-center gap-2.5">
                 <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-slate-900 text-white shadow-2xs">
                   <Briefcase className="h-4 w-4" aria-hidden="true" />
@@ -101,18 +105,21 @@ export function LeadershipVoiceSection({
               <span className="font-mono text-xs font-medium text-slate-600">
                 {webExperiences.length} {t("Peran Inti", "Key Roles")}
               </span>
-            </div>
+            </ScrollReveal>
 
             <div className="space-y-4">
-              {visibleExperiences.map((exp) => {
+              {visibleExperiences.map((exp, idx) => {
                 const bullets = pickList(exp.bullets);
                 const localizedMetric = localizeImpactMetric(
                   exp.impactMetric,
                   lang
                 );
                 return (
-                  <article
+                  <ScrollReveal
                     key={exp.id}
+                    as="article"
+                    variant="fade-up"
+                    delay={(idx % 4) * 75}
                     className="glass-card rounded-3xl p-5 sm:p-6"
                   >
                     <div className="flex flex-wrap items-start justify-between gap-2">
@@ -138,9 +145,9 @@ export function LeadershipVoiceSection({
                     </div>
 
                     <ul className="mt-3.5 space-y-2 border-t border-slate-200/75 pt-3.5">
-                      {bullets.slice(0, 2).map((bullet, idx) => (
+                      {bullets.slice(0, 2).map((bullet, bIdx) => (
                         <li
-                          key={idx}
+                          key={bIdx}
                           className="flex items-start gap-2.5 text-xs leading-relaxed text-slate-700 sm:text-sm"
                         >
                           <span
@@ -151,44 +158,46 @@ export function LeadershipVoiceSection({
                         </li>
                       ))}
                     </ul>
-                  </article>
+                  </ScrollReveal>
                 );
               })}
             </div>
 
             {hiddenRolesCount > 0 && (
-              <button
-                type="button"
-                onClick={() => setShowAllRoles((prev) => !prev)}
-                aria-expanded={showAllRoles}
-                className="mt-4 inline-flex min-h-10 w-full cursor-pointer items-center justify-center gap-2 rounded-2xl border border-slate-200/90 bg-white/85 px-4 py-2.5 text-xs font-semibold text-slate-800 shadow-2xs transition-colors hover:bg-white hover:text-slate-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900"
-              >
-                {showAllRoles ? (
-                  <>
-                    <span>
-                      {t("Ringkas daftar peran", "Show top 4 core roles")}
-                    </span>
-                    <ChevronUp className="h-4 w-4" aria-hidden="true" />
-                  </>
-                ) : (
-                  <>
-                    <span>
-                      {t(
-                        `Tampilkan ${hiddenRolesCount} peran kepemimpinan lainnya`,
-                        `View ${hiddenRolesCount} more leadership roles`
-                      )}
-                    </span>
-                    <ChevronDown className="h-4 w-4" aria-hidden="true" />
-                  </>
-                )}
-              </button>
+              <ScrollReveal variant="fade-up" delay={100}>
+                <button
+                  type="button"
+                  onClick={() => setShowAllRoles((prev) => !prev)}
+                  aria-expanded={showAllRoles}
+                  className="mt-4 inline-flex min-h-10 w-full cursor-pointer items-center justify-center gap-2 rounded-2xl border border-slate-200/90 bg-white/85 px-4 py-2.5 text-xs font-semibold text-slate-800 shadow-2xs transition-colors hover:bg-white hover:text-slate-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900"
+                >
+                  {showAllRoles ? (
+                    <>
+                      <span>
+                        {t("Ringkas daftar peran", "Show top 4 core roles")}
+                      </span>
+                      <ChevronUp className="h-4 w-4" aria-hidden="true" />
+                    </>
+                  ) : (
+                    <>
+                      <span>
+                        {t(
+                          `Tampilkan ${hiddenRolesCount} peran kepemimpinan lainnya`,
+                          `View ${hiddenRolesCount} more leadership roles`
+                        )}
+                      </span>
+                      <ChevronDown className="h-4 w-4" aria-hidden="true" />
+                    </>
+                  )}
+                </button>
+              </ScrollReveal>
             )}
           </div>
 
           {/* Right Column (5/12): Stories/Publications + Verified Certifications */}
           <div className="flex flex-col gap-8 lg:col-span-5">
             {/* Right Top: Stories & Publications (Clean Editorial List Container) */}
-            <div>
+            <ScrollReveal variant="fade-up" delay={100}>
               <div className="mb-4 flex items-center gap-2.5">
                 <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-amber-100 text-amber-800">
                   <BookOpenText className="h-4 w-4" aria-hidden="true" />
@@ -251,10 +260,10 @@ export function LeadershipVoiceSection({
                   </article>
                 ))}
               </div>
-            </div>
+            </ScrollReveal>
 
             {/* Right Bottom: Verified Licenses & Certifications */}
-            <div>
+            <ScrollReveal variant="fade-up" delay={180}>
               <div className="mb-4 flex items-center gap-2.5">
                 <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-blue-100 text-blue-800">
                   <Award className="h-4 w-4" aria-hidden="true" />
@@ -320,7 +329,7 @@ export function LeadershipVoiceSection({
                   </div>
                 ))}
               </div>
-            </div>
+            </ScrollReveal>
           </div>
         </div>
       </div>

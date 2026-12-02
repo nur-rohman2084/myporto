@@ -7,6 +7,7 @@ import {
   Sigma,
   Users,
 } from "lucide-react";
+import { ScrollReveal } from "@/components/ui/ScrollReveal";
 import { useLanguage } from "@/context/LanguageContext";
 
 export function ProcessSection() {
@@ -60,21 +61,27 @@ export function ProcessSection() {
       id="process"
       className="scroll-mt-28 mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8"
     >
-      <div className="max-w-2xl">
+      <ScrollReveal variant="fade-up" className="max-w-2xl">
         <h2 className="text-2xl font-semibold tracking-[-0.025em] text-slate-950 sm:text-3xl">
           {t(
             "Alur Pemecahan Masalah Analitis & Kolaboratif",
             "Analytical & Collaborative Problem-Solving Flow"
           )}
         </h2>
-      </div>
+      </ScrollReveal>
 
-      <div className="glass-card mt-8 divide-y divide-slate-200/80 rounded-3xl p-6 sm:grid sm:grid-cols-2 sm:divide-y-0 sm:gap-6 sm:p-8 lg:grid-cols-4 lg:divide-x lg:divide-slate-200/75 lg:gap-0">
+      <ScrollReveal
+        variant="fade-up"
+        delay={80}
+        className="glass-card mt-8 divide-y divide-slate-200/80 rounded-3xl p-6 sm:grid sm:grid-cols-2 sm:divide-y-0 sm:gap-6 sm:p-8 lg:grid-cols-4 lg:divide-x lg:divide-slate-200/75 lg:gap-0"
+      >
         {steps.map((step, idx) => {
           const StepIcon = step.Icon;
           return (
-            <div
+            <ScrollReveal
               key={step.id}
+              variant="fade-up"
+              delay={120 + idx * 90}
               className="py-4 first:pt-0 last:pb-0 sm:py-0 lg:px-6 lg:first:pl-0 lg:last:pr-0"
             >
               <div className="flex items-center justify-between">
@@ -94,10 +101,10 @@ export function ProcessSection() {
               <p className="mt-1.5 text-xs leading-relaxed text-slate-600 sm:text-sm">
                 {t(step.descId, step.descEn)}
               </p>
-            </div>
+            </ScrollReveal>
           );
         })}
-      </div>
+      </ScrollReveal>
     </section>
   );
 }

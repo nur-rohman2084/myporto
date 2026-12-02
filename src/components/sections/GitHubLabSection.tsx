@@ -2,6 +2,7 @@
 
 import { ArrowUpRight, ExternalLink, FolderGit2, Star } from "lucide-react";
 import { useState } from "react";
+import { ScrollReveal } from "@/components/ui/ScrollReveal";
 import { useLanguage } from "@/context/LanguageContext";
 import type { GitHubLabRepo, Language } from "@/types/portfolio";
 
@@ -99,7 +100,10 @@ export function GitHubLabSection({ repos, githubUrl }: GitHubLabSectionProps) {
       className="scroll-mt-28 mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8"
     >
       {/* Header */}
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+      <ScrollReveal
+        variant="fade-up"
+        className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between"
+      >
         <div className="max-w-2xl">
           <h2 className="text-2xl font-semibold tracking-[-0.025em] text-slate-950 sm:text-3xl">
             {t(
@@ -124,11 +128,11 @@ export function GitHubLabSection({ repos, githubUrl }: GitHubLabSectionProps) {
           <span>@nur-rohman2084</span>
           <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
         </a>
-      </div>
+      </ScrollReveal>
 
       {/* Topic Filter Chips (Shown only when repo count > 4) */}
       {showTopicFilter && (
-        <div className="mt-6 flex flex-wrap gap-2">
+        <ScrollReveal variant="fade-up" delay={70} className="mt-6 flex flex-wrap gap-2">
           <button
             type="button"
             onClick={() => setSelectedTopic("all")}
@@ -156,12 +160,12 @@ export function GitHubLabSection({ repos, githubUrl }: GitHubLabSectionProps) {
               #{topic}
             </button>
           ))}
-        </div>
+        </ScrollReveal>
       )}
 
       {/* Repository Glass Cards */}
       <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
-        {visibleRepos.map((repo) => {
+        {visibleRepos.map((repo, idx) => {
           const localizedCopy = BILINGUAL_REPO_COPY[repo.name.toLowerCase()];
           const displayTitle = localizedCopy
             ? localizedCopy.title[lang]
@@ -178,8 +182,11 @@ export function GitHubLabSection({ repos, githubUrl }: GitHubLabSectionProps) {
             "#1D4ED8";
 
           return (
-            <article
+            <ScrollReveal
               key={repo.id}
+              as="article"
+              variant="fade-up"
+              delay={(idx % 3) * 100}
               className="glass-card flex h-full flex-col justify-between rounded-3xl p-6"
             >
               <div>
@@ -255,7 +262,7 @@ export function GitHubLabSection({ repos, githubUrl }: GitHubLabSectionProps) {
                   )}
                 </div>
               </div>
-            </article>
+            </ScrollReveal>
           );
         })}
       </div>

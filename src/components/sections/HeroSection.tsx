@@ -1,6 +1,7 @@
 "use client";
 
 import { ArrowUpRight, CheckCircle2, Mail, Sparkles } from "lucide-react";
+import { ScrollReveal } from "@/components/ui/ScrollReveal";
 import { useLanguage } from "@/context/LanguageContext";
 import type { PortfolioProfile } from "@/types/portfolio";
 
@@ -37,7 +38,7 @@ export function HeroSection({ profile }: HeroSectionProps) {
     >
       <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-10">
         {/* Left Column (7/12): HR 15-Second Positioning */}
-        <div className="lg:col-span-7">
+        <ScrollReveal variant="fade-up" delay={0} className="lg:col-span-7">
           {/* Availability Status + Non-Truncated Target Internship Tracks */}
           <div className="inline-flex max-w-full flex-wrap items-center gap-2 rounded-2xl border border-slate-200/90 bg-white/90 px-3.5 py-2 shadow-2xs backdrop-blur-md sm:rounded-full sm:py-1.5">
             <span className="inline-flex items-center gap-2 font-mono text-xs font-semibold text-emerald-800">
@@ -151,10 +152,14 @@ export function HeroSection({ profile }: HeroSectionProps) {
               ))}
             </div>
           </div>
-        </div>
+        </ScrollReveal>
 
         {/* Right Column (5/12): Daylight Studio Portrait Stage + Verified Impact Cards */}
-        <div className="relative mx-auto w-full max-w-[332px] sm:max-w-[368px] lg:col-span-5">
+        <ScrollReveal
+          variant="zoom-in"
+          delay={120}
+          className="relative mx-auto w-full max-w-[332px] sm:max-w-[368px] lg:col-span-5"
+        >
           <div className="relative mx-auto h-[375px] w-full sm:h-[445px]">
             {/* Layer 1: Soft Ambient Daylight Halo */}
             <div
@@ -242,7 +247,7 @@ export function HeroSection({ profile }: HeroSectionProps) {
               </p>
             </div>
           </div>
-        </div>
+        </ScrollReveal>
       </div>
     </section>
   );

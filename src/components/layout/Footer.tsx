@@ -35,7 +35,7 @@ export function Footer({ profile }: FooterProps) {
   return (
     <footer
       id="contact"
-      className="aurora-band scroll-mt-28 relative border-t border-white/80 pt-14 pb-10 sm:pt-20 print:hidden"
+      className="aurora-band scroll-mt-28 relative border-t border-white/80 pt-14 pb-10 sm:scroll-mt-32 sm:pt-20 print:hidden"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         {/* 2-Column Clean Contact Card (Un-nested single glass container) */}
@@ -105,10 +105,14 @@ export function Footer({ profile }: FooterProps) {
                   href={`mailto:${profile.email}?subject=${encodeURIComponent(
                     "Internship / Collaboration Opportunity — Mohamad Nur Rohman"
                   )}`}
-                  className="btn-aurora inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-medium text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+                  className="btn-aurora lando-trigger inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-medium text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
                 >
                   <Mail className="h-4 w-4" aria-hidden="true" />
-                  <span>{t("Kirim Email Sekarang", "Send Email Directly")}</span>
+                  <span className="lando-roll">
+                    <span className="lando-roll-text">
+                      {t("Kirim Email Sekarang", "Send Email Directly")}
+                    </span>
+                  </span>
                   <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                 </a>
 
@@ -117,7 +121,7 @@ export function Footer({ profile }: FooterProps) {
                     href={profile.linkedin_url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex min-h-10 items-center justify-center gap-1.5 rounded-full border border-slate-300 bg-white px-3 py-2 text-xs font-semibold text-slate-800 transition-colors hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+                    className="lando-trigger inline-flex min-h-10 items-center justify-center gap-1.5 rounded-full border border-slate-300 bg-white px-3 py-2 text-xs font-semibold text-slate-800 transition-colors hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
                   >
                     <img
                       src="/images/linkedin.webp"
@@ -125,7 +129,9 @@ export function Footer({ profile }: FooterProps) {
                       aria-hidden="true"
                       className="h-3.5 w-3.5 shrink-0 object-contain"
                     />
-                    <span>LinkedIn</span>
+                    <span className="lando-roll">
+                      <span className="lando-roll-text">LinkedIn</span>
+                    </span>
                     <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                   </a>
 
@@ -133,9 +139,11 @@ export function Footer({ profile }: FooterProps) {
                     href={profile.github_url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex min-h-10 items-center justify-center gap-1.5 rounded-full border border-slate-300 bg-white px-3 py-2 text-xs font-semibold text-slate-800 transition-colors hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+                    className="lando-trigger inline-flex min-h-10 items-center justify-center gap-1.5 rounded-full border border-slate-300 bg-white px-3 py-2 text-xs font-semibold text-slate-800 transition-colors hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
                   >
-                    <span>GitHub</span>
+                    <span className="lando-roll">
+                      <span className="lando-roll-text">GitHub</span>
+                    </span>
                     <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                   </a>
 
@@ -143,7 +151,7 @@ export function Footer({ profile }: FooterProps) {
                     href={profile.instagram_url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex min-h-10 items-center justify-center gap-1.5 rounded-full border border-slate-300 bg-white px-3 py-2 text-xs font-semibold text-slate-800 transition-colors hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+                    className="lando-trigger inline-flex min-h-10 items-center justify-center gap-1.5 rounded-full border border-slate-300 bg-white px-3 py-2 text-xs font-semibold text-slate-800 transition-colors hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
                   >
                     <img
                       src="/images/instagram.webp"
@@ -151,7 +159,9 @@ export function Footer({ profile }: FooterProps) {
                       aria-hidden="true"
                       className="h-3.5 w-3.5 shrink-0 object-contain"
                     />
-                    <span>Instagram</span>
+                    <span className="lando-roll">
+                      <span className="lando-roll-text">Instagram</span>
+                    </span>
                     <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                   </a>
                 </div>

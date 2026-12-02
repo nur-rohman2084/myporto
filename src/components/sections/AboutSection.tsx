@@ -1,39 +1,97 @@
 "use client";
 
 import { GraduationCap } from "lucide-react";
+import { useEffect, useRef } from "react";
 import { ScrollReveal } from "@/components/ui/ScrollReveal";
 import { useLanguage } from "@/context/LanguageContext";
+import {
+  EASE_MOTION,
+  ensureGsapRegistered,
+  gsap,
+  prefersReducedMotion,
+} from "@/lib/motion";
 import type { PortfolioProfile } from "@/types/portfolio";
 
 interface AboutSectionProps {
   profile: PortfolioProfile;
 }
 
+const QUICK_STATS_META = [
+  {
+    key: "satisfaction",
+    target: 90,
+    suffix: "%",
+    labelId: "Tingkat Kepuasan Peserta",
+    labelEn: "Event Satisfaction Rate",
+    detailId: "70+ peserta Future Leader School",
+    detailEn: "Across 70+ FLS attendees",
+  },
+  {
+    key: "audited",
+    target: 100,
+    suffix: "+",
+    labelId: "Data & Karya Terverifikasi",
+    labelEn: "Data & Entries Audited",
+    detailId: "Kompetisi nasional & survei kampus",
+    detailEn: "National competitions & surveys",
+  },
+  {
+    key: "team",
+    target: 20,
+    suffix: "+",
+    labelId: "Tim Lintas Divisi Dipimpin",
+    labelEn: "Cross-Div Team Coordinated",
+    detailId: "Operasional lapangan & RAB taktis",
+    detailEn: "Field execution & tactical budget",
+  },
+] as const;
+
 export function AboutSection({ profile }: AboutSectionProps) {
   const { pick, t } = useLanguage();
+  const sectionRef = useRef<HTMLElement | null>(null);
+  const counterRefs = useRef<Array<HTMLParagraphElement | null>>([]);
 
-  const quickStats = [
-    {
-      value: "90%",
-      label: t("Tingkat Kepuasan Peserta", "Event Satisfaction Rate"),
-      detail: t("70+ peserta Future Leader School", "Across 70+ FLS attendees"),
-    },
-    {
-      value: "100+",
-      label: t("Data & Karya Terverifikasi", "Data & Entries Audited"),
-      detail: t("Kompetisi nasional & survei kampus", "National competitions & surveys"),
-    },
-    {
-      value: "20+",
-      label: t("Tim Lintas Divisi Dipimpin", "Cross-Div Team Coordinated"),
-      detail: t("Operasional lapangan & RAB taktis", "Field execution & tactical budget"),
-    },
-  ];
+  // Brief once-only count-up animation for 90%, 100+, 20+ when #about enters viewport
+  useEffect(() => {
+    const section = sectionRef.current;
+    if (!section || prefersReducedMotion()) return;
+
+    ensureGsapRegistered();
+
+    const ctx = gsap.context(() => {
+      QUICK_STATS_META.forEach((stat, idx) => {
+        const el = counterRefs.current[idx];
+        if (!el) return;
+
+        const counter = { value: 0 };
+        gsap.to(counter, {
+          value: stat.target,
+          duration: 1.15,
+          delay: idx * 0.09,
+          ease: EASE_MOTION,
+          snap: { value: 1 },
+          onUpdate: () => {
+            el.textContent = `${Math.round(counter.value)}${stat.suffix}`;
+          },
+          scrollTrigger: {
+            trigger: section,
+            start: "top 86%",
+            once: true,
+            fastScrollEnd: true,
+            invalidateOnRefresh: true,
+          },
+        });
+      });
+    }, section);
+
+    return () => ctx.revert();
+  }, []);
 
   return (
     <section
       id="about"
-      className="aurora-band scroll-mt-28 border-y border-white/75 py-14 sm:py-20"
+      ref={sectionRef}
+      className="aurora-band scroll-mt-28 border-y border-white/75 py-14 sm:scroll-mt-32 sm:py-20"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start">
@@ -46,21 +104,27 @@ export function AboutSection({ profile }: AboutSectionProps) {
             </ScrollReveal>
 
             <div className="mt-6 grid grid-cols-1 gap-3.5 sm:grid-cols-3">
-              {quickStats.map((stat, idx) => (
+              {QUICK_STATS_META.map((stat, idx) => (
                 <ScrollReveal
-                  key={stat.value}
+                  key={stat.key}
                   variant="fade-up"
-                  delay={80 + idx * 90}
+                  delay={70 + idx * 85}
                   className="glass-card rounded-2xl p-4"
                 >
-                  <p className="font-mono text-2xl font-bold tracking-tight text-slate-950 sm:text-3xl">
-                    {stat.value}
+                  <p
+                    ref={(el) => {
+                      counterRefs.current[idx] = el;
+                    }}
+                    className="font-mono text-2xl font-bold tracking-tight tabular-nums text-slate-950 sm:text-3xl"
+                  >
+                    {stat.target}
+                    {stat.suffix}
                   </p>
                   <p className="mt-1 text-xs font-semibold text-slate-800">
-                    {stat.label}
+                    {t(stat.labelId, stat.labelEn)}
                   </p>
                   <p className="mt-1 text-xs leading-snug text-slate-600">
-                    {stat.detail}
+                    {t(stat.detailId, stat.detailEn)}
                   </p>
                 </ScrollReveal>
               ))}

@@ -1,21 +1,27 @@
 "use client";
 
-import {
-  ArrowRight,
-  Compass,
-  LineChart,
-  Sigma,
-  Users,
-} from "lucide-react";
+import { Compass, LineChart, Sigma, Users } from "lucide-react";
+import { useEffect, useRef } from "react";
 import { ScrollReveal } from "@/components/ui/ScrollReveal";
 import { useLanguage } from "@/context/LanguageContext";
+import {
+  EASE_MOTION,
+  ensureGsapRegistered,
+  gsap,
+  prefersReducedMotion,
+} from "@/lib/motion";
 
 export function ProcessSection() {
   const { t } = useLanguage();
+  const cardRef = useRef<HTMLDivElement | null>(null);
+  const stepRefs = useRef<Array<HTMLDivElement | null>>([]);
+  const progressLineRef = useRef<SVGPathElement | null>(null);
+  const arrowPathRefs = useRef<Array<SVGPathElement | null>>([]);
 
   const steps = [
     {
       id: "frame",
+      num: "01",
       Icon: Compass,
       titleId: "Rumuskan Inti Masalah",
       titleEn: "Frame the Issue",
@@ -26,6 +32,7 @@ export function ProcessSection() {
     },
     {
       id: "math",
+      num: "02",
       Icon: Sigma,
       titleId: "Logika Matematika & Data",
       titleEn: "Math & Data Rigor",
@@ -36,6 +43,7 @@ export function ProcessSection() {
     },
     {
       id: "sync",
+      num: "03",
       Icon: Users,
       titleId: "Sinkronisasi Lintas Tim",
       titleEn: "Cross-Team Sync",
@@ -46,6 +54,7 @@ export function ProcessSection() {
     },
     {
       id: "story",
+      num: "04",
       Icon: LineChart,
       titleId: "Cerita Data & Eksekusi",
       titleEn: "Story & Decision Impact",
@@ -56,10 +65,92 @@ export function ProcessSection() {
     },
   ];
 
+  useEffect(() => {
+    const card = cardRef.current;
+    if (!card || prefersReducedMotion()) return;
+
+    ensureGsapRegistered();
+
+    const ctx = gsap.context(() => {
+      const rect = card.getBoundingClientRect();
+
+      // 1. Sequential once-only reveal for the 4 steps (never reverts to opacity: 0)
+      const validSteps = stepRefs.current.filter(
+        (el): el is HTMLDivElement => el !== null
+      );
+
+      if (validSteps.length > 0 && rect.bottom >= 0) {
+        const isAlreadyVisible = rect.top < window.innerHeight * 0.92;
+        gsap.fromTo(
+          validSteps,
+          { opacity: 0, y: 22, willChange: "transform, opacity" },
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.7,
+            stagger: 0.11,
+            ease: EASE_MOTION,
+            clearProps: "transform,opacity,willChange",
+            scrollTrigger: isAlreadyVisible
+              ? undefined
+              : {
+                  trigger: card,
+                  start: "top 88%",
+                  once: true,
+                  fastScrollEnd: true,
+                  invalidateOnRefresh: true,
+                },
+          }
+        );
+      }
+
+      // 2. Scroll-synchronized SVG line + directional arrow drawing (stroke-dashoffset)
+      const drawTimeline = gsap.timeline({
+        scrollTrigger: {
+          trigger: card,
+          start: "top 82%",
+          end: "center 52%",
+          scrub: 0.45,
+          invalidateOnRefresh: true,
+        },
+      });
+
+      const progressLine = progressLineRef.current;
+      if (progressLine) {
+        const lineLen = progressLine.getTotalLength();
+        gsap.set(progressLine, {
+          strokeDasharray: lineLen,
+          strokeDashoffset: lineLen,
+        });
+        drawTimeline.to(
+          progressLine,
+          { strokeDashoffset: 0, ease: "none", duration: 1 },
+          0
+        );
+      }
+
+      arrowPathRefs.current.forEach((arrowPath, idx) => {
+        if (!arrowPath) return;
+        const len = arrowPath.getTotalLength();
+        gsap.set(arrowPath, {
+          strokeDasharray: len,
+          strokeDashoffset: len,
+        });
+        drawTimeline.to(
+          arrowPath,
+          { strokeDashoffset: 0, ease: "none", duration: 0.3 },
+          0.12 + idx * 0.28
+        );
+      });
+    }, card);
+
+    return () => ctx.revert();
+  }, []);
+
   return (
     <section
       id="process"
-      className="scroll-mt-28 mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8"
+      className="scroll-mt-28 mx-auto max-w-6xl px-4 py-12 sm:scroll-mt-32 sm:px-6 sm:py-16 lg:px-8"
     >
       <ScrollReveal variant="fade-up" className="max-w-2xl">
         <h2 className="text-2xl font-semibold tracking-[-0.025em] text-slate-950 sm:text-3xl">
@@ -70,41 +161,101 @@ export function ProcessSection() {
         </h2>
       </ScrollReveal>
 
-      <ScrollReveal
-        variant="fade-up"
-        delay={80}
-        className="glass-card mt-8 divide-y divide-slate-200/80 rounded-3xl p-6 sm:grid sm:grid-cols-2 sm:divide-y-0 sm:gap-6 sm:p-8 lg:grid-cols-4 lg:divide-x lg:divide-slate-200/75 lg:gap-0"
+      <div
+        ref={cardRef}
+        className="glass-card relative mt-8 overflow-hidden rounded-3xl p-6 sm:p-8"
       >
-        {steps.map((step, idx) => {
-          const StepIcon = step.Icon;
-          return (
-            <ScrollReveal
-              key={step.id}
-              variant="fade-up"
-              delay={120 + idx * 90}
-              className="py-4 first:pt-0 last:pb-0 sm:py-0 lg:px-6 lg:first:pl-0 lg:last:pr-0"
-            >
-              <div className="flex items-center justify-between">
-                <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-blue-50 text-blue-800">
-                  <StepIcon className="h-4 w-4" aria-hidden="true" />
-                </span>
-                {idx < steps.length - 1 && (
-                  <ArrowRight
-                    className="hidden h-4 w-4 text-slate-400 lg:block"
-                    aria-hidden="true"
-                  />
-                )}
+        {/* Scroll-Synced Top Analytical Flow Line (Desktop) */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none mb-5 hidden lg:block"
+        >
+          <svg
+            viewBox="0 0 1000 18"
+            className="h-4 w-full"
+            preserveAspectRatio="none"
+            fill="none"
+          >
+            <path
+              d="M 12 9 L 988 9"
+              stroke="#E2E8F0"
+              strokeWidth="1.5"
+              strokeDasharray="4 5"
+            />
+            <path
+              ref={progressLineRef}
+              d="M 12 9 L 988 9"
+              stroke="#1D4ED8"
+              strokeWidth="2"
+              strokeLinecap="round"
+            />
+            <circle cx="12" cy="9" r="3.5" fill="#1D4ED8" />
+            <circle cx="337" cy="9" r="3.5" fill="#1D4ED8" />
+            <circle cx="663" cy="9" r="3.5" fill="#1D4ED8" />
+            <circle cx="988" cy="9" r="3.5" fill="#047857" />
+          </svg>
+        </div>
+
+        <div className="divide-y divide-slate-200/80 sm:grid sm:grid-cols-2 sm:gap-6 sm:divide-y-0 lg:grid-cols-4 lg:gap-0 lg:divide-x lg:divide-slate-200/75">
+          {steps.map((step, idx) => {
+            const StepIcon = step.Icon;
+            return (
+              <div
+                key={step.id}
+                ref={(el) => {
+                  stepRefs.current[idx] = el;
+                }}
+                className="py-4 first:pt-0 last:pb-0 sm:py-0 lg:px-6 lg:first:pl-0 lg:last:pr-0"
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <div className="flex items-center gap-2.5">
+                    <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-blue-50 text-blue-800">
+                      <StepIcon className="h-4 w-4" aria-hidden="true" />
+                    </span>
+                    <span className="font-mono text-xs font-semibold text-slate-500">
+                      {step.num}
+                    </span>
+                  </div>
+
+                  {idx < steps.length - 1 && (
+                    <svg
+                      viewBox="0 0 42 16"
+                      className="hidden h-4 w-10 shrink-0 lg:block"
+                      aria-hidden="true"
+                      fill="none"
+                    >
+                      <path
+                        d="M 2 8 L 38 8 M 32 3 L 38 8 L 32 13"
+                        stroke="#CBD5E1"
+                        strokeWidth="1.4"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+                      <path
+                        ref={(el) => {
+                          arrowPathRefs.current[idx] = el;
+                        }}
+                        d="M 2 8 L 38 8 M 32 3 L 38 8 L 32 13"
+                        stroke="#1D4ED8"
+                        strokeWidth="1.8"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+                    </svg>
+                  )}
+                </div>
+
+                <h3 className="mt-3.5 text-base font-semibold text-slate-950">
+                  {t(step.titleId, step.titleEn)}
+                </h3>
+                <p className="mt-1.5 text-xs leading-relaxed text-slate-600 sm:text-sm">
+                  {t(step.descId, step.descEn)}
+                </p>
               </div>
-              <h3 className="mt-3.5 text-base font-semibold text-slate-950">
-                {t(step.titleId, step.titleEn)}
-              </h3>
-              <p className="mt-1.5 text-xs leading-relaxed text-slate-600 sm:text-sm">
-                {t(step.descId, step.descEn)}
-              </p>
-            </ScrollReveal>
-          );
-        })}
-      </ScrollReveal>
+            );
+          })}
+        </div>
+      </div>
     </section>
   );
 }

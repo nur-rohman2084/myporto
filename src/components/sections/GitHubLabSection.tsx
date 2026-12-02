@@ -1,9 +1,10 @@
 "use client";
 
 import { ArrowUpRight, ExternalLink, FolderGit2, Star } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ScrollReveal } from "@/components/ui/ScrollReveal";
 import { useLanguage } from "@/context/LanguageContext";
+import { refreshScrollTrigger } from "@/lib/motion";
 import type { GitHubLabRepo, Language } from "@/types/portfolio";
 
 interface GitHubLabSectionProps {
@@ -75,6 +76,15 @@ function formatShortDate(iso: string, lang: Language): string {
 export function GitHubLabSection({ repos, githubUrl }: GitHubLabSectionProps) {
   const { lang, t } = useLanguage();
   const [selectedTopic, setSelectedTopic] = useState<string>("all");
+  const isInitialTopicMount = useRef(true);
+
+  useEffect(() => {
+    if (isInitialTopicMount.current) {
+      isInitialTopicMount.current = false;
+      return;
+    }
+    refreshScrollTrigger();
+  }, [selectedTopic]);
 
   const availableTopics = Array.from(
     new Set(
@@ -97,7 +107,7 @@ export function GitHubLabSection({ repos, githubUrl }: GitHubLabSectionProps) {
   return (
     <section
       id="codelab"
-      className="scroll-mt-28 mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8"
+      className="scroll-mt-28 mx-auto max-w-6xl px-4 py-14 sm:scroll-mt-32 sm:px-6 sm:py-20 lg:px-8"
     >
       {/* Header */}
       <ScrollReveal
@@ -123,9 +133,11 @@ export function GitHubLabSection({ repos, githubUrl }: GitHubLabSectionProps) {
           href={githubUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-1.5 self-start rounded-full border border-slate-200/90 bg-white/90 px-4 py-2 text-xs font-semibold text-slate-800 shadow-2xs transition-colors hover:bg-white hover:text-slate-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 sm:self-auto"
+          className="lando-trigger inline-flex items-center gap-1.5 self-start rounded-full border border-slate-200/90 bg-white/90 px-4 py-2 text-xs font-semibold text-slate-800 shadow-2xs transition-colors hover:bg-white hover:text-slate-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 sm:self-auto"
         >
-          <span>@nur-rohman2084</span>
+          <span className="lando-roll">
+            <span className="lando-roll-text">@nur-rohman2084</span>
+          </span>
           <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
         </a>
       </ScrollReveal>
@@ -186,7 +198,7 @@ export function GitHubLabSection({ repos, githubUrl }: GitHubLabSectionProps) {
               key={repo.id}
               as="article"
               variant="fade-up"
-              delay={(idx % 3) * 100}
+              delay={(idx % 3) * 90}
               className="glass-card flex h-full flex-col justify-between rounded-3xl p-6"
             >
               <div>
@@ -243,9 +255,13 @@ export function GitHubLabSection({ repos, githubUrl }: GitHubLabSectionProps) {
                     href={repo.htmlUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex min-h-9 flex-1 items-center justify-center gap-1.5 rounded-full border border-slate-300 bg-white px-3.5 py-1.5 text-xs font-semibold text-slate-800 transition-colors hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+                    className="lando-trigger inline-flex min-h-9 flex-1 items-center justify-center gap-1.5 rounded-full border border-slate-300 bg-white px-3.5 py-1.5 text-xs font-semibold text-slate-800 transition-colors hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
                   >
-                    <span>{t("Kode Sumber", "Source Code")}</span>
+                    <span className="lando-roll">
+                      <span className="lando-roll-text">
+                        {t("Kode Sumber", "Source Code")}
+                      </span>
+                    </span>
                     <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                   </a>
 
@@ -254,9 +270,13 @@ export function GitHubLabSection({ repos, githubUrl }: GitHubLabSectionProps) {
                       href={repo.homepageUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="btn-aurora inline-flex min-h-9 flex-1 items-center justify-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+                      className="btn-aurora lando-trigger inline-flex min-h-9 flex-1 items-center justify-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
                     >
-                      <span>{t("Demo Langsung", "Live App")}</span>
+                      <span className="lando-roll">
+                        <span className="lando-roll-text">
+                          {t("Demo Langsung", "Live App")}
+                        </span>
+                      </span>
                       <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
                     </a>
                   )}

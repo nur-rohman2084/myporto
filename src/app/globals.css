@@ -47,6 +47,9 @@
   --shadow-glass-hover: 0 18px 38px -12px rgba(15, 23, 42, 0.12),
     0 6px 16px -6px rgba(15, 23, 42, 0.06),
     inset 0 1px 0 0 #ffffff;
+
+  /* F. Uniform Motion Easing (Lando-inspired crisp exponential ease) */
+  --ease-motion: cubic-bezier(0.65, 0.05, 0, 1);
 }
 
 @theme inline {
@@ -116,9 +119,9 @@ li {
 }
 
 .glass-card-interactive {
-  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1),
-    border-color 220ms ease;
+  transition: transform 380ms var(--ease-motion),
+    box-shadow 380ms var(--ease-motion),
+    border-color 260ms ease;
 }
 
 .glass-card-interactive:hover {
@@ -154,9 +157,9 @@ li {
   color: #ffffff;
   box-shadow: 0 10px 22px -8px rgba(15, 23, 42, 0.28),
     inset 0 1px 0 0 rgba(255, 255, 255, 0.14);
-  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1),
-    background-color 200ms ease,
-    box-shadow 200ms ease;
+  transition: transform 320ms var(--ease-motion),
+    background-color 240ms ease,
+    box-shadow 240ms ease;
 }
 
 .btn-aurora:hover {
@@ -169,58 +172,176 @@ li {
   color: #1d4ed8;
 }
 
-/* Smooth anchor scrolling */
-html {
-  scroll-behavior: smooth;
+/* ============================================================================
+ * Lenis Smooth Scroll Compatibility (Public `/` only; never conflicts with CSS smooth)
+ * ============================================================================ */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: clip;
 }
 
 /* ============================================================================
- * Scroll Reveal & Staggered Cards Animation System (Repeatable on Scroll Up/Down)
+ * Lando-Inspired 100% CSS Vertical Text-Shadow Roll (0 DOM Duplication)
  * ============================================================================ */
-.scroll-reveal {
+.lando-roll {
+  --text-offset: 1.45em;
+  display: inline-block;
+  overflow: hidden;
+  line-height: 1.3;
+  vertical-align: middle;
+}
+
+.lando-roll-text {
+  display: inline-block;
+  text-shadow: 0 var(--text-offset) 0 currentColor;
+  transition: transform 0.44s var(--ease-motion);
+  will-change: transform;
+}
+
+.lando-trigger:hover .lando-roll-text,
+.lando-trigger:focus-visible .lando-roll-text,
+.group:hover .lando-roll-text {
+  transform: translate3d(0, calc(var(--text-offset) * -1), 0);
+}
+
+/* ============================================================================
+ * Case Studies: Subtle Lando "Helmets"-Inspired Card Sheen & Scale (1.04)
+ * ============================================================================ */
+.case-stage-inner {
+  transition: transform 0.56s var(--ease-motion);
+  will-change: transform;
+}
+
+.case-card:hover .case-stage-inner,
+.case-card:focus-within .case-stage-inner {
+  transform: scale(1.04);
+}
+
+.case-stage-sheen {
+  background: radial-gradient(
+    ellipse 85% 75% at 50% 45%,
+    rgba(255, 255, 255, 0.52) 0%,
+    rgba(219, 234, 254, 0.26) 52%,
+    rgba(29, 78, 216, 0.06) 100%
+  );
+  clip-path: ellipse(0% 0% at 50% 115%);
   opacity: 0;
-  will-change: opacity, transform;
-  transition-property: opacity, transform;
-  transition-duration: var(--sr-duration, 650ms);
-  transition-delay: var(--sr-delay, 0ms);
-  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  transition: clip-path 0.65s var(--ease-motion), opacity 0.42s ease;
+  will-change: clip-path, opacity;
 }
 
-.scroll-reveal[data-reveal="fade-up"] {
-  transform: translate3d(0, 28px, 0);
-}
-
-.scroll-reveal[data-reveal="fade-down"] {
-  transform: translate3d(0, -24px, 0);
-}
-
-.scroll-reveal[data-reveal="fade-left"] {
-  transform: translate3d(-28px, 0, 0);
-}
-
-.scroll-reveal[data-reveal="fade-right"] {
-  transform: translate3d(28px, 0, 0);
-}
-
-.scroll-reveal[data-reveal="zoom-in"] {
-  transform: translate3d(0, 16px, 0) scale(0.95);
-}
-
-.scroll-reveal[data-visible="true"] {
+.case-card:hover .case-stage-sheen,
+.case-card:focus-within .case-stage-sheen {
+  clip-path: ellipse(125% 105% at 50% 50%);
   opacity: 1;
-  transform: translate3d(0, 0, 0) scale(1);
+}
+
+/* Interactive micro-accents on mini SVG charts during card hover */
+.case-visual-bar {
+  transition: filter 0.35s var(--ease-motion), transform 0.45s var(--ease-motion);
+  transform-origin: left center;
+}
+
+.case-card:hover .case-visual-bar {
+  filter: saturate(1.12) brightness(1.03);
+}
+
+.case-visual-svg-dot {
+  transition: transform 0.45s var(--ease-motion);
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.case-card:hover .case-visual-svg-dot {
+  transform: scale(1.16);
+}
+
+.case-visual-wind {
+  transition: transform 0.52s var(--ease-motion);
+}
+
+.case-card:hover .case-visual-wind {
+  transform: translate3d(4px, -2px, 0);
+}
+
+.case-visual-curve {
+  transition: transform 0.52s var(--ease-motion);
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.case-card:hover .case-visual-curve {
+  transform: translate3d(0, -1.5px, 0);
+}
+
+/* ============================================================================
+ * Hero Credibility Marquee Edge Fade
+ * ============================================================================ */
+.marquee-mask {
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    #000000 7%,
+    #000000 93%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    #000000 7%,
+    #000000 93%,
+    transparent 100%
+  );
+}
+
+/* ============================================================================
+ * Navbar Sliding Active Indicator
+ * ============================================================================ */
+.nav-active-pill {
+  transition: transform 0.48s var(--ease-motion),
+    width 0.48s var(--ease-motion),
+    opacity 0.25s ease;
+  will-change: transform, width, opacity;
 }
 
 /* Accessibility: Respect Reduced Motion */
 @media (prefers-reduced-motion: reduce) {
   html {
-    scroll-behavior: auto;
+    scroll-behavior: auto !important;
   }
 
-  .scroll-reveal {
-    opacity: 1 !important;
+  .lando-roll-text {
+    text-shadow: none !important;
     transform: none !important;
     transition: none !important;
+  }
+
+  .case-stage-inner,
+  .case-stage-sheen,
+  .case-visual-bar,
+  .case-visual-svg-dot,
+  .case-visual-wind,
+  .case-visual-curve,
+  .nav-active-pill {
+    transition: none !important;
+    transform: none !important;
+  }
+
+  .case-stage-sheen {
+    clip-path: none !important;
+    opacity: 0 !important;
   }
 
   *,
@@ -252,12 +373,6 @@ html {
     padding: 0 !important;
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
-  }
-
-  .scroll-reveal {
-    opacity: 1 !important;
-    transform: none !important;
-    transition: none !important;
   }
 
   .glass-card,

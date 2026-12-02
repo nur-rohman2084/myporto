@@ -136,7 +136,7 @@ export function PillarsSection({ skills }: PillarsSectionProps) {
   return (
     <section
       id="pillars"
-      className="scroll-mt-28 mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8"
+      className="scroll-mt-28 mx-auto max-w-6xl px-4 py-14 sm:scroll-mt-32 sm:px-6 sm:py-20 lg:px-8"
     >
       {/* Section Header */}
       <ScrollReveal variant="fade-up" className="max-w-2xl">
@@ -165,7 +165,7 @@ export function PillarsSection({ skills }: PillarsSectionProps) {
               key={pillar.key}
               as="article"
               variant="fade-up"
-              delay={idx * 90}
+              delay={idx * 85}
               className="glass-card flex h-full flex-col justify-between rounded-3xl p-6"
             >
               <div>
@@ -211,13 +211,15 @@ export function PillarsSection({ skills }: PillarsSectionProps) {
                 <a
                   href="#work"
                   onClick={() => handleSelectPillarProof(pillar.key)}
-                  className="inline-flex items-center gap-1 rounded-lg py-1 text-xs font-semibold text-blue-800 transition-colors hover:text-blue-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900"
+                  className="lando-trigger inline-flex items-center gap-1 rounded-lg py-1 text-xs font-semibold text-blue-800 transition-colors hover:text-blue-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900"
                 >
-                  <span>
-                    {t(
-                      `Filter proyek ${localizePillarName(pillar.key, lang)}`,
-                      `Filter ${pillar.key} projects`
-                    )}
+                  <span className="lando-roll">
+                    <span className="lando-roll-text">
+                      {t(
+                        `Filter proyek ${localizePillarName(pillar.key, lang)}`,
+                        `Filter ${pillar.key} projects`
+                      )}
+                    </span>
                   </span>
                   <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                 </a>

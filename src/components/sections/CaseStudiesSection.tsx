@@ -13,11 +13,13 @@ import {
 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
+import { useSmoothScroll } from "@/components/motion/SmoothScrollProvider";
 import { CaseStudyVisual } from "@/components/sections/CaseStudyVisual";
 import { PILLAR_FILTER_EVENT } from "@/components/sections/PillarsSection";
 import { ScrollReveal } from "@/components/ui/ScrollReveal";
 import { useLanguage } from "@/context/LanguageContext";
 import { localizePeriod, localizePillarName } from "@/lib/i18n-format";
+import { refreshScrollTrigger } from "@/lib/motion";
 import type { CaseStudy, PillarName } from "@/types/portfolio";
 
 interface CaseStudiesSectionProps {
@@ -85,17 +87,28 @@ export function CaseStudiesSection({
   githubUsername = "nur-rohman2084",
 }: CaseStudiesSectionProps) {
   const { lang, pick, t } = useLanguage();
+  const { stopScroll, startScroll } = useSmoothScroll();
   const [selectedPillar, setSelectedPillar] = useState<"All" | PillarName>("All");
   const [activeStudy, setActiveStudy] = useState<CaseStudy | null>(null);
   const modalPanelRef = useRef<HTMLDivElement | null>(null);
   const closeButtonRef = useRef<HTMLButtonElement | null>(null);
   const lastTriggerRef = useRef<HTMLButtonElement | null>(null);
+  const isInitialFilterMount = useRef(true);
 
   const featuredItems = caseStudies.filter((c) => c.featuredWeb);
   const filteredStudies =
     selectedPillar === "All"
       ? featuredItems
       : featuredItems.filter((item) => item.pillars.includes(selectedPillar));
+
+  // Refresh GSAP ScrollTrigger positions whenever #work filter tab changes
+  useEffect(() => {
+    if (isInitialFilterMount.current) {
+      isInitialFilterMount.current = false;
+      return;
+    }
+    refreshScrollTrigger();
+  }, [selectedPillar]);
 
   // Listen for pillar filter clicks from PillarsSection ("Filter <Pillar> projects ↗")
   useEffect(() => {
@@ -110,12 +123,13 @@ export function CaseStudiesSection({
       window.removeEventListener(PILLAR_FILTER_EVENT, handlePillarFilter);
   }, []);
 
-  // Keyboard Escape + Tab Focus Trap + Body scroll lock + Focus restoration on close
+  // Keyboard Escape + Tab Focus Trap + Lenis & Body scroll lock + Focus restoration on close
   useEffect(() => {
     if (!activeStudy) return;
 
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
+    stopScroll();
     closeButtonRef.current?.focus();
 
     const handleKeyDown = (event: KeyboardEvent) => {
@@ -147,10 +161,11 @@ export function CaseStudiesSection({
     window.addEventListener("keydown", handleKeyDown);
     return () => {
       document.body.style.overflow = previousOverflow;
+      startScroll();
       window.removeEventListener("keydown", handleKeyDown);
       lastTriggerRef.current?.focus();
     };
-  }, [activeStudy]);
+  }, [activeStudy, stopScroll, startScroll]);
 
   const activeVerifiedRepo = activeStudy
     ? getVerifiedRepoSlug(activeStudy.githubRepo)
@@ -163,7 +178,7 @@ export function CaseStudiesSection({
   return (
     <section
       id="work"
-      className="aurora-band scroll-mt-28 border-y border-white/75 py-14 sm:py-20"
+      className="aurora-band scroll-mt-28 border-y border-white/75 py-14 sm:scroll-mt-32 sm:py-20"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         {/* Header + Link to GitHub Lab */}
@@ -188,10 +203,14 @@ export function CaseStudiesSection({
 
           <a
             href="#codelab"
-            className="inline-flex items-center gap-1.5 self-start rounded-full border border-slate-200/90 bg-white/90 px-4 py-2 text-xs font-semibold text-slate-800 shadow-2xs transition-colors hover:bg-white hover:text-slate-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 sm:self-auto"
+            className="lando-trigger inline-flex items-center gap-1.5 self-start rounded-full border border-slate-200/90 bg-white/90 px-4 py-2 text-xs font-semibold text-slate-800 shadow-2xs transition-colors hover:bg-white hover:text-slate-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 sm:self-auto"
           >
             <Code2 className="h-3.5 w-3.5 text-blue-800" aria-hidden="true" />
-            <span>{t("Buka GitHub Lab", "GitHub Code Lab")}</span>
+            <span className="lando-roll">
+              <span className="lando-roll-text">
+                {t("Buka GitHub Lab", "GitHub Code Lab")}
+              </span>
+            </span>
             <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
           </a>
         </ScrollReveal>
@@ -236,13 +255,19 @@ export function CaseStudiesSection({
               <ScrollReveal
                 key={study.slug}
                 variant="fade-up"
-                delay={(idx % 3) * 100}
+                delay={(idx % 3) * 90}
                 className="h-full"
               >
-                <article className="glass-card glass-card-interactive group flex h-full flex-col overflow-hidden rounded-3xl">
-                  {/* Flush Top Analytical Preview Stage (No nested-card border box) */}
-                  <div className="glass-inner-stage h-48 w-full overflow-hidden border-b border-slate-200/70">
-                    <CaseStudyVisual slug={study.slug} />
+                <article className="case-card glass-card glass-card-interactive group flex h-full flex-col overflow-hidden rounded-3xl">
+                  {/* Flush Top Analytical Preview Stage (Lando Helmets-inspired ellipse sheen + 1.04 scale) */}
+                  <div className="glass-inner-stage relative h-48 w-full overflow-hidden border-b border-slate-200/70">
+                    <div
+                      aria-hidden="true"
+                      className="case-stage-sheen pointer-events-none absolute inset-0 z-10"
+                    />
+                    <div className="case-stage-inner relative z-20 h-full w-full">
+                      <CaseStudyVisual slug={study.slug} />
+                    </div>
                   </div>
 
                   {/* Card Copy */}
@@ -299,10 +324,12 @@ export function CaseStudiesSection({
                           lastTriggerRef.current = e.currentTarget;
                           setActiveStudy(study);
                         }}
-                        className="mt-3.5 inline-flex min-h-10 w-full cursor-pointer items-center justify-between rounded-2xl bg-slate-900/[0.05] px-3.5 py-2.5 text-xs font-semibold text-slate-900 transition-colors hover:bg-slate-900 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+                        className="lando-trigger mt-3.5 inline-flex min-h-10 w-full cursor-pointer items-center justify-between rounded-2xl bg-slate-900/[0.05] px-3.5 py-2.5 text-xs font-semibold text-slate-900 transition-colors hover:bg-slate-900 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
                       >
-                        <span>
-                          {t("Bedah Studi Kasus Lengkap", "Read Full Case Study")}
+                        <span className="lando-roll">
+                          <span className="lando-roll-text">
+                            {t("Bedah Studi Kasus Lengkap", "Read Full Case Study")}
+                          </span>
                         </span>
                         <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                       </button>
@@ -323,6 +350,7 @@ export function CaseStudiesSection({
             role="dialog"
             aria-modal="true"
             aria-labelledby="case-study-modal-title"
+            data-lenis-prevent
             className="fixed inset-0 z-[70] flex items-center justify-center p-3 sm:p-6"
           >
             {/* Backdrop Scrim */}
@@ -335,7 +363,8 @@ export function CaseStudiesSection({
             {/* Modal Panel */}
             <div
               ref={modalPanelRef}
-              className="glass-card-elevated relative z-10 max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-3xl p-5 sm:p-8"
+              data-lenis-prevent
+              className="glass-card-elevated relative z-10 max-h-[90vh] w-full max-w-3xl overflow-y-auto overscroll-contain rounded-3xl p-5 sm:p-8"
             >
               <div className="flex items-start justify-between gap-4 border-b border-slate-200/80 pb-5">
                 <div>

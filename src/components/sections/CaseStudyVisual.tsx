@@ -1,6 +1,13 @@
 "use client";
 
+import { useEffect, useId, useRef } from "react";
 import { useLanguage } from "@/context/LanguageContext";
+import {
+  EASE_MOTION,
+  ensureGsapRegistered,
+  gsap,
+  prefersReducedMotion,
+} from "@/lib/motion";
 
 interface CaseStudyVisualProps {
   slug: string;
@@ -8,14 +15,137 @@ interface CaseStudyVisualProps {
 
 /**
  * Renders crisp, authentic analytical micro-visualizations inside each Case Study
- * `.glass-inner-stage` preview box so recruiters immediately see real quantitative output.
+ * `.glass-inner-stage` preview box with once-only GSAP entrance animations
+ * (bars, scatter, curves, PDE wind arrows, cashflow gauge, thermal modes) and
+ * subtle hover micro-accents that preserve full KPI readability.
  */
 export function CaseStudyVisual({ slug }: CaseStudyVisualProps) {
   const { t } = useLanguage();
+  const rootRef = useRef<HTMLDivElement | null>(null);
+  const rawId = useId();
+  const safeId = rawId.replace(/:/g, "");
+
+  useEffect(() => {
+    const container = rootRef.current;
+    if (!container || prefersReducedMotion()) return;
+
+    ensureGsapRegistered();
+
+    const ctx = gsap.context(() => {
+      const rect = container.getBoundingClientRect();
+      if (rect.bottom < 0) return;
+
+      const isInitiallyVisible = rect.top < window.innerHeight * 0.94;
+
+      const tl = gsap.timeline({
+        defaults: { ease: EASE_MOTION },
+        scrollTrigger: isInitiallyVisible
+          ? undefined
+          : {
+              trigger: container,
+              start: "top 90%",
+              once: true,
+              fastScrollEnd: true,
+              invalidateOnRefresh: true,
+            },
+      });
+
+      // 1. Horizontal Bars & Gauges (scaleX from left)
+      const bars = container.querySelectorAll<HTMLElement>('[data-anim="bar"]');
+      if (bars.length > 0) {
+        tl.fromTo(
+          bars,
+          { scaleX: 0, transformOrigin: "left center" },
+          {
+            scaleX: 1,
+            duration: 0.78,
+            stagger: 0.08,
+            clearProps: "transform",
+          },
+          0.06
+        );
+      }
+
+      // 2. Solid SVG paths drawn with exact stroke-dashoffset
+      const drawPaths = container.querySelectorAll<SVGGeometryElement>(
+        '[data-anim="draw-path"]'
+      );
+      if (drawPaths.length > 0) {
+        drawPaths.forEach((path, idx) => {
+          const length = path.getTotalLength();
+          gsap.set(path, {
+            strokeDasharray: length,
+            strokeDashoffset: length,
+          });
+          tl.to(
+            path,
+            {
+              strokeDashoffset: 0,
+              duration: 0.85,
+              clearProps: "strokeDasharray,strokeDashoffset",
+            },
+            0.08 + idx * 0.1
+          );
+        });
+      }
+
+      // 3. Clipped Dashed SVG Curves (preserves native stroke-dasharray while drawing left-to-right)
+      const clipRects = container.querySelectorAll<SVGRectElement>(
+        '[data-anim="clip-reveal"]'
+      );
+      if (clipRects.length > 0) {
+        tl.fromTo(
+          clipRects,
+          { attr: { width: 0 } },
+          {
+            attr: { width: 240 },
+            duration: 0.9,
+            stagger: 0.12,
+          },
+          0.14
+        );
+      }
+
+      // 4. Scatter / Threshold Dots
+      const dots = container.querySelectorAll<SVGElement>('[data-anim="dot"]');
+      if (dots.length > 0) {
+        tl.fromTo(
+          dots,
+          { scale: 0, opacity: 0, transformOrigin: "center center" },
+          {
+            scale: 1,
+            opacity: 1,
+            duration: 0.45,
+            stagger: 0.04,
+            clearProps: "transform,opacity",
+          },
+          0.1
+        );
+      }
+
+      // 5. PDE Hotspot Thermal Glow
+      const glows = container.querySelectorAll<SVGElement>('[data-anim="glow"]');
+      if (glows.length > 0) {
+        tl.fromTo(
+          glows,
+          { scale: 0.72, opacity: 0, transformOrigin: "center center" },
+          {
+            scale: 1,
+            opacity: 1,
+            duration: 0.85,
+            clearProps: "transform,opacity",
+          },
+          0.05
+        );
+      }
+    }, container);
+
+    return () => ctx.revert();
+  }, [slug]);
 
   if (slug === "visbi-marketing-bi") {
     return (
-      <div className="flex h-full w-full flex-col justify-between p-4">
+      <div ref={rootRef} className="flex h-full w-full flex-col justify-between p-4">
         <div className="flex items-center justify-between gap-2">
           <span className="rounded-full bg-white/95 px-2.5 py-0.5 font-mono text-xs font-semibold text-blue-800 shadow-2xs">
             Power BI · Star-Schema
@@ -37,7 +167,8 @@ export function CaseStudyVisual({ slug }: CaseStudyVisualProps) {
               </span>
               <div className="h-2 flex-1 overflow-hidden rounded-full bg-white/85">
                 <div
-                  className={`h-full rounded-full ${bar.color}`}
+                  data-anim="bar"
+                  className={`case-visual-bar h-full rounded-full ${bar.color}`}
                   style={{ width: bar.width }}
                 />
               </div>
@@ -58,8 +189,9 @@ export function CaseStudyVisual({ slug }: CaseStudyVisualProps) {
   }
 
   if (slug === "ipm-clustering-streamlit") {
+    const trendClipId = `ipm-trend-${safeId}`;
     return (
-      <div className="flex h-full w-full flex-col justify-between p-4">
+      <div ref={rootRef} className="flex h-full w-full flex-col justify-between p-4">
         <div className="flex items-center justify-between gap-2">
           <span className="rounded-full bg-white/95 px-2.5 py-0.5 font-mono text-xs font-semibold text-cyan-800 shadow-2xs">
             {t("K-Means · 38 Provinsi", "K-Means · 38 Provinces")}
@@ -73,19 +205,26 @@ export function CaseStudyVisual({ slug }: CaseStudyVisualProps) {
           className="my-2 h-22 w-full rounded-2xl bg-white/85 p-2"
           aria-hidden="true"
         >
+          <defs>
+            <clipPath id={trendClipId}>
+              <rect data-anim="clip-reveal" x="0" y="0" width="240" height="88" />
+            </clipPath>
+          </defs>
           <line x1="20" y1="72" x2="225" y2="72" stroke="#CBD5E1" strokeWidth="1" />
           <line x1="20" y1="12" x2="20" y2="72" stroke="#CBD5E1" strokeWidth="1" />
-          <circle cx="46" cy="60" r="5" fill="#EA580C" fillOpacity="0.85" />
-          <circle cx="58" cy="56" r="4.5" fill="#EA580C" fillOpacity="0.85" />
-          <circle cx="52" cy="65" r="4" fill="#EA580C" fillOpacity="0.85" />
-          <circle cx="112" cy="42" r="5" fill="#1D4ED8" fillOpacity="0.85" />
-          <circle cx="126" cy="38" r="5.5" fill="#1D4ED8" fillOpacity="0.85" />
-          <circle cx="138" cy="45" r="4.5" fill="#1D4ED8" fillOpacity="0.85" />
-          <circle cx="120" cy="49" r="4" fill="#1D4ED8" fillOpacity="0.85" />
-          <circle cx="192" cy="22" r="5.5" fill="#059669" fillOpacity="0.9" />
-          <circle cx="206" cy="18" r="6" fill="#059669" fillOpacity="0.9" />
-          <circle cx="182" cy="27" r="4.5" fill="#059669" fillOpacity="0.9" />
+          <circle data-anim="dot" className="case-visual-svg-dot" cx="46" cy="60" r="5" fill="#EA580C" fillOpacity="0.85" />
+          <circle data-anim="dot" className="case-visual-svg-dot" cx="58" cy="56" r="4.5" fill="#EA580C" fillOpacity="0.85" />
+          <circle data-anim="dot" className="case-visual-svg-dot" cx="52" cy="65" r="4" fill="#EA580C" fillOpacity="0.85" />
+          <circle data-anim="dot" className="case-visual-svg-dot" cx="112" cy="42" r="5" fill="#1D4ED8" fillOpacity="0.85" />
+          <circle data-anim="dot" className="case-visual-svg-dot" cx="126" cy="38" r="5.5" fill="#1D4ED8" fillOpacity="0.85" />
+          <circle data-anim="dot" className="case-visual-svg-dot" cx="138" cy="45" r="4.5" fill="#1D4ED8" fillOpacity="0.85" />
+          <circle data-anim="dot" className="case-visual-svg-dot" cx="120" cy="49" r="4" fill="#1D4ED8" fillOpacity="0.85" />
+          <circle data-anim="dot" className="case-visual-svg-dot" cx="192" cy="22" r="5.5" fill="#059669" fillOpacity="0.9" />
+          <circle data-anim="dot" className="case-visual-svg-dot" cx="206" cy="18" r="6" fill="#059669" fillOpacity="0.9" />
+          <circle data-anim="dot" className="case-visual-svg-dot" cx="182" cy="27" r="4.5" fill="#059669" fillOpacity="0.9" />
           <path
+            clipPath={`url(#${trendClipId})`}
+            className="case-visual-curve"
             d="M 38 64 Q 120 44 212 16"
             fill="none"
             stroke="#64748B"
@@ -104,8 +243,9 @@ export function CaseStudyVisual({ slug }: CaseStudyVisualProps) {
   }
 
   if (slug === "sensor-nonlinear-real-analysis") {
+    const thresholdClipId = `sensor-thresh-${safeId}`;
     return (
-      <div className="flex h-full w-full flex-col justify-between p-4">
+      <div ref={rootRef} className="flex h-full w-full flex-col justify-between p-4">
         <div className="flex items-center justify-between gap-2">
           <span className="rounded-full bg-white/95 px-2.5 py-0.5 font-mono text-xs font-semibold text-blue-800 shadow-2xs">
             {t("Analisis Real · 9 Model ML", "Real Analysis · 9 ML Models")}
@@ -119,7 +259,13 @@ export function CaseStudyVisual({ slug }: CaseStudyVisualProps) {
           className="my-2 h-22 w-full rounded-2xl bg-white/85 p-2"
           aria-hidden="true"
         >
+          <defs>
+            <clipPath id={thresholdClipId}>
+              <rect data-anim="clip-reveal" x="0" y="0" width="240" height="88" />
+            </clipPath>
+          </defs>
           <line
+            clipPath={`url(#${thresholdClipId})`}
             x1="18"
             y1="38"
             x2="224"
@@ -129,20 +275,24 @@ export function CaseStudyVisual({ slug }: CaseStudyVisualProps) {
             strokeWidth="1.2"
           />
           <path
+            data-anim="draw-path"
+            className="case-visual-curve"
             d="M 20 74 C 52 50, 74 36, 98 28 C 122 20, 136 10, 154 24 C 172 38, 192 16, 220 34"
             fill="none"
             stroke="#FB7185"
             strokeWidth="1.8"
           />
           <path
+            data-anim="draw-path"
+            className="case-visual-curve"
             d="M 20 74 C 65 36, 118 16, 152 16 C 182 16, 204 24, 220 32"
             fill="none"
             stroke="#1D4ED8"
             strokeWidth="2.5"
             strokeLinecap="round"
           />
-          <circle cx="152" cy="16" r="4" fill="#1D4ED8" />
-          <circle cx="83" cy="38" r="3.5" fill="#D97706" />
+          <circle data-anim="dot" className="case-visual-svg-dot" cx="152" cy="16" r="4" fill="#1D4ED8" />
+          <circle data-anim="dot" className="case-visual-svg-dot" cx="83" cy="38" r="3.5" fill="#D97706" />
         </svg>
         <div className="flex items-center justify-between text-xs text-slate-700">
           <span>{t("600 Uji Monte Carlo", "600 Monte Carlo Runs")}</span>
@@ -155,8 +305,10 @@ export function CaseStudyVisual({ slug }: CaseStudyVisualProps) {
   }
 
   if (slug === "karhutla-rda-modeling") {
+    const glowId = `hotspot-glow-${safeId}`;
+    const contourClipId = `pde-contour-${safeId}`;
     return (
-      <div className="flex h-full w-full flex-col justify-between p-4">
+      <div ref={rootRef} className="flex h-full w-full flex-col justify-between p-4">
         <div className="flex items-center justify-between gap-2">
           <span className="rounded-full bg-white/95 px-2.5 py-0.5 font-mono text-xs font-semibold text-amber-800 shadow-2xs">
             2D RDA PDE · 0.03° Grid
@@ -171,15 +323,19 @@ export function CaseStudyVisual({ slug }: CaseStudyVisualProps) {
           aria-hidden="true"
         >
           <defs>
-            <radialGradient id="hotspotGlow" cx="55%" cy="52%" r="42%">
+            <radialGradient id={glowId} cx="55%" cy="52%" r="42%">
               <stop offset="0%" stopColor="#EF4444" stopOpacity="0.78" />
               <stop offset="55%" stopColor="#F59E0B" stopOpacity="0.42" />
               <stop offset="100%" stopColor="#DBEAFE" stopOpacity="0.0" />
             </radialGradient>
+            <clipPath id={contourClipId}>
+              <rect data-anim="clip-reveal" x="0" y="0" width="240" height="88" />
+            </clipPath>
           </defs>
           <rect x="16" y="10" width="208" height="68" rx="8" fill="#F8FAFC" />
-          <ellipse cx="132" cy="45" rx="68" ry="28" fill="url(#hotspotGlow)" />
+          <ellipse data-anim="glow" cx="132" cy="45" rx="68" ry="28" fill={`url(#${glowId})`} />
           <ellipse
+            clipPath={`url(#${contourClipId})`}
             cx="138"
             cy="43"
             rx="38"
@@ -189,11 +345,13 @@ export function CaseStudyVisual({ slug }: CaseStudyVisualProps) {
             strokeWidth="1.5"
             strokeDasharray="3 2"
           />
-          <path d="M 38 60 L 62 50" stroke="#1D4ED8" strokeWidth="1.6" strokeLinecap="round" />
-          <path d="M 58 49 L 62 50 L 60 54" fill="none" stroke="#1D4ED8" strokeWidth="1.6" />
-          <path d="M 46 34 L 70 24" stroke="#1D4ED8" strokeWidth="1.6" strokeLinecap="round" />
-          <path d="M 66 23 L 70 24 L 68 28" fill="none" stroke="#1D4ED8" strokeWidth="1.6" />
-          <path d="M 172 58 L 196 48" stroke="#1D4ED8" strokeWidth="1.6" strokeLinecap="round" />
+          <g className="case-visual-wind">
+            <path data-anim="draw-path" d="M 38 60 L 62 50" stroke="#1D4ED8" strokeWidth="1.6" strokeLinecap="round" />
+            <path data-anim="draw-path" d="M 58 49 L 62 50 L 60 54" fill="none" stroke="#1D4ED8" strokeWidth="1.6" />
+            <path data-anim="draw-path" d="M 46 34 L 70 24" stroke="#1D4ED8" strokeWidth="1.6" strokeLinecap="round" />
+            <path data-anim="draw-path" d="M 66 23 L 70 24 L 68 28" fill="none" stroke="#1D4ED8" strokeWidth="1.6" />
+            <path data-anim="draw-path" d="M 172 58 L 196 48" stroke="#1D4ED8" strokeWidth="1.6" strokeLinecap="round" />
+          </g>
         </svg>
         <div className="flex items-center justify-between text-xs text-slate-700">
           <span>{t("Angin & Kelembapan ERA5", "ERA5 Wind & Moisture")}</span>
@@ -207,7 +365,7 @@ export function CaseStudyVisual({ slug }: CaseStudyVisualProps) {
 
   if (slug === "saku-sehat-gojek-case") {
     return (
-      <div className="flex h-full w-full flex-col justify-between p-4">
+      <div ref={rootRef} className="flex h-full w-full flex-col justify-between p-4">
         <div className="flex items-center justify-between gap-2">
           <span className="rounded-full bg-white/95 px-2.5 py-0.5 font-mono text-xs font-semibold text-teal-800 shadow-2xs">
             PRD · Youth Fintech
@@ -226,7 +384,10 @@ export function CaseStudyVisual({ slug }: CaseStudyVisualProps) {
             </span>
           </div>
           <div className="mt-2.5 h-2.5 w-full overflow-hidden rounded-full bg-white/90">
-            <div className="h-full w-[82%] rounded-full bg-teal-700" />
+            <div
+              data-anim="bar"
+              className="case-visual-bar h-full w-[82%] rounded-full bg-teal-700"
+            />
           </div>
           <div className="mt-2.5 flex items-center justify-between text-xs text-slate-700">
             <span>{t("Napas Kas: +19 Hari", "Runway: +19 Days")}</span>
@@ -246,8 +407,9 @@ export function CaseStudyVisual({ slug }: CaseStudyVisualProps) {
   }
 
   // Default / smart-thermal-plate Fourier & Laplace PDE visual
+  const thermalClipId = `thermal-dashed-${safeId}`;
   return (
-    <div className="flex h-full w-full flex-col justify-between p-4">
+    <div ref={rootRef} className="flex h-full w-full flex-col justify-between p-4">
       <div className="flex items-center justify-between gap-2">
         <span className="rounded-full bg-white/95 px-2.5 py-0.5 font-mono text-xs font-semibold text-blue-800 shadow-2xs">
           Fourier · Laplace 2D · ML
@@ -261,19 +423,30 @@ export function CaseStudyVisual({ slug }: CaseStudyVisualProps) {
         className="my-2 h-22 w-full rounded-2xl bg-white/85 p-2"
         aria-hidden="true"
       >
+        <defs>
+          <clipPath id={thermalClipId}>
+            <rect data-anim="clip-reveal" x="0" y="0" width="240" height="88" />
+          </clipPath>
+        </defs>
         <path
+          data-anim="draw-path"
+          className="case-visual-curve"
           d="M 16 68 Q 70 6, 120 44 T 224 22"
           fill="none"
           stroke="#0F766E"
           strokeWidth="2"
         />
         <path
+          data-anim="draw-path"
+          className="case-visual-curve"
           d="M 16 68 Q 120 8, 224 68"
           fill="none"
           stroke="#1D4ED8"
           strokeWidth="2.4"
         />
         <path
+          clipPath={`url(#${thermalClipId})`}
+          className="case-visual-curve"
           d="M 16 68 Q 120 34, 224 68"
           fill="none"
           stroke="#0E7490"

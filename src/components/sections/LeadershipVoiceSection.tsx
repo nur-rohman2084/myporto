@@ -10,7 +10,7 @@ import {
   ChevronUp,
   FileText,
 } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ScrollReveal } from "@/components/ui/ScrollReveal";
 import { useLanguage } from "@/context/LanguageContext";
 import {
@@ -19,6 +19,7 @@ import {
   localizePublicationCategory,
   localizeSkillTag,
 } from "@/lib/i18n-format";
+import { refreshScrollTrigger } from "@/lib/motion";
 import type {
   CertificationItem,
   ExperienceItem,
@@ -48,6 +49,15 @@ export function LeadershipVoiceSection({
 }: LeadershipVoiceSectionProps) {
   const { lang, pick, pickList, t } = useLanguage();
   const [showAllRoles, setShowAllRoles] = useState(false);
+  const isInitialExpandMount = useRef(true);
+
+  useEffect(() => {
+    if (isInitialExpandMount.current) {
+      isInitialExpandMount.current = false;
+      return;
+    }
+    refreshScrollTrigger();
+  }, [showAllRoles]);
 
   const webExperiences = experiences.filter((item) => item.showInWeb);
   const visibleExperiences = showAllRoles
@@ -64,7 +74,7 @@ export function LeadershipVoiceSection({
   return (
     <section
       id="leadership"
-      className="aurora-band scroll-mt-28 border-y border-white/75 py-14 sm:py-20"
+      className="aurora-band scroll-mt-28 border-y border-white/75 py-14 sm:scroll-mt-32 sm:py-20"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         {/* Section Heading */}
@@ -236,10 +246,12 @@ export function LeadershipVoiceSection({
                         href={pub.linkUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-blue-800 hover:text-blue-950"
+                        className="lando-trigger mt-3 inline-flex items-center gap-1 text-xs font-semibold text-blue-800 hover:text-blue-950"
                       >
-                        <span>
-                          {t("Baca Selengkapnya", "Read Publication")}
+                        <span className="lando-roll">
+                          <span className="lando-roll-text">
+                            {t("Baca Selengkapnya", "Read Publication")}
+                          </span>
                         </span>
                         <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                       </a>
@@ -308,9 +320,13 @@ export function LeadershipVoiceSection({
                           href={cert.credentialUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex shrink-0 items-center gap-1 rounded-full border border-slate-300 bg-white px-3 py-1.5 font-mono text-xs font-semibold text-slate-800 transition-colors hover:border-blue-300 hover:bg-blue-50/70 hover:text-blue-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900"
+                          className="lando-trigger inline-flex shrink-0 items-center gap-1 rounded-full border border-slate-300 bg-white px-3 py-1.5 font-mono text-xs font-semibold text-slate-800 transition-colors hover:border-blue-300 hover:bg-blue-50/70 hover:text-blue-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900"
                         >
-                          <span>{t("Verifikasi", "Verify")}</span>
+                          <span className="lando-roll">
+                            <span className="lando-roll-text">
+                              {t("Verifikasi", "Verify")}
+                            </span>
+                          </span>
                           <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
                         </a>
                       )}

@@ -136,17 +136,17 @@ export function PillarsSection({ skills }: PillarsSectionProps) {
   return (
     <section
       id="pillars"
-      className="scroll-mt-28 mx-auto max-w-6xl px-4 py-14 sm:scroll-mt-32 sm:px-6 sm:py-20 lg:px-8"
+      className="scroll-mt-28 mx-auto max-w-6xl px-4 py-16 sm:scroll-mt-32 sm:px-6 sm:py-24 lg:px-8"
     >
       {/* Section Header */}
       <ScrollReveal variant="fade-up" className="max-w-2xl">
-        <h2 className="text-2xl font-semibold tracking-[-0.025em] text-slate-950 sm:text-3xl">
+        <h2 className="text-3xl font-semibold tracking-[-0.02em] text-slate-950 sm:text-4xl">
           {t(
             "Empat Pilar Kapabilitas Utama",
             "The 4 Core Capability Pillars"
           )}
         </h2>
-        <p className="mt-2.5 text-sm leading-relaxed text-slate-600 sm:text-base">
+        <p className="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base">
           {t(
             "Setiap karya dan kepemimpinan dibangun di titik temu antara ketelitian logika Matematika, kejelasan bercerita, arah strategis, dan eksekusi tim.",
             "Every project and leadership role sits at the intersection of mathematical precision, clear narrative, strategic direction, and team execution."
@@ -154,11 +154,12 @@ export function PillarsSection({ skills }: PillarsSectionProps) {
         </p>
       </ScrollReveal>
 
-      {/* 4-Pillar Glass Grid (Concise Top 3 Skills per Pillar for Fast HR Scan) */}
-      <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      {/* 4-Pillar Bento Grid */}
+      <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
         {PILLARS_CONFIG.map((pillar, idx) => {
           const pillarSkills = skills.filter((s) => s.pillar === pillar.key);
           const IconComponent = pillar.Icon;
+          const indexLabel = String(idx + 1).padStart(2, "0");
 
           return (
             <ScrollReveal
@@ -166,7 +167,7 @@ export function PillarsSection({ skills }: PillarsSectionProps) {
               as="article"
               variant="fade-up"
               delay={idx * 85}
-              className="glass-card flex h-full flex-col justify-between rounded-3xl p-6"
+              className="glass-card flex h-full flex-col justify-between rounded-2xl p-6"
             >
               <div>
                 <div className="flex items-center justify-between gap-2">
@@ -175,23 +176,28 @@ export function PillarsSection({ skills }: PillarsSectionProps) {
                       backgroundColor: pillar.badgeBg,
                       color: pillar.badgeFg,
                     }}
-                    className="flex h-11 w-11 items-center justify-center rounded-2xl shadow-2xs"
+                    className="flex h-10 w-10 items-center justify-center rounded-xl"
                   >
                     <IconComponent className="h-5 w-5" aria-hidden="true" />
                   </span>
-                  <span className="rounded-full bg-slate-900/6 px-2.5 py-1 font-mono text-xs font-medium text-slate-700">
-                    {t(pillar.subtitleId, pillar.subtitleEn)}
-                  </span>
+                  <div className="flex items-center gap-2">
+                    <span className="whitespace-nowrap rounded-lg bg-slate-100 px-2 py-1 font-mono text-[11px] font-medium text-slate-700">
+                      {t(pillar.subtitleId, pillar.subtitleEn)}
+                    </span>
+                    <span className="font-mono text-xs text-slate-400 tabular-nums">
+                      {indexLabel}
+                    </span>
+                  </div>
                 </div>
 
-                <h3 className="mt-4 text-lg font-semibold tracking-[-0.02em] text-slate-950 sm:text-xl">
+                <h3 className="mt-5 text-lg font-semibold text-slate-950 sm:text-xl">
                   {localizePillarName(pillar.key, lang)}
                 </h3>
-                <p className="mt-1.5 text-xs leading-relaxed text-slate-600 sm:text-sm">
+                <p className="mt-2 text-xs leading-relaxed text-slate-600 sm:text-sm">
                   {t(pillar.summaryId, pillar.summaryEn)}
                 </p>
 
-                <ul className="mt-4 space-y-2.5 border-t border-slate-200/80 pt-3.5">
+                <ul className="mt-5 space-y-2.5 border-t border-slate-200/80 pt-4">
                   {pillarSkills.slice(0, 3).map((skill) => (
                     <li key={skill.id} className="text-xs leading-snug">
                       <span className="block font-semibold text-slate-800">
@@ -207,11 +213,11 @@ export function PillarsSection({ skills }: PillarsSectionProps) {
                 </ul>
               </div>
 
-              <div className="mt-5 flex items-center justify-between pt-2">
+              <div className="mt-6 flex items-center justify-between pt-2">
                 <a
                   href="#work"
                   onClick={() => handleSelectPillarProof(pillar.key)}
-                  className="lando-trigger inline-flex items-center gap-1 rounded-lg py-1 text-xs font-semibold text-blue-800 transition-colors hover:text-blue-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900"
+                  className="lando-trigger inline-flex items-center gap-1 rounded-lg py-1 text-xs font-semibold text-[#1D4ED8] transition-colors hover:text-slate-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8]"
                 >
                   <span className="lando-roll">
                     <span className="lando-roll-text">
@@ -229,18 +235,18 @@ export function PillarsSection({ skills }: PillarsSectionProps) {
         })}
       </div>
 
-      {/* Tools & Analytical Stack Strip */}
+      {/* Tools & Analytical Stack Bento Bar */}
       <ScrollReveal
         variant="fade-up"
         delay={120}
-        className="glass-card mt-8 rounded-3xl p-5 sm:p-6"
+        className="glass-card mt-8 rounded-2xl p-6"
       >
-        <div className="flex items-center gap-2.5">
-          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-2xl bg-blue-50 text-blue-800">
+        <div className="flex items-center gap-3">
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#eff6ff] text-[#1D4ED8]">
             <Wrench className="h-4 w-4" aria-hidden="true" />
           </span>
           <div>
-            <h3 className="text-sm font-bold text-slate-900">
+            <h3 className="text-sm font-semibold text-slate-950">
               {t("Instrumen & Analytical Stack", "Tools & Analytical Stack")}
             </h3>
             <p className="text-xs text-slate-600">
@@ -252,13 +258,13 @@ export function PillarsSection({ skills }: PillarsSectionProps) {
           </div>
         </div>
 
-        <div className="mt-4 flex flex-wrap gap-2">
+        <div className="mt-5 flex flex-wrap gap-2">
           {ANALYTICAL_STACK.map((tool) => (
             <div
               key={tool.name}
-              className="inline-flex items-center gap-2 rounded-2xl border border-slate-200/90 bg-white/90 px-3.5 py-2"
+              className="inline-flex items-center gap-2 rounded-xl border border-slate-200/90 bg-slate-50/70 px-3.5 py-2"
             >
-              <span className="text-xs font-bold text-slate-900">{tool.name}</span>
+              <span className="text-xs font-semibold text-slate-900">{tool.name}</span>
               <span className="font-mono text-xs text-slate-600">
                 {t(tool.detailId, tool.detailEn)}
               </span>

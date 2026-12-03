@@ -178,7 +178,7 @@ export function CaseStudiesSection({
   return (
     <section
       id="work"
-      className="aurora-band scroll-mt-28 border-y border-white/75 py-14 sm:scroll-mt-32 sm:py-20"
+      className="aurora-band scroll-mt-28 border-y border-slate-200/80 py-16 sm:scroll-mt-32 sm:py-24"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         {/* Header + Link to GitHub Lab */}
@@ -187,13 +187,13 @@ export function CaseStudiesSection({
           className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between"
         >
           <div className="max-w-2xl">
-            <h2 className="text-2xl font-semibold tracking-[-0.025em] text-slate-950 sm:text-3xl">
+            <h2 className="text-3xl font-semibold tracking-[-0.02em] text-slate-950 sm:text-4xl">
               {t(
                 "Studi Kasus Terpilih & Proyek Kolaboratif",
                 "Selected Case Studies & Collaborative Projects"
               )}
             </h2>
-            <p className="mt-2 text-sm leading-relaxed text-slate-600 sm:text-base">
+            <p className="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base">
               {t(
                 "Klik kartu proyek untuk membedah Masalah, Pendekatan Matematika/Analitik, Peran Tim, dan Dampak Keputusan.",
                 "Select any project card to inspect the Problem → Analytical Approach → Teamwork & Role → Key Story & Impact breakdown."
@@ -203,9 +203,9 @@ export function CaseStudiesSection({
 
           <a
             href="#codelab"
-            className="lando-trigger inline-flex items-center gap-1.5 self-start rounded-full border border-slate-200/90 bg-white/90 px-4 py-2 text-xs font-semibold text-slate-800 shadow-2xs transition-colors hover:bg-white hover:text-slate-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 sm:self-auto"
+            className="lando-trigger inline-flex items-center gap-1.5 self-start rounded-xl border border-slate-200 bg-white px-4 py-2 text-xs font-medium text-slate-800 transition-colors hover:border-slate-300 hover:bg-slate-50 hover:text-slate-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8] sm:self-auto"
           >
-            <Code2 className="h-3.5 w-3.5 text-blue-800" aria-hidden="true" />
+            <Code2 className="h-3.5 w-3.5 text-[#1D4ED8]" aria-hidden="true" />
             <span className="lando-roll">
               <span className="lando-roll-text">
                 {t("Buka GitHub Lab", "GitHub Code Lab")}
@@ -215,12 +215,12 @@ export function CaseStudiesSection({
           </a>
         </ScrollReveal>
 
-        {/* Pillar Filter Pills */}
+        {/* Pillar Filter Controls */}
         <ScrollReveal variant="fade-up" delay={70}>
           <div
             role="group"
             aria-label={t("Filter berdasarkan pilar", "Filter case studies by pillar")}
-            className="mt-7 flex flex-wrap gap-2"
+            className="mt-8 flex flex-wrap gap-2"
           >
             {FILTER_OPTIONS.map((option) => {
               const isActive = selectedPillar === option;
@@ -234,10 +234,10 @@ export function CaseStudiesSection({
                   type="button"
                   onClick={() => setSelectedPillar(option)}
                   aria-pressed={isActive}
-                  className={`min-h-9 cursor-pointer rounded-full px-4 py-1.5 text-xs font-semibold transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 ${
+                  className={`min-h-9 cursor-pointer rounded-xl px-4 py-1.5 text-xs font-medium transition-[background-color,border-color,color] duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8] ${
                     isActive
                       ? "btn-aurora text-white"
-                      : "border border-slate-200/90 bg-white/85 text-slate-700 hover:bg-white hover:text-slate-950"
+                      : "border border-slate-200 bg-white text-slate-700 hover:border-slate-300 hover:text-slate-950"
                   }`}
                 >
                   {label}
@@ -247,20 +247,63 @@ export function CaseStudiesSection({
           </div>
         </ScrollReveal>
 
-        {/* 3-Column Case Study Cards Grid */}
-        <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+        {/* Modular 12-Column Bento Grid */}
+        <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-12">
           {filteredStudies.map((study, idx) => {
             const extraTech = study.techStack.slice(3);
+            const isFlagship = idx === 0;
+            const total = filteredStudies.length;
+
+            // Adaptive Bento spans: every row sums to 12 columns with zero trailing gaps
+            let colSpanClass = "lg:col-span-4";
+            if (total === 1) {
+              colSpanClass = "md:col-span-2 lg:col-span-12";
+            } else if (total === 2) {
+              colSpanClass = isFlagship ? "lg:col-span-7" : "lg:col-span-5";
+            } else if (total === 3) {
+              colSpanClass = isFlagship
+                ? "md:col-span-2 lg:col-span-12"
+                : "lg:col-span-6";
+            } else if (total === 4) {
+              colSpanClass =
+                idx === 0
+                  ? "md:col-span-2 lg:col-span-7"
+                  : idx === 1
+                    ? "lg:col-span-5"
+                    : "lg:col-span-6";
+            } else if (total === 5) {
+              if (idx === 0) colSpanClass = "md:col-span-2 lg:col-span-7";
+              else if (idx === 1) colSpanClass = "lg:col-span-5";
+              else colSpanClass = "lg:col-span-4";
+            } else {
+              if (idx === 0) colSpanClass = "md:col-span-2 lg:col-span-7";
+              else if (idx === 1) colSpanClass = "lg:col-span-5";
+              else if (idx === 2 || idx === 3) colSpanClass = "lg:col-span-6";
+              else if (idx === 4) colSpanClass = "lg:col-span-5";
+              else if (idx === 5) colSpanClass = "md:col-span-2 lg:col-span-7";
+              else colSpanClass = "lg:col-span-4";
+            }
+
             return (
               <ScrollReveal
                 key={study.slug}
                 variant="fade-up"
                 delay={(idx % 3) * 90}
-                className="h-full"
+                className={`h-full ${colSpanClass}`}
               >
-                <article className="case-card glass-card glass-card-interactive group flex h-full flex-col overflow-hidden rounded-3xl">
-                  {/* Flush Top Analytical Preview Stage (Lando Helmets-inspired ellipse sheen + 1.04 scale) */}
-                  <div className="glass-inner-stage relative h-48 w-full overflow-hidden border-b border-slate-200/70">
+                <article
+                  className={`case-card glass-card glass-card-interactive group flex h-full flex-col overflow-hidden rounded-2xl ${
+                    isFlagship && total !== 3 ? "lg:grid lg:grid-cols-12" : ""
+                  }`}
+                >
+                  {/* Analytical Preview Stage (Preserves CaseStudyVisual + Sheen + 1.04 Scale) */}
+                  <div
+                    className={`glass-inner-stage relative overflow-hidden border-slate-200/80 ${
+                      isFlagship && total !== 3
+                        ? "h-52 border-b lg:col-span-6 lg:h-full lg:min-h-[300px] lg:border-r lg:border-b-0"
+                        : "h-48 w-full border-b"
+                    }`}
+                  >
                     <div
                       aria-hidden="true"
                       className="case-stage-sheen pointer-events-none absolute inset-0 z-10"
@@ -270,40 +313,61 @@ export function CaseStudiesSection({
                     </div>
                   </div>
 
-                  {/* Card Copy */}
-                  <div className="flex flex-1 flex-col justify-between p-5">
+                  {/* Card Copy: Problem -> Approach -> Impact */}
+                  <div
+                    className={`flex flex-1 flex-col justify-between p-6 ${
+                      isFlagship && total !== 3 ? "lg:col-span-6" : ""
+                    }`}
+                  >
                     <div>
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <div className="flex flex-wrap gap-1.5">
                           {study.pillars.map((pillar) => (
                             <span
                               key={pillar}
-                              className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${PILLAR_CHIP_STYLE[pillar]}`}
+                              className={`rounded-lg px-2.5 py-0.5 text-xs font-medium ${PILLAR_CHIP_STYLE[pillar]}`}
                             >
                               {localizePillarName(pillar, lang)}
                             </span>
                           ))}
                         </div>
-                        <span className="font-mono text-xs font-medium text-slate-600">
+                        <span className="font-mono text-xs text-slate-500 tabular-nums">
                           {localizePeriod(study.period, lang)}
                         </span>
                       </div>
 
-                      <h3 className="mt-3 text-lg font-bold leading-snug text-slate-900">
+                      <h3 className="mt-3.5 text-lg font-semibold leading-snug text-slate-950">
                         {pick(study.title)}
                       </h3>
 
-                      <p className="mt-2 line-clamp-3 text-xs leading-relaxed text-slate-600 sm:text-sm">
-                        {pick(study.insight)}
-                      </p>
+                      {isFlagship ? (
+                        <div className="mt-3 space-y-2 text-xs leading-relaxed text-slate-600 sm:text-sm">
+                          <p className="line-clamp-2">
+                            <span className="font-semibold text-slate-800">
+                              {t("Masalah: ", "Problem: ")}
+                            </span>
+                            {pick(study.problem)}
+                          </p>
+                          <p className="line-clamp-2">
+                            <span className="font-semibold text-slate-800">
+                              {t("Hasil: ", "Impact: ")}
+                            </span>
+                            {pick(study.insight)}
+                          </p>
+                        </div>
+                      ) : (
+                        <p className="mt-2.5 line-clamp-3 text-xs leading-relaxed text-slate-600 sm:text-sm">
+                          {pick(study.insight)}
+                        </p>
+                      )}
                     </div>
 
-                    <div className="mt-5 border-t border-slate-200/75 pt-3.5">
+                    <div className="mt-5 border-t border-slate-200/80 pt-4">
                       <div className="flex flex-wrap gap-1.5">
                         {study.techStack.slice(0, 3).map((tech) => (
                           <span
                             key={tech}
-                            className="rounded-lg bg-slate-100 px-2.5 py-0.5 font-mono text-xs font-medium text-slate-700"
+                            className="rounded-md bg-slate-100 px-2.5 py-0.5 font-mono text-xs text-slate-700"
                           >
                             {tech}
                           </span>
@@ -311,7 +375,7 @@ export function CaseStudiesSection({
                         {extraTech.length > 0 && (
                           <span
                             title={extraTech.join(", ")}
-                            className="rounded-lg bg-slate-100 px-2 py-0.5 font-mono text-xs font-medium text-slate-600"
+                            className="rounded-md bg-slate-100 px-2 py-0.5 font-mono text-xs text-slate-600"
                           >
                             +{extraTech.length}
                           </span>
@@ -324,7 +388,7 @@ export function CaseStudiesSection({
                           lastTriggerRef.current = e.currentTarget;
                           setActiveStudy(study);
                         }}
-                        className="lando-trigger mt-3.5 inline-flex min-h-10 w-full cursor-pointer items-center justify-between rounded-2xl bg-slate-900/[0.05] px-3.5 py-2.5 text-xs font-semibold text-slate-900 transition-colors hover:bg-slate-900 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+                        className="lando-trigger mt-4 inline-flex min-h-10 w-full cursor-pointer items-center justify-between rounded-xl bg-slate-900/[0.05] px-4 py-2.5 text-xs font-semibold text-slate-900 transition-colors hover:bg-slate-900 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8]"
                       >
                         <span className="lando-roll">
                           <span className="lando-roll-text">
@@ -364,7 +428,7 @@ export function CaseStudiesSection({
             <div
               ref={modalPanelRef}
               data-lenis-prevent
-              className="glass-card-elevated relative z-10 max-h-[90vh] w-full max-w-3xl overflow-y-auto overscroll-contain rounded-3xl p-5 sm:p-8"
+              className="glass-card-elevated relative z-10 max-h-[90vh] w-full max-w-3xl overflow-y-auto overscroll-contain rounded-2xl p-5 sm:p-8"
             >
               <div className="flex items-start justify-between gap-4 border-b border-slate-200/80 pb-5">
                 <div>
@@ -372,18 +436,18 @@ export function CaseStudiesSection({
                     {activeStudy.pillars.map((pillar) => (
                       <span
                         key={pillar}
-                        className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${PILLAR_CHIP_STYLE[pillar]}`}
+                        className={`rounded-lg px-2.5 py-0.5 text-xs font-medium ${PILLAR_CHIP_STYLE[pillar]}`}
                       >
                         {localizePillarName(pillar, lang)}
                       </span>
                     ))}
-                    <span className="font-mono text-xs font-medium text-slate-600">
+                    <span className="font-mono text-xs text-slate-600 tabular-nums">
                       · {localizePeriod(activeStudy.period, lang)}
                     </span>
                   </div>
                   <h3
                     id="case-study-modal-title"
-                    className="mt-2.5 text-xl font-bold tracking-tight text-slate-950 sm:text-2xl"
+                    className="mt-2.5 text-xl font-semibold tracking-tight text-slate-950 sm:text-2xl"
                   >
                     {pick(activeStudy.title)}
                   </h3>
@@ -397,7 +461,7 @@ export function CaseStudiesSection({
                     "Tutup detail studi kasus",
                     "Close case study modal"
                   )}
-                  className="inline-flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-full border border-slate-200 bg-white text-slate-700 transition-colors hover:bg-slate-100 hover:text-slate-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+                  className="inline-flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-700 transition-colors hover:bg-slate-100 hover:text-slate-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8]"
                 >
                   <X className="h-4 w-4" aria-hidden="true" />
                 </button>
@@ -405,12 +469,12 @@ export function CaseStudiesSection({
 
               {/* 4-Part HR Case Study Architecture */}
               <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
-                <div className="rounded-2xl border border-slate-200/80 bg-white/85 p-4 sm:p-5">
+                <div className="rounded-xl border border-slate-200/80 bg-slate-50/60 p-4 sm:p-5">
                   <div className="flex items-center gap-2">
-                    <span className="font-mono text-xs font-bold text-blue-800">
+                    <span className="font-mono text-xs font-semibold text-[#1D4ED8]">
                       01
                     </span>
-                    <h4 className="text-xs font-bold uppercase tracking-wider text-slate-900">
+                    <h4 className="text-xs font-semibold text-slate-900">
                       {t("Latar Belakang Masalah", "Problem Context")}
                     </h4>
                   </div>
@@ -419,16 +483,16 @@ export function CaseStudiesSection({
                   </p>
                 </div>
 
-                <div className="rounded-2xl border border-blue-100 bg-blue-50/45 p-4 sm:p-5">
+                <div className="rounded-xl border border-blue-100 bg-blue-50/45 p-4 sm:p-5">
                   <div className="flex items-center gap-2">
-                    <span className="font-mono text-xs font-bold text-blue-800">
+                    <span className="font-mono text-xs font-semibold text-[#1D4ED8]">
                       02
                     </span>
                     <Layers
-                      className="h-3.5 w-3.5 text-blue-800"
+                      className="h-3.5 w-3.5 text-[#1D4ED8]"
                       aria-hidden="true"
                     />
-                    <h4 className="text-xs font-bold uppercase tracking-wider text-slate-900">
+                    <h4 className="text-xs font-semibold text-slate-900">
                       {t(
                         "Pendekatan Matematika & Analitik",
                         "Math & Analytical Approach"
@@ -440,16 +504,16 @@ export function CaseStudiesSection({
                   </p>
                 </div>
 
-                <div className="rounded-2xl border border-cyan-100 bg-cyan-50/40 p-4 sm:p-5">
+                <div className="rounded-xl border border-cyan-100 bg-cyan-50/40 p-4 sm:p-5">
                   <div className="flex items-center gap-2">
-                    <span className="font-mono text-xs font-bold text-cyan-800">
+                    <span className="font-mono text-xs font-semibold text-cyan-800">
                       03
                     </span>
                     <Users
                       className="h-3.5 w-3.5 text-cyan-800"
                       aria-hidden="true"
                     />
-                    <h4 className="text-xs font-bold uppercase tracking-wider text-slate-900">
+                    <h4 className="text-xs font-semibold text-slate-900">
                       {t("Kolaborasi Tim & Peran Saya", "Teamwork & My Role")}
                     </h4>
                   </div>
@@ -458,16 +522,16 @@ export function CaseStudiesSection({
                   </p>
                 </div>
 
-                <div className="rounded-2xl border border-amber-100 bg-amber-50/45 p-4 sm:p-5">
+                <div className="rounded-xl border border-amber-100 bg-amber-50/45 p-4 sm:p-5">
                   <div className="flex items-center gap-2">
-                    <span className="font-mono text-xs font-bold text-amber-800">
+                    <span className="font-mono text-xs font-semibold text-amber-800">
                       04
                     </span>
                     <BookOpen
                       className="h-3.5 w-3.5 text-amber-800"
                       aria-hidden="true"
                     />
-                    <h4 className="text-xs font-bold uppercase tracking-wider text-slate-900">
+                    <h4 className="text-xs font-semibold text-slate-900">
                       {t("Temuan Kunci & Dampak", "Key Story & Impact")}
                     </h4>
                   </div>

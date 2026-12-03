@@ -1,36 +1,29 @@
 @import "tailwindcss";
 
 /* ============================================================================
- * Editorial Analytical Paper & Crisp Frosted Surface Design Tokens
+ * Editorial Paper & Modular Bento Surface Design Tokens
  * ============================================================================ */
 :root {
-  /* A. Daylight Editorial Paper Canvas */
-  --bg-canvas: #f7f9fc;
-  --bg-section-alt: linear-gradient(
-    180deg,
-    rgba(255, 255, 255, 0.78) 0%,
-    rgba(241, 245, 249, 0.62) 50%,
-    rgba(248, 250, 252, 0.78) 100%
-  );
-  --glow-indigo: #dbeafe;
-  --glow-violet: #e2e8f0;
-  --glow-sky: #e0f2fe;
+  /* A. Editorial Paper Neutral Ramp */
+  --bg-canvas: #f8f9fb;
+  --bg-surface: #ffffff;
+  --bg-surface-raised: #f1f4f8;
+  --bg-section-alt: #f3f5f8;
+  --hairline: rgba(15, 23, 42, 0.09);
+  --hairline-strong: rgba(15, 23, 42, 0.16);
 
-  /* B. Typography & Brand Accents */
+  /* B. Typography & Single Cobalt Accent */
   --text-primary: #0f172a;
   --text-secondary: #334155;
-  --text-muted: #475569;
+  --text-muted: #64748b;
   --overline-accent: #1d4ed8;
-  --brand-gradient: linear-gradient(95deg, #0f172a 0%, #1d4ed8 100%);
 
-  /* C. Interactive Pills & Status */
-  --cta-primary: #0b0f19;
+  /* C. Interactive Controls & Semantic Status */
+  --cta-primary: #0f172a;
   --cta-primary-hover: #1e293b;
-  --pill-border: #dbe4f3;
-  --pill-hover: #f8fafc;
-  --availability-dot: #10b981;
+  --availability-dot: #047857;
 
-  /* D. 4 Core Pillars — Pastel Squircle Badges (WCAG AA >= 4.5:1, zero purple slop) */
+  /* D. 4 Core Pillars — Muted Editorial Badges (WCAG AA >= 4.5:1) */
   --pillar-math-bg: #eff6ff;
   --pillar-math-fg: #1d4ed8;
   --pillar-story-bg: #fff7ed;
@@ -40,13 +33,11 @@
   --pillar-team-bg: #ecfeff;
   --pillar-team-fg: #0e7490;
 
-  /* E. Neutral Editorial Elevation Shadows */
-  --shadow-glass: 0 12px 30px -12px rgba(15, 23, 42, 0.07),
-    0 3px 12px -4px rgba(15, 23, 42, 0.04),
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.95);
-  --shadow-glass-hover: 0 18px 38px -12px rgba(15, 23, 42, 0.12),
-    0 6px 16px -6px rgba(15, 23, 42, 0.06),
-    inset 0 1px 0 0 #ffffff;
+  /* E. Subtle Neutral Elevation Shadows */
+  --shadow-glass: 0 1px 2px rgba(15, 23, 42, 0.04),
+    0 4px 12px -4px rgba(15, 23, 42, 0.04);
+  --shadow-glass-hover: 0 8px 24px -6px rgba(15, 23, 42, 0.08),
+    0 2px 6px -2px rgba(15, 23, 42, 0.04);
 
   /* F. Uniform Motion Easing (Lando-inspired crisp exponential ease) */
   --ease-motion: cubic-bezier(0.65, 0.05, 0, 1);
@@ -73,14 +64,13 @@ body {
   font-family: var(--font-sans);
 }
 
-/* Display Headings (Sleek, Lean, Authoritative) */
+/* Display Headings */
 h1,
 h2,
 h3,
 h4,
 .font-display {
   font-family: var(--font-display);
-  letter-spacing: -0.025em;
   text-wrap: balance;
 }
 
@@ -89,83 +79,63 @@ li {
   text-wrap: pretty;
 }
 
-/* Calm Daylight Editorial Canvas (Zero Purple/Fuchsia Haze) */
+/* Clean Editorial Paper Canvas */
 .aurora-canvas {
-  background-color: #f7f9fc;
-  background-image:
-    radial-gradient(at 86% 6%, rgba(186, 230, 253, 0.25) 0px, transparent 50%),
-    radial-gradient(at 12% 18%, rgba(219, 234, 254, 0.24) 0px, transparent 48%),
-    radial-gradient(at 80% 52%, rgba(226, 232, 240, 0.35) 0px, transparent 55%),
-    linear-gradient(180deg, #f9fbff 0%, #f4f7fb 50%, #f8fafc 100%);
+  background-color: var(--bg-canvas);
 }
 
 .aurora-band {
-  background-image: var(--bg-section-alt);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  background-color: var(--bg-section-alt);
 }
 
-/* Crisp Editorial Surface Cards */
+/* Crisp Bento Surface Cards (1px hairline, zero heavy blur) */
 .glass-card {
-  background: linear-gradient(
-    145deg,
-    rgba(255, 255, 255, 0.96) 0%,
-    rgba(255, 255, 255, 0.89) 100%
-  );
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border: 1px solid rgba(226, 232, 240, 0.9);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--hairline);
   box-shadow: var(--shadow-glass);
 }
 
 .glass-card-interactive {
-  transition: transform 380ms var(--ease-motion),
-    box-shadow 380ms var(--ease-motion),
-    border-color 260ms ease;
+  transition: transform 340ms var(--ease-motion),
+    box-shadow 340ms var(--ease-motion),
+    border-color 220ms ease;
 }
 
 .glass-card-interactive:hover {
-  transform: translateY(-3px);
-  border-color: #cbd5e1;
+  transform: translateY(-2px);
+  border-color: var(--hairline-strong);
   box-shadow: var(--shadow-glass-hover);
 }
 
 .glass-card-elevated {
-  background: linear-gradient(
-    145deg,
-    rgba(255, 255, 255, 0.98) 0%,
-    rgba(248, 250, 252, 0.94) 100%
-  );
-  backdrop-filter: blur(28px);
-  -webkit-backdrop-filter: blur(28px);
-  border: 1px solid #e2e8f0;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--hairline-strong);
   box-shadow: var(--shadow-glass-hover);
 }
 
 .glass-inner-stage {
-  background-image: linear-gradient(
-    135deg,
-    rgba(241, 245, 249, 0.9) 0%,
-    rgba(248, 250, 252, 0.96) 50%,
-    rgba(239, 246, 255, 0.85) 100%
-  );
+  background-color: #f4f6f9;
 }
 
-/* Executive Ink Primary CTA Pill (DESIGN.md #0B0F19 — Zero Purple Slop) */
+/* Editorial Ink Primary CTA */
 .btn-aurora {
-  background-color: #0b0f19;
+  background-color: var(--cta-primary);
   color: #ffffff;
-  box-shadow: 0 10px 22px -8px rgba(15, 23, 42, 0.28),
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.14);
-  transition: transform 320ms var(--ease-motion),
-    background-color 240ms ease,
-    box-shadow 240ms ease;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  transition: transform 280ms var(--ease-motion),
+    background-color 200ms ease,
+    box-shadow 200ms ease;
 }
 
 .btn-aurora:hover {
-  background-color: #1e293b;
-  box-shadow: 0 14px 26px -8px rgba(15, 23, 42, 0.36),
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.2);
+  background-color: var(--cta-primary-hover);
+  box-shadow: 0 4px 12px -2px rgba(15, 23, 42, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16);
+}
+
+.btn-aurora:active {
+  transform: scale(0.98);
 }
 
 .text-brand-gradient {

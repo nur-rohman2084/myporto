@@ -20,27 +20,6 @@ export default async function PublicPortfolioPage() {
   return (
     <SmoothScrollProvider>
       <div className="aurora-canvas relative isolate min-h-screen overflow-x-clip">
-        {/* Subtle Daylight Ambient Light (Zero Purple Haze) */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none fixed inset-0 -z-10 overflow-hidden print:hidden"
-        >
-          <div
-            className="absolute -top-28 right-[-4%] h-[460px] w-[460px] rounded-full blur-[120px]"
-            style={{
-              background:
-                "radial-gradient(circle, rgba(186, 230, 253, 0.26) 0%, rgba(219, 234, 254, 0.16) 55%, transparent 100%)",
-            }}
-          />
-          <div
-            className="absolute top-[34%] -left-28 h-[420px] w-[420px] rounded-full blur-[115px]"
-            style={{
-              background:
-                "radial-gradient(circle, rgba(224, 242, 254, 0.24) 0%, rgba(241, 245, 249, 0.14) 55%, transparent 100%)",
-            }}
-          />
-        </div>
-
         {/* Global Mathematical Contour / Isoline Layer (GPU-Composited Scroll Drift) */}
         <ContourBackground />
 

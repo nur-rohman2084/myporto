@@ -139,15 +139,15 @@ export function Navbar({ profile }: NavbarProps) {
     <header className="sticky top-4 z-40 mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 print:hidden">
       <nav
         aria-label={t("Navigasi Utama", "Primary Navigation")}
-        className="flex items-center justify-between rounded-full border border-white/95 bg-white/88 px-3 py-2 shadow-[var(--shadow-glass)] backdrop-blur-xl sm:px-4 sm:py-2.5"
+        className="flex items-center justify-between rounded-2xl border border-slate-200/90 bg-white/95 px-3 py-2 shadow-[var(--shadow-glass)] backdrop-blur-md sm:px-4 sm:py-2.5"
       >
         {/* Left: Brand Monogram + Identity */}
         <a
           href="#top"
           onClick={() => setActiveSection("")}
-          className="group flex items-center gap-2.5 rounded-full pr-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+          className="group flex items-center gap-2.5 rounded-xl pr-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8]"
         >
-          <span className="flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-full border border-slate-200/80 bg-white shadow-2xs transition-transform duration-300 ease-[var(--ease-motion)] group-hover:scale-105">
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-slate-200/90 bg-white">
             <img
               src="/images/logo-mr.jpg"
               alt={pick(profile.full_name)}
@@ -155,10 +155,10 @@ export function Navbar({ profile }: NavbarProps) {
             />
           </span>
           <div className="leading-tight">
-            <span className="font-display block text-sm font-semibold tracking-[-0.015em] text-slate-950">
+            <span className="font-display block text-sm font-semibold text-slate-950">
               {pick(profile.full_name)}
             </span>
-            <span className="hidden text-xs font-medium text-slate-600 sm:block">
+            <span className="hidden text-xs font-normal text-slate-500 sm:block">
               {t("Matematika · Data · Kepemimpinan", "Math · Data · Leadership")}
             </span>
           </div>
@@ -169,7 +169,7 @@ export function Navbar({ profile }: NavbarProps) {
           {/* Sliding Active Indicator Pill */}
           <li aria-hidden="true" className="pointer-events-none absolute inset-y-0 left-0">
             <span
-              className="nav-active-pill block h-full rounded-full border border-slate-200/80 bg-slate-900/[0.06]"
+              className="nav-active-pill block h-full rounded-xl border border-slate-200/90 bg-slate-900/[0.05]"
               style={{
                 width: `${pillStyle.width}px`,
                 transform: `translate3d(${pillStyle.left}px, 0, 0)`,
@@ -188,7 +188,7 @@ export function Navbar({ profile }: NavbarProps) {
                   }}
                   href={item.href}
                   aria-current={isCurrent ? "location" : undefined}
-                  className={`lando-trigger inline-flex items-center rounded-full px-3.5 py-2 text-sm font-medium transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 ${
+                  className={`lando-trigger inline-flex items-center rounded-xl px-3.5 py-2 text-sm font-medium transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8] ${
                     isCurrent
                       ? "font-semibold text-slate-950"
                       : "text-slate-600 hover:text-slate-950"
@@ -208,13 +208,13 @@ export function Navbar({ profile }: NavbarProps) {
           <div
             role="group"
             aria-label={t("Pemilih Bahasa", "Language Switcher")}
-            className="inline-flex items-center rounded-full border border-slate-200/90 bg-slate-100/80 p-0.5"
+            className="inline-flex items-center rounded-xl border border-slate-200/90 bg-slate-100/80 p-0.5"
           >
             <button
               type="button"
               onClick={() => setLang("id")}
               aria-pressed={lang === "id"}
-              className={`cursor-pointer rounded-full px-2.5 py-1.5 font-mono text-xs font-semibold transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 ${
+              className={`cursor-pointer rounded-lg px-2.5 py-1.5 font-mono text-xs font-medium transition-[background-color,color,box-shadow] duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8] ${
                 lang === "id"
                   ? "bg-slate-900 text-white shadow-2xs"
                   : "text-slate-600 hover:text-slate-950"
@@ -226,7 +226,7 @@ export function Navbar({ profile }: NavbarProps) {
               type="button"
               onClick={() => setLang("en")}
               aria-pressed={lang === "en"}
-              className={`cursor-pointer rounded-full px-2.5 py-1.5 font-mono text-xs font-semibold transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 ${
+              className={`cursor-pointer rounded-lg px-2.5 py-1.5 font-mono text-xs font-medium transition-[background-color,color,box-shadow] duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8] ${
                 lang === "en"
                   ? "bg-slate-900 text-white shadow-2xs"
                   : "text-slate-600 hover:text-slate-950"
@@ -238,14 +238,14 @@ export function Navbar({ profile }: NavbarProps) {
 
           <a
             href="#contact"
-            className="lando-trigger hidden items-center gap-1.5 rounded-full border border-slate-300/90 bg-white px-4 py-2 text-xs font-semibold text-slate-900 shadow-2xs transition-colors hover:border-slate-400 hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 sm:inline-flex sm:text-sm"
+            className="lando-trigger hidden items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-medium text-slate-900 transition-colors hover:border-slate-300 hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8] sm:inline-flex sm:text-sm"
           >
             <span className="lando-roll">
               <span className="lando-roll-text">
                 {t("Hubungi Saya", "Let's Talk")}
               </span>
             </span>
-            <ArrowUpRight className="h-3.5 w-3.5 text-blue-800" aria-hidden="true" />
+            <ArrowUpRight className="h-3.5 w-3.5 text-[#1D4ED8]" aria-hidden="true" />
           </a>
 
           <button
@@ -258,7 +258,7 @@ export function Navbar({ profile }: NavbarProps) {
                 ? t("Tutup menu navigasi", "Close navigation menu")
                 : t("Buka menu navigasi", "Open navigation menu")
             }
-            className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-slate-200 bg-white text-slate-700 transition-colors hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 lg:hidden"
+            className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-700 transition-colors hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8] lg:hidden"
           >
             {mobileMenuOpen ? (
               <X className="h-4 w-4" aria-hidden="true" />

@@ -74,18 +74,18 @@ export function LeadershipVoiceSection({
   return (
     <section
       id="leadership"
-      className="aurora-band scroll-mt-28 border-y border-white/75 py-14 sm:scroll-mt-32 sm:py-20"
+      className="aurora-band scroll-mt-28 border-y border-slate-200/80 py-16 sm:scroll-mt-32 sm:py-24"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         {/* Section Heading */}
         <ScrollReveal variant="fade-up" className="max-w-3xl">
-          <h2 className="text-2xl font-semibold tracking-[-0.025em] text-slate-950 sm:text-3xl">
+          <h2 className="text-3xl font-semibold tracking-[-0.02em] text-slate-950 sm:text-4xl">
             {t(
               "Rekam Jejak Kepemimpinan, Jurnalisme Riset & Sertifikasi",
               "Leadership Track Record, Public Storytelling & Verified Licenses"
             )}
           </h2>
-          <p className="mt-2 text-sm leading-relaxed text-slate-600 sm:text-base">
+          <p className="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base">
             {t(
               "Bukti nyata eksekusi lintas organisasi, komunikasi publik berbasis riset primer, serta lisensi kompetensi terverifikasi.",
               "Concrete evidence of cross-functional leadership, primary-source public communication, and verified technical competencies."
@@ -102,7 +102,7 @@ export function LeadershipVoiceSection({
               className="mb-4 flex items-center justify-between"
             >
               <div className="flex items-center gap-2.5">
-                <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-slate-900 text-white shadow-2xs">
+                <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-slate-900 text-white">
                   <Briefcase className="h-4 w-4" aria-hidden="true" />
                 </span>
                 <h3 className="text-base font-semibold text-slate-950 sm:text-lg">
@@ -112,7 +112,7 @@ export function LeadershipVoiceSection({
                   )}
                 </h3>
               </div>
-              <span className="font-mono text-xs font-medium text-slate-600">
+              <span className="font-mono text-xs text-slate-600 tabular-nums">
                 {webExperiences.length} {t("Peran Inti", "Key Roles")}
               </span>
             </ScrollReveal>
@@ -130,25 +130,25 @@ export function LeadershipVoiceSection({
                     as="article"
                     variant="fade-up"
                     delay={(idx % 4) * 75}
-                    className="glass-card rounded-3xl p-5 sm:p-6"
+                    className="glass-card rounded-2xl p-5 sm:p-6"
                   >
                     <div className="flex flex-wrap items-start justify-between gap-2">
                       <div>
                         <h4 className="text-base font-semibold text-slate-950 sm:text-lg">
                           {pick(exp.role)}
                         </h4>
-                        <p className="text-xs font-semibold text-blue-800 sm:text-sm">
+                        <p className="text-xs font-medium text-[#1D4ED8] sm:text-sm">
                           {exp.organization}
                         </p>
                       </div>
 
                       <div className="flex flex-wrap items-center gap-2">
                         {localizedMetric && (
-                          <span className="rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-1 font-mono text-xs font-semibold text-emerald-800">
+                          <span className="rounded-lg border border-emerald-200 bg-[#ecfdf5] px-2.5 py-1 font-mono text-xs font-medium text-[#047857]">
                             {localizedMetric}
                           </span>
                         )}
-                        <span className="font-mono text-xs font-medium text-slate-600">
+                        <span className="font-mono text-xs text-slate-500 tabular-nums">
                           {localizePeriod(pick(exp.period), lang)}
                         </span>
                       </div>
@@ -212,32 +212,32 @@ export function LeadershipVoiceSection({
                 <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-amber-100 text-amber-800">
                   <BookOpenText className="h-4 w-4" aria-hidden="true" />
                 </span>
-                <h3 className="text-base font-bold text-slate-950 sm:text-lg">
+                <h3 className="text-base font-semibold text-slate-950 sm:text-lg">
                   {t("Riset, Cerita Data & Advokasi AI", "Stories & Public Voice")}
                 </h3>
               </div>
 
-              <div className="glass-card divide-y divide-slate-200/80 rounded-3xl p-2">
+              <div className="glass-card divide-y divide-slate-200/80 rounded-2xl p-2">
                 {webPublications.map((pub) => (
                   <article key={pub.id} className="p-4">
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <span
-                        className={`rounded-full border px-2.5 py-0.5 text-xs font-semibold ${CATEGORY_BADGE_STYLE[pub.category]}`}
+                        className={`rounded-lg border px-2.5 py-0.5 text-xs font-medium ${CATEGORY_BADGE_STYLE[pub.category]}`}
                       >
                         {localizePublicationCategory(pub.category, lang)}
                       </span>
-                      <span className="font-mono text-xs font-medium text-slate-600">
+                      <span className="font-mono text-xs text-slate-500 tabular-nums">
                         {localizePeriod(pub.date, lang)}
                       </span>
                     </div>
 
-                    <h4 className="mt-2.5 text-sm font-bold leading-snug text-slate-950 sm:text-base">
+                    <h4 className="mt-2.5 text-sm font-semibold leading-snug text-slate-950 sm:text-base">
                       {pick(pub.title)}
                     </h4>
-                    <p className="mt-1 text-xs font-semibold text-slate-600">
+                    <p className="mt-1 text-xs font-medium text-slate-600">
                       {pub.publisher}
                     </p>
-                    <p className="mt-1.5 text-xs leading-relaxed text-slate-700">
+                    <p className="mt-1.5 text-xs leading-relaxed text-slate-600">
                       {pick(pub.summary)}
                     </p>
 
@@ -246,7 +246,7 @@ export function LeadershipVoiceSection({
                         href={pub.linkUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="lando-trigger mt-3 inline-flex items-center gap-1 text-xs font-semibold text-blue-800 hover:text-blue-950"
+                        className="lando-trigger mt-3 inline-flex items-center gap-1 text-xs font-semibold text-[#1D4ED8] hover:text-slate-950"
                       >
                         <span className="lando-roll">
                           <span className="lando-roll-text">
@@ -256,9 +256,9 @@ export function LeadershipVoiceSection({
                         <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                       </a>
                     ) : (
-                      <p className="mt-2.5 inline-flex items-center gap-1.5 font-mono text-xs font-medium text-slate-600">
+                      <p className="mt-2.5 inline-flex items-center gap-1.5 font-mono text-xs text-slate-500">
                         <FileText
-                          className="h-3.5 w-3.5 text-slate-500"
+                          className="h-3.5 w-3.5 text-slate-400"
                           aria-hidden="true"
                         />
                         <span>
@@ -277,10 +277,10 @@ export function LeadershipVoiceSection({
             {/* Right Bottom: Verified Licenses & Certifications */}
             <ScrollReveal variant="fade-up" delay={180}>
               <div className="mb-4 flex items-center gap-2.5">
-                <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-blue-100 text-blue-800">
+                <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#eff6ff] text-[#1D4ED8]">
                   <Award className="h-4 w-4" aria-hidden="true" />
                 </span>
-                <h3 className="text-base font-bold text-slate-950 sm:text-lg">
+                <h3 className="text-base font-semibold text-slate-950 sm:text-lg">
                   {t(
                     "Lisensi & Sertifikasi Terverifikasi",
                     "Verified Licenses & Certifications"
@@ -288,28 +288,28 @@ export function LeadershipVoiceSection({
                 </h3>
               </div>
 
-              <div className="glass-card divide-y divide-slate-200/80 rounded-3xl p-2">
+              <div className="glass-card divide-y divide-slate-200/80 rounded-2xl p-2">
                 {webCertifications.map((cert) => (
                   <div key={cert.id} className="p-4">
                     <div className="flex items-start justify-between gap-3">
                       <div className="min-w-0 flex-1">
                         <div className="flex items-center gap-1.5">
                           <BadgeCheck
-                            className="h-4 w-4 shrink-0 text-blue-800"
+                            className="h-4 w-4 shrink-0 text-[#1D4ED8]"
                             aria-hidden="true"
                           />
-                          <h4 className="text-sm font-bold text-slate-950">
+                          <h4 className="text-sm font-semibold text-slate-950">
                             {pick(cert.name)}
                           </h4>
                         </div>
                         <p className="mt-1 text-xs font-medium text-slate-700">
                           {cert.issuer} ·{" "}
-                          <span className="font-mono text-slate-600">
+                          <span className="font-mono text-slate-500 tabular-nums">
                             {localizePeriod(cert.issueDate, lang)}
                           </span>
                         </p>
                         {cert.credentialId && (
-                          <p className="mt-1 font-mono text-xs text-slate-600">
+                          <p className="mt-1 font-mono text-xs text-slate-500">
                             ID: {cert.credentialId}
                           </p>
                         )}
@@ -320,7 +320,7 @@ export function LeadershipVoiceSection({
                           href={cert.credentialUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="lando-trigger inline-flex shrink-0 items-center gap-1 rounded-full border border-slate-300 bg-white px-3 py-1.5 font-mono text-xs font-semibold text-slate-800 transition-colors hover:border-blue-300 hover:bg-blue-50/70 hover:text-blue-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900"
+                          className="lando-trigger inline-flex shrink-0 items-center gap-1 rounded-xl border border-slate-200 bg-white px-3 py-1.5 font-mono text-xs font-medium text-slate-800 transition-colors hover:border-slate-300 hover:bg-slate-50 hover:text-[#1D4ED8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8]"
                         >
                           <span className="lando-roll">
                             <span className="lando-roll-text">
@@ -336,7 +336,7 @@ export function LeadershipVoiceSection({
                       {cert.skillTags.map((tag) => (
                         <span
                           key={tag}
-                          className="rounded-lg bg-slate-100 px-2.5 py-0.5 font-mono text-xs font-medium text-slate-700"
+                          className="rounded-md bg-slate-100 px-2.5 py-0.5 font-mono text-xs text-slate-700"
                         >
                           {localizeSkillTag(tag, lang)}
                         </span>

@@ -181,10 +181,10 @@ export function ProcessSection() {
   return (
     <section
       id="process"
-      className="scroll-mt-28 mx-auto max-w-6xl px-4 py-12 sm:scroll-mt-32 sm:px-6 sm:py-16 lg:px-8"
+      className="scroll-mt-28 mx-auto max-w-6xl px-4 py-16 sm:scroll-mt-32 sm:px-6 sm:py-24 lg:px-8"
     >
       <ScrollReveal variant="fade-up" className="max-w-2xl">
-        <h2 className="text-2xl font-semibold tracking-[-0.025em] text-slate-950 sm:text-3xl">
+        <h2 className="text-3xl font-semibold tracking-[-0.02em] text-slate-950 sm:text-4xl">
           {t(
             "Alur Pemecahan Masalah Analitis & Kolaboratif",
             "Analytical & Collaborative Problem-Solving Flow"
@@ -194,7 +194,7 @@ export function ProcessSection() {
 
       <div
         ref={cardRef}
-        className="glass-card relative mt-8 overflow-hidden rounded-3xl p-6 sm:p-8"
+        className="glass-card relative mt-10 overflow-hidden rounded-2xl p-6 sm:p-8"
       >
         {/* Scroll-Synced Top Analytical Flow Line (Desktop) */}
         <div

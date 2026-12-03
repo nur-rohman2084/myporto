@@ -114,36 +114,36 @@ export function AboutSection({ profile }: AboutSectionProps) {
     <section
       id="about"
       ref={sectionRef}
-      className="aurora-band scroll-mt-28 border-y border-white/75 py-14 sm:scroll-mt-32 sm:py-20"
+      className="aurora-band scroll-mt-28 border-y border-slate-200/80 py-16 sm:scroll-mt-32 sm:py-24"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start">
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-start">
           {/* Left Column: Positioning Title + 3 Quick Metric Tiles */}
           <div className="lg:col-span-6">
             <ScrollReveal variant="fade-up" delay={0}>
-              <h2 className="text-2xl font-semibold tracking-[-0.025em] text-slate-950 sm:text-3xl">
+              <h2 className="text-3xl font-semibold tracking-[-0.02em] text-slate-950 sm:text-4xl">
                 {pick(profile.about_title)}
               </h2>
             </ScrollReveal>
 
-            <div className="mt-6 grid grid-cols-1 gap-3.5 sm:grid-cols-3">
+            <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-3">
               {QUICK_STATS_META.map((stat, idx) => (
                 <ScrollReveal
                   key={stat.key}
                   variant="fade-up"
                   delay={70 + idx * 85}
-                  className="glass-card rounded-2xl p-4"
+                  className="glass-card rounded-2xl p-5"
                 >
                   <p
                     ref={(el) => {
                       counterRefs.current[idx] = el;
                     }}
-                    className="font-mono text-2xl font-bold tracking-tight tabular-nums text-slate-950 sm:text-3xl"
+                    className="font-mono text-2xl font-semibold tracking-tight tabular-nums text-slate-950 sm:text-3xl"
                   >
                     {stat.target}
                     {stat.suffix}
                   </p>
-                  <p className="mt-1 text-xs font-semibold text-slate-800">
+                  <p className="mt-2 text-xs font-semibold text-slate-800">
                     {t(stat.labelId, stat.labelEn)}
                   </p>
                   <p className="mt-1 text-xs leading-snug text-slate-600">
@@ -156,13 +156,13 @@ export function AboutSection({ profile }: AboutSectionProps) {
 
           {/* Right Column: Narrative + Academic Credentials */}
           <ScrollReveal variant="fade-up" delay={140} className="lg:col-span-6">
-            <p className="text-sm leading-relaxed text-slate-700 sm:text-base">
+            <p className="text-base leading-relaxed text-slate-700 sm:text-[1.0625rem]">
               {pick(profile.about_narrative)}
             </p>
 
-            <div className="glass-card mt-6 rounded-2xl p-4 sm:p-5">
-              <div className="flex items-start gap-3.5">
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-slate-900 text-white shadow-2xs">
+            <div className="glass-card mt-8 rounded-2xl p-5 sm:p-6">
+              <div className="flex items-start gap-4">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-slate-900 text-white">
                   <GraduationCap className="h-5 w-5" aria-hidden="true" />
                 </span>
                 <div className="min-w-0 flex-1">
@@ -170,16 +170,16 @@ export function AboutSection({ profile }: AboutSectionProps) {
                     <h3 className="text-sm font-semibold text-slate-950 sm:text-base">
                       {pick(profile.education_uni)}
                     </h3>
-                    <span className="font-mono text-xs font-semibold text-blue-800">
+                    <span className="font-mono text-xs font-medium text-[#1D4ED8] tabular-nums">
                       {pick(profile.education_period)}
                     </span>
                   </div>
-                  <p className="mt-0.5 text-xs font-medium text-slate-700 sm:text-sm">
+                  <p className="mt-1 text-xs font-medium text-slate-700 sm:text-sm">
                     {pick(profile.education_major)}
                   </p>
-                  <div className="mt-3 flex flex-wrap items-baseline justify-between gap-2 border-t border-slate-200/80 pt-2.5 text-xs text-slate-600">
+                  <div className="mt-3 flex flex-wrap items-baseline justify-between gap-2 border-t border-slate-200/80 pt-3 text-xs text-slate-600">
                     <span>{pick(profile.education_hs)}</span>
-                    <span className="font-mono">{pick(profile.education_hs_period)}</span>
+                    <span className="font-mono tabular-nums">{pick(profile.education_hs_period)}</span>
                   </div>
                 </div>
               </div>

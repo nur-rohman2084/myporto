@@ -164,10 +164,10 @@ export function CaseStudyVisual({ slug }: CaseStudyVisualProps) {
     return (
       <div ref={rootRef} className="flex h-full w-full flex-col justify-between p-4">
         <div className="flex items-center justify-between gap-2">
-          <span className="rounded-full bg-white/95 px-2.5 py-0.5 font-mono text-xs font-semibold text-blue-800 shadow-2xs">
+          <span className="whitespace-nowrap rounded-lg bg-white/95 px-2.5 py-0.5 font-mono text-[11px] font-medium text-[#1D4ED8] shadow-2xs">
             Power BI · Star-Schema
           </span>
-          <span className="font-mono text-xs font-bold text-emerald-800">
+          <span className="whitespace-nowrap font-mono text-[11px] font-semibold text-[#047857]">
             SEO 4.46x ROAS
           </span>
         </div>

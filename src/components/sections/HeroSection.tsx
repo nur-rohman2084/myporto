@@ -456,10 +456,10 @@ export function HeroSection({ profile }: HeroSectionProps) {
                   <span className="tabular-nums">70+ {t("Peserta", "Attendees")}</span>
                 </span>
               </div>
-              <p className="mt-2 border-t border-slate-200/80 pt-2 font-mono text-xs text-slate-600 tabular-nums">
+              <p className="mt-2 whitespace-nowrap border-t border-slate-200/80 pt-2 font-mono text-[11px] text-slate-600 tabular-nums">
                 {t(
-                  "20+ Tim Lintas Divisi · 100+ Data",
-                  "20+ Cross-Div Staff · 100+ Audited"
+                  "20+ Tim Divisi · 100+ Data",
+                  "20+ Staff · 100+ Audited"
                 )}
               </p>
             </div>

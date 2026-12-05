@@ -250,9 +250,11 @@ export function CaseStudiesSection({
         {/* Modular 12-Column Bento Grid */}
         <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-12">
           {filteredStudies.map((study, idx) => {
-            const extraTech = study.techStack.slice(3);
             const isFlagship = idx === 0;
             const total = filteredStudies.length;
+            const isWideCard = (isFlagship && total !== 3) || (total === 6 && idx === 5);
+            const visibleTechCount = isWideCard ? 2 : 3;
+            const extraTech = study.techStack.slice(visibleTechCount);
 
             // Adaptive Bento spans: every row sums to 12 columns with zero trailing gaps
             let colSpanClass = "lg:col-span-4";
@@ -293,14 +295,14 @@ export function CaseStudiesSection({
               >
                 <article
                   className={`case-card glass-card glass-card-interactive group flex h-full flex-col overflow-hidden rounded-2xl ${
-                    isFlagship && total !== 3 ? "lg:grid lg:grid-cols-12" : ""
+                    isWideCard ? "lg:grid lg:grid-cols-12" : ""
                   }`}
                 >
                   {/* Analytical Preview Stage (Preserves CaseStudyVisual + Sheen + 1.04 Scale) */}
                   <div
                     className={`glass-inner-stage relative overflow-hidden border-slate-200/80 ${
-                      isFlagship && total !== 3
-                        ? "h-52 border-b lg:col-span-6 lg:h-full lg:min-h-[300px] lg:border-r lg:border-b-0"
+                      isWideCard
+                        ? "h-52 border-b lg:col-span-6 lg:h-full lg:min-h-[280px] lg:border-r lg:border-b-0"
                         : "h-48 w-full border-b"
                     }`}
                   >
@@ -316,7 +318,7 @@ export function CaseStudiesSection({
                   {/* Card Copy: Problem -> Approach -> Impact */}
                   <div
                     className={`flex flex-1 flex-col justify-between p-6 ${
-                      isFlagship && total !== 3 ? "lg:col-span-6" : ""
+                      isWideCard ? "lg:col-span-6" : ""
                     }`}
                   >
                     <div>
@@ -325,13 +327,13 @@ export function CaseStudiesSection({
                           {study.pillars.map((pillar) => (
                             <span
                               key={pillar}
-                              className={`rounded-lg px-2.5 py-0.5 text-xs font-medium ${PILLAR_CHIP_STYLE[pillar]}`}
+                              className={`rounded-lg px-2 py-0.5 text-[11px] font-medium ${PILLAR_CHIP_STYLE[pillar]}`}
                             >
                               {localizePillarName(pillar, lang)}
                             </span>
                           ))}
                         </div>
-                        <span className="font-mono text-xs text-slate-500 tabular-nums">
+                        <span className="whitespace-nowrap font-mono text-xs text-slate-500 tabular-nums">
                           {localizePeriod(study.period, lang)}
                         </span>
                       </div>
@@ -340,7 +342,7 @@ export function CaseStudiesSection({
                         {pick(study.title)}
                       </h3>
 
-                      {isFlagship ? (
+                      {isWideCard ? (
                         <div className="mt-3 space-y-2 text-xs leading-relaxed text-slate-600 sm:text-sm">
                           <p className="line-clamp-2">
                             <span className="font-semibold text-slate-800">
@@ -364,10 +366,10 @@ export function CaseStudiesSection({
 
                     <div className="mt-5 border-t border-slate-200/80 pt-4">
                       <div className="flex flex-wrap gap-1.5">
-                        {study.techStack.slice(0, 3).map((tech) => (
+                        {study.techStack.slice(0, visibleTechCount).map((tech) => (
                           <span
                             key={tech}
-                            className="rounded-md bg-slate-100 px-2.5 py-0.5 font-mono text-xs text-slate-700"
+                            className="whitespace-nowrap rounded-md bg-slate-100 px-2 py-0.5 font-mono text-[11px] text-slate-700"
                           >
                             {tech}
                           </span>
@@ -375,7 +377,7 @@ export function CaseStudiesSection({
                         {extraTech.length > 0 && (
                           <span
                             title={extraTech.join(", ")}
-                            className="rounded-md bg-slate-100 px-2 py-0.5 font-mono text-xs text-slate-600"
+                            className="whitespace-nowrap rounded-md bg-slate-100 px-2 py-0.5 font-mono text-[11px] text-slate-600"
                           >
                             +{extraTech.length}
                           </span>

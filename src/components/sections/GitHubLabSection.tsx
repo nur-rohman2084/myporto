@@ -38,7 +38,7 @@ const BILINGUAL_REPO_COPY: Record<
       id: "Simulasi numerik PDE Reaksi–Difusi–Adveksi (RDA) 2D penyebaran kebakaran lahan gambut Kalimantan Tengah menggunakan data angin/kelembapan ERA5 & hotspot satelit VIIRS.",
       en: "Numerical 2D Reaction–Diffusion–Advection (RDA) PDE simulation for Central Kalimantan peatland fire spread using ERA5 wind/soil-moisture & VIIRS satellite hotspots.",
     },
-    stackLabel: "Jupyter Notebook · Python",
+    stackLabel: "Jupyter · Python",
   },
   "arsip1.0": {
     title: {
@@ -235,16 +235,16 @@ export function GitHubLabSection({ repos, githubUrl }: GitHubLabSectionProps) {
               </div>
 
               <div className="mt-6 border-t border-slate-200/80 pt-4">
-                <div className="flex items-center justify-between text-xs text-slate-600">
-                  <span className="inline-flex items-center gap-1.5 font-mono font-medium text-slate-800">
+                <div className="flex items-center justify-between gap-2 text-[11px] text-slate-600">
+                  <span className="inline-flex items-center gap-1.5 whitespace-nowrap font-mono font-medium text-slate-800">
                     <span
                       aria-hidden="true"
-                      className="h-2.5 w-2.5 rounded-full"
+                      className="h-2.5 w-2.5 shrink-0 rounded-full"
                       style={{ backgroundColor: dotColor }}
                     />
                     <span>{displayLanguage}</span>
                   </span>
-                  <span className="font-mono text-xs text-slate-500 tabular-nums">
+                  <span className="whitespace-nowrap font-mono text-[11px] text-slate-500 tabular-nums">
                     {t("Diperbarui", "Updated")}{" "}
                     {formatShortDate(repo.updatedAt, lang)}
                   </span>

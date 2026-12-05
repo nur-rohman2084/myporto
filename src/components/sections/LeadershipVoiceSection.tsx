@@ -204,9 +204,9 @@ export function LeadershipVoiceSection({
             )}
           </div>
 
-          {/* Right Column (5/12): Stories/Publications + Verified Certifications */}
-          <div className="flex flex-col gap-8 lg:col-span-5">
-            {/* Right Top: Stories & Publications (Clean Editorial List Container) */}
+          {/* Right Column (5/12): Stories/Publications */}
+          <div className="lg:col-span-5">
+            {/* Stories & Publications (Clean Editorial List Container) */}
             <ScrollReveal variant="fade-up" delay={100}>
               <div className="mb-4 flex items-center gap-2.5">
                 <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-amber-100 text-amber-800">
@@ -273,81 +273,89 @@ export function LeadershipVoiceSection({
                 ))}
               </div>
             </ScrollReveal>
-
-            {/* Right Bottom: Verified Licenses & Certifications */}
-            <ScrollReveal variant="fade-up" delay={180}>
-              <div className="mb-4 flex items-center gap-2.5">
-                <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#eff6ff] text-[#1D4ED8]">
-                  <Award className="h-4 w-4" aria-hidden="true" />
-                </span>
-                <h3 className="text-base font-semibold text-slate-950 sm:text-lg">
-                  {t(
-                    "Lisensi & Sertifikasi Terverifikasi",
-                    "Verified Licenses & Certifications"
-                  )}
-                </h3>
-              </div>
-
-              <div className="glass-card divide-y divide-slate-200/80 rounded-2xl p-2">
-                {webCertifications.map((cert) => (
-                  <div key={cert.id} className="p-4">
-                    <div className="flex items-start justify-between gap-3">
-                      <div className="min-w-0 flex-1">
-                        <div className="flex items-center gap-1.5">
-                          <BadgeCheck
-                            className="h-4 w-4 shrink-0 text-[#1D4ED8]"
-                            aria-hidden="true"
-                          />
-                          <h4 className="text-sm font-semibold text-slate-950">
-                            {pick(cert.name)}
-                          </h4>
-                        </div>
-                        <p className="mt-1 text-xs font-medium text-slate-700">
-                          {cert.issuer} ·{" "}
-                          <span className="font-mono text-slate-500 tabular-nums">
-                            {localizePeriod(cert.issueDate, lang)}
-                          </span>
-                        </p>
-                        {cert.credentialId && (
-                          <p className="mt-1 font-mono text-xs text-slate-500">
-                            ID: {cert.credentialId}
-                          </p>
-                        )}
-                      </div>
-
-                      {cert.credentialUrl && (
-                        <a
-                          href={cert.credentialUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="lando-trigger inline-flex shrink-0 items-center gap-1 rounded-xl border border-slate-200 bg-white px-3 py-1.5 font-mono text-xs font-medium text-slate-800 transition-colors hover:border-slate-300 hover:bg-slate-50 hover:text-[#1D4ED8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8]"
-                        >
-                          <span className="lando-roll">
-                            <span className="lando-roll-text">
-                              {t("Verifikasi", "Verify")}
-                            </span>
-                          </span>
-                          <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
-                        </a>
-                      )}
-                    </div>
-
-                    <div className="mt-2.5 flex flex-wrap gap-1.5">
-                      {cert.skillTags.map((tag) => (
-                        <span
-                          key={tag}
-                          className="rounded-md bg-slate-100 px-2.5 py-0.5 font-mono text-xs text-slate-700"
-                        >
-                          {localizeSkillTag(tag, lang)}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </ScrollReveal>
           </div>
         </div>
+
+        {/* Full-Width 2-Column Bento Row: Verified Licenses & Certifications */}
+        <ScrollReveal variant="fade-up" delay={140} className="mt-10">
+          <div className="mb-4 flex items-center justify-between gap-2.5">
+            <div className="flex items-center gap-2.5">
+              <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#eff6ff] text-[#1D4ED8]">
+                <Award className="h-4 w-4" aria-hidden="true" />
+              </span>
+              <h3 className="text-base font-semibold text-slate-950 sm:text-lg">
+                {t(
+                  "Lisensi & Sertifikasi Terverifikasi",
+                  "Verified Licenses & Certifications"
+                )}
+              </h3>
+            </div>
+            <span className="font-mono text-xs text-slate-500 tabular-nums">
+              {webCertifications.length} {t("Terverifikasi", "Verified")}
+            </span>
+          </div>
+
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+            {webCertifications.map((cert) => (
+              <div
+                key={cert.id}
+                className="glass-card flex flex-col justify-between rounded-2xl p-5"
+              >
+                <div className="flex items-start justify-between gap-3">
+                  <div className="min-w-0 flex-1">
+                    <div className="flex items-center gap-1.5">
+                      <BadgeCheck
+                        className="h-4 w-4 shrink-0 text-[#1D4ED8]"
+                        aria-hidden="true"
+                      />
+                      <h4 className="text-sm font-semibold text-slate-950 sm:text-base">
+                        {pick(cert.name)}
+                      </h4>
+                    </div>
+                    <p className="mt-1 text-xs font-medium text-slate-700">
+                      {cert.issuer} ·{" "}
+                      <span className="font-mono text-slate-500 tabular-nums">
+                        {localizePeriod(cert.issueDate, lang)}
+                      </span>
+                    </p>
+                    {cert.credentialId && (
+                      <p className="mt-1 font-mono text-xs text-slate-500">
+                        ID: {cert.credentialId}
+                      </p>
+                    )}
+                  </div>
+
+                  {cert.credentialUrl && (
+                    <a
+                      href={cert.credentialUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="lando-trigger inline-flex shrink-0 items-center gap-1 rounded-xl border border-slate-200 bg-white px-3 py-1.5 font-mono text-xs font-medium text-slate-800 transition-colors hover:border-slate-300 hover:bg-slate-50 hover:text-[#1D4ED8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8]"
+                    >
+                      <span className="lando-roll">
+                        <span className="lando-roll-text">
+                          {t("Verifikasi", "Verify")}
+                        </span>
+                      </span>
+                      <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
+                    </a>
+                  )}
+                </div>
+
+                <div className="mt-3 flex flex-wrap gap-1.5 border-t border-slate-200/70 pt-3">
+                  {cert.skillTags.map((tag) => (
+                    <span
+                      key={tag}
+                      className="rounded-md bg-slate-100 px-2.5 py-0.5 font-mono text-xs text-slate-700"
+                    >
+                      {localizeSkillTag(tag, lang)}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        </ScrollReveal>
       </div>
     </section>
   );

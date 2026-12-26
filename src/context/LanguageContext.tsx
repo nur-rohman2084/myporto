@@ -79,8 +79,8 @@ export function LanguageProvider({
     document.documentElement.lang = lang;
     document.title =
       lang === "id"
-        ? "Mohamad Nur Rohman — Pemimpin Analitis & Pencerita Data"
-        : "Mohamad Nur Rohman — Analytical Leader & Data Storyteller";
+        ? "Mohamad Nur Rohman | Pemimpin Analitis & Pencerita Data"
+        : "Mohamad Nur Rohman | Analytical Leader & Data Storyteller";
   }, [lang]);
 
   const setLang = useCallback((nextLang: Language) => {

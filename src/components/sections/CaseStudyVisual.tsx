@@ -349,7 +349,7 @@ export function CaseStudyVisual({ slug }: CaseStudyVisualProps) {
               <rect data-anim="clip-reveal" x="0" y="0" width="240" height="88" />
             </clipPath>
           </defs>
-          <rect x="16" y="10" width="208" height="68" rx="8" fill="#F8FAFC" />
+          <rect x="16" y="10" width="208" height="68" rx="8" fill="#F1F5F9" stroke="#CBD5E1" strokeWidth="1" />
           <ellipse data-anim="glow" cx="132" cy="45" rx="68" ry="28" fill={`url(#${glowId})`} />
           <ellipse
             clipPath={`url(#${contourClipId})`}
@@ -358,16 +358,16 @@ export function CaseStudyVisual({ slug }: CaseStudyVisualProps) {
             rx="38"
             ry="16"
             fill="none"
-            stroke="#C2410C"
-            strokeWidth="1.5"
+            stroke="#9A3412"
+            strokeWidth="1.75"
             strokeDasharray="3 2"
           />
           <g className="case-visual-wind">
-            <path data-anim="draw-path" d="M 38 60 L 62 50" stroke="#1D4ED8" strokeWidth="1.6" strokeLinecap="round" />
-            <path data-anim="draw-path" d="M 58 49 L 62 50 L 60 54" fill="none" stroke="#1D4ED8" strokeWidth="1.6" />
-            <path data-anim="draw-path" d="M 46 34 L 70 24" stroke="#1D4ED8" strokeWidth="1.6" strokeLinecap="round" />
-            <path data-anim="draw-path" d="M 66 23 L 70 24 L 68 28" fill="none" stroke="#1D4ED8" strokeWidth="1.6" />
-            <path data-anim="draw-path" d="M 172 58 L 196 48" stroke="#1D4ED8" strokeWidth="1.6" strokeLinecap="round" />
+            <path data-anim="draw-path" d="M 38 60 L 62 50" stroke="#1E40AF" strokeWidth="1.8" strokeLinecap="round" />
+            <path data-anim="draw-path" d="M 58 49 L 62 50 L 60 54" fill="none" stroke="#1E40AF" strokeWidth="1.8" />
+            <path data-anim="draw-path" d="M 46 34 L 70 24" stroke="#1E40AF" strokeWidth="1.8" strokeLinecap="round" />
+            <path data-anim="draw-path" d="M 66 23 L 70 24 L 68 28" fill="none" stroke="#1E40AF" strokeWidth="1.8" />
+            <path data-anim="draw-path" d="M 172 58 L 196 48" stroke="#1E40AF" strokeWidth="1.8" strokeLinecap="round" />
           </g>
         </svg>
         <div className="flex items-center justify-between text-xs text-slate-700">
@@ -437,7 +437,7 @@ export function CaseStudyVisual({ slug }: CaseStudyVisualProps) {
       </div>
       <svg
         viewBox="0 0 240 88"
-        className="my-2 h-22 w-full rounded-2xl bg-white/85 p-2"
+        className="my-2 min-h-24 w-full flex-1 rounded-2xl bg-white/85 p-2"
         aria-hidden="true"
       >
         <defs>

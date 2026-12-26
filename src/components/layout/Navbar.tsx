@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowUpRight, ChevronRight, Menu, X } from "lucide-react";
+import { ChevronRight, Menu, X } from "lucide-react";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useSmoothScroll } from "@/components/motion/SmoothScrollProvider";
 import { useLanguage } from "@/context/LanguageContext";
@@ -245,7 +245,6 @@ export function Navbar({ profile }: NavbarProps) {
                 {t("Hubungi Saya", "Let's Talk")}
               </span>
             </span>
-            <ArrowUpRight className="h-3.5 w-3.5 text-[#1D4ED8]" aria-hidden="true" />
           </a>
 
           <button
@@ -304,7 +303,6 @@ export function Navbar({ profile }: NavbarProps) {
               className="btn-aurora flex w-full items-center justify-center gap-1.5 rounded-full px-4 py-3 text-sm font-medium text-white"
             >
               <span>{t("Hubungi Saya", "Let's Talk")}</span>
-              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
             </a>
           </div>
         </div>

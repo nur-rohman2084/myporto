@@ -235,7 +235,7 @@ export function HeroSection({ profile }: HeroSectionProps) {
                 >
                   <span>{role}</span>
                   {index < targetRoleChips.length - 1 && (
-                    <span className="text-slate-400" aria-hidden="true">
+                    <span className="text-slate-500" aria-hidden="true">
                       ·
                     </span>
                   )}
@@ -277,12 +277,11 @@ export function HeroSection({ profile }: HeroSectionProps) {
                     {t("Jelajahi Studi Kasus", "Explore My Work")}
                   </span>
                 </span>
-                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
               </a>
 
               <a
                 href={`mailto:${profile.email}?subject=${encodeURIComponent(
-                  "Internship / Collaboration Inquiry — Mohamad Nur Rohman"
+                  "Internship / Collaboration Inquiry - Mohamad Nur Rohman"
                 )}`}
                 className="lando-trigger inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-5 py-3 text-sm font-medium text-slate-800 transition-[background-color,border-color,color] duration-200 hover:border-slate-300 hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8]"
               >
@@ -343,7 +342,7 @@ export function HeroSection({ profile }: HeroSectionProps) {
                   <span key={item} className="inline-flex items-center gap-3">
                     <span>{item}</span>
                     {idx < ecosystemBadges.length - 1 && (
-                      <span className="text-slate-400" aria-hidden="true">
+                      <span className="text-slate-500" aria-hidden="true">
                         ·
                       </span>
                     )}
@@ -374,7 +373,7 @@ export function HeroSection({ profile }: HeroSectionProps) {
                           <span className="transition-colors hover:text-[#1D4ED8]">
                             {item}
                           </span>
-                          <span className="text-slate-400" aria-hidden="true">
+                          <span className="text-slate-500" aria-hidden="true">
                             ·
                           </span>
                         </span>
@@ -403,7 +402,7 @@ export function HeroSection({ profile }: HeroSectionProps) {
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src="/images/rohman-portrait.webp"
-                  alt="Mohamad Nur Rohman — Mathematics Universitas Sebelas Maret, Google Student Ambassador, Head of Division Novo Club"
+                  alt="Mohamad Nur Rohman, Mathematics Universitas Sebelas Maret, Google Student Ambassador, Head of Division Novo Club"
                   width={450}
                   height={600}
                   fetchPriority="high"

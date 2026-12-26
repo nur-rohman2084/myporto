@@ -164,7 +164,7 @@ export function AtsCvDocument({
                     }}
                   >
                     <span>{pick(exp.role)}</span>
-                    <span className="font-normal"> — {exp.organization}</span>
+                    <span className="font-normal">, {exp.organization}</span>
                   </h3>
                   <span className="shrink-0 text-[8.5pt] font-semibold text-black">
                     {pick(exp.period)}
@@ -268,7 +268,7 @@ export function AtsCvDocument({
               {cvData.certifications.map((cert) => (
                 <li key={cert.id}>
                   <span className="font-semibold">{pick(cert.name)}</span>
-                  <span> — {cert.issuer}</span>
+                  <span>, {cert.issuer}</span>
                   <span> ({cert.issueDate})</span>
                   {cert.credentialId && (
                     <span className="text-[8.2pt]">

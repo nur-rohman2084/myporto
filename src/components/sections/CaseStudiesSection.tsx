@@ -211,7 +211,6 @@ export function CaseStudiesSection({
                 {t("Buka GitHub Lab", "GitHub Code Lab")}
               </span>
             </span>
-            <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
           </a>
         </ScrollReveal>
 
@@ -390,14 +389,13 @@ export function CaseStudiesSection({
                           lastTriggerRef.current = e.currentTarget;
                           setActiveStudy(study);
                         }}
-                        className="lando-trigger mt-4 inline-flex min-h-10 w-full cursor-pointer items-center justify-between rounded-xl bg-slate-900/[0.05] px-4 py-2.5 text-xs font-semibold text-slate-900 transition-colors hover:bg-slate-900 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8]"
+                        className="lando-trigger mt-4 inline-flex min-h-10 w-full cursor-pointer items-center justify-center rounded-xl bg-slate-900/[0.05] px-4 py-2.5 text-xs font-semibold text-slate-900 transition-colors hover:bg-slate-900 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8]"
                       >
                         <span className="lando-roll">
                           <span className="lando-roll-text">
                             {t("Bedah Studi Kasus Lengkap", "Read Full Case Study")}
                           </span>
                         </span>
-                        <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                       </button>
                     </div>
                   </div>

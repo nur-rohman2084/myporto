@@ -31,8 +31,8 @@ const BILINGUAL_REPO_COPY: Record<
 > = {
   "pemodelan-matematika": {
     title: {
-      id: "Pemodelan Matematika — Simulasi Karhutla RDA 2D",
-      en: "Mathematical Modeling — 2D RDA Peat-Fire Simulation",
+      id: "Pemodelan Matematika: Simulasi Karhutla RDA 2D",
+      en: "Mathematical Modeling: 2D RDA Peat-Fire Simulation",
     },
     desc: {
       id: "Simulasi numerik PDE Reaksi–Difusi–Adveksi (RDA) 2D penyebaran kebakaran lahan gambut Kalimantan Tengah menggunakan data angin/kelembapan ERA5 & hotspot satelit VIIRS.",
@@ -42,8 +42,8 @@ const BILINGUAL_REPO_COPY: Record<
   },
   "arsip1.0": {
     title: {
-      id: "Archive Academy — Platform EdTech Kearsipan Gamifikasi",
-      en: "Archive Academy — Gamified EdTech Platform",
+      id: "Archive Academy: Platform EdTech Kearsipan Gamifikasi",
+      en: "Archive Academy: Gamified EdTech Platform",
     },
     desc: {
       id: "Aplikasi web pembelajaran kearsipan bergamifikasi berbasis React, Express.js REST API, dan SQLite dengan peta interaktif 8 pos siswa serta dashboard analitik pengajar.",
@@ -53,8 +53,8 @@ const BILINGUAL_REPO_COPY: Record<
   },
   datsa: {
     title: {
-      id: "Datsa — Estimator Beban & Tarif Listrik Rumah Tangga ML",
-      en: "Datsa — Household Power & Tariff ML Estimator",
+      id: "Datsa: Estimator Beban & Tarif Listrik Rumah Tangga ML",
+      en: "Datsa: Household Power & Tariff ML Estimator",
     },
     desc: {
       id: "Aplikasi web regresi linier Python & Scikit-Learn untuk memprediksi beban konsumsi listrik rumah tangga serta klasifikasi golongan tarif berdasarkan profil perangkat.",

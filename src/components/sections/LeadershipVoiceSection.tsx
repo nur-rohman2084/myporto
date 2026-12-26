@@ -258,7 +258,7 @@ export function LeadershipVoiceSection({
                     ) : (
                       <p className="mt-2.5 inline-flex items-center gap-1.5 font-mono text-xs text-slate-500">
                         <FileText
-                          className="h-3.5 w-3.5 text-slate-400"
+                          className="h-3.5 w-3.5 text-slate-600"
                           aria-hidden="true"
                         />
                         <span>

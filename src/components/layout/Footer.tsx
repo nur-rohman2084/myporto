@@ -103,7 +103,7 @@ export function Footer({ profile }: FooterProps) {
               <div className="mt-4 flex flex-col gap-2.5">
                 <a
                   href={`mailto:${profile.email}?subject=${encodeURIComponent(
-                    "Internship / Collaboration Opportunity — Mohamad Nur Rohman"
+                    "Internship / Collaboration Opportunity - Mohamad Nur Rohman"
                   )}`}
                   className="btn-aurora lando-trigger inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-medium text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8]"
                 >
@@ -113,7 +113,6 @@ export function Footer({ profile }: FooterProps) {
                       {t("Kirim Email Sekarang", "Send Email Directly")}
                     </span>
                   </span>
-                  <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                 </a>
 
                 <div className="grid grid-cols-3 gap-2.5">
@@ -179,8 +178,8 @@ export function Footer({ profile }: FooterProps) {
           <p>
             © {new Date().getFullYear()} {pick(profile.full_name)}.{" "}
             {t(
-              "Dirancang dengan kejelasan analitis.",
-              "Built with analytical clarity."
+              "Portofolio & Studi Kasus",
+              "Portfolio & Case Studies"
             )}
           </p>
 

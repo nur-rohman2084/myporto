@@ -1,7 +1,6 @@
 "use client";
 
 import {
-  ArrowUpRight,
   Compass,
   GitBranch,
   LineChart,
@@ -70,7 +69,7 @@ const PILLARS_CONFIG: PillarMeta[] = [
     subtitleId: "Cara Berkolaborasi",
     subtitleEn: "How I Execute",
     summaryId:
-      "Menyelaraskan tim lintas fungsi—teknis, bisnis, redaksi, dan mitra eksternal—menjadi eksekusi yang solid.",
+      "Menyelaraskan tim lintas fungsi (teknis, bisnis, redaksi, dan mitra eksternal) menjadi eksekusi yang solid.",
     summaryEn:
       "Bridging technical, business, editorial, and external stakeholders to ship cohesive analytical products.",
     badgeBg: "#ECFEFF",
@@ -184,7 +183,7 @@ export function PillarsSection({ skills }: PillarsSectionProps) {
                     <span className="whitespace-nowrap rounded-lg bg-slate-100 px-2 py-1 font-mono text-[11px] font-medium text-slate-700">
                       {t(pillar.subtitleId, pillar.subtitleEn)}
                     </span>
-                    <span className="font-mono text-xs text-slate-400 tabular-nums">
+                    <span className="font-mono text-xs text-slate-600 tabular-nums">
                       {indexLabel}
                     </span>
                   </div>
@@ -227,7 +226,6 @@ export function PillarsSection({ skills }: PillarsSectionProps) {
                       )}
                     </span>
                   </span>
-                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                 </a>
               </div>
             </ScrollReveal>

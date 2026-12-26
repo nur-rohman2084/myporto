@@ -26,7 +26,7 @@ const jetbrainsMono = JetBrains_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: "Mohamad Nur Rohman — Analytical Leader & Data Storyteller",
+    default: "Mohamad Nur Rohman | Analytical Leader & Data Storyteller",
     template: "%s | Mohamad Nur Rohman",
   },
   description:
@@ -45,7 +45,7 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: "Mohamad Nur Rohman" }],
   openGraph: {
-    title: "Mohamad Nur Rohman — Analytical Leader & Data Storyteller",
+    title: "Mohamad Nur Rohman | Analytical Leader & Data Storyteller",
     description:
       "Menjembatani Logika Matematika, Data Storytelling, dan Kepemimpinan Kolaboratif untuk Memecahkan Masalah Nyata.",
     type: "website",

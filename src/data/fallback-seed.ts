@@ -49,18 +49,18 @@ export const FALLBACK_RAW_PROFILE_ROWS: RawProfileRow[] = [
   },
   {
     "key": "bio_short",
-    "value_id": "Mahasiswa S1 Matematika Universitas Sebelas Maret (UNS) yang memadukan pemodelan kuantitatif, analitik bisnis (Python, SQL, Power BI), dan jurnalisme riset. Terpilih sebagai Google Student Ambassador 2025 & Head of Division Novo Club Batch 4—memimpin 20+ staf lintas divisi dengan 90% kepuasan peserta.",
-    "value_en": "Mathematics undergraduate at Universitas Sebelas Maret (UNS) combining quantitative modeling, business analytics (Python, SQL, Power BI), and research journalism. Selected as a 2025 Google Student Ambassador & Head of Division at Novo Club Batch 4—leading 20+ cross-functional staff with 90% attendee satisfaction."
+    "value_id": "Mahasiswa S1 Matematika Universitas Sebelas Maret (UNS) yang memadukan pemodelan kuantitatif, analitik bisnis (Python, SQL, Power BI), dan jurnalisme riset. Terpilih sebagai Google Student Ambassador 2025 & Head of Division Novo Club Batch 4, memimpin 20+ staf lintas divisi dengan 90% kepuasan peserta.",
+    "value_en": "Mathematics undergraduate at Universitas Sebelas Maret (UNS) combining quantitative modeling, business analytics (Python, SQL, Power BI), and research journalism. Selected as a 2025 Google Student Ambassador & Head of Division at Novo Club Batch 4, leading 20+ cross-functional staff with 90% attendee satisfaction."
   },
   {
     "key": "about_title",
-    "value_id": "Berpikir Terstruktur dengan Logika, Bergerak Bersama Tim",
-    "value_en": "Thinking in Equations, Leading with Empathy"
+    "value_id": "Dari Model Matematika ke Eksekusi Tim",
+    "value_en": "From Mathematical Models to Team Execution"
   },
   {
     "key": "about_narrative",
-    "value_id": "Berangkat dari disiplin Matematika FMIPA UNS, saya terbiasa membedah persoalan kompleks ke dalam kerangka kuantitatif yang terukur—mulai dari arsitektur Star-Schema Power BI, klasterisasi machine learning, hingga simulasi persamaan diferensial parsial. Melalui peran di Google Student Ambassador, Novo Club by ParagonCorp, dan Redaksi Riset LPM Kentingan, saya menerjemahkan temuan analitis tersebut menjadi cerita data, strategi produk, dan eksekusi kolaboratif yang berdampak nyata.",
-    "value_en": "Rooted in Mathematics at Universitas Sebelas Maret, I break down ambiguous challenges into measurable quantitative frameworks—from Star-Schema Power BI models and machine learning clustering to partial differential equation simulations. Through leadership and editorial roles at Google Student Ambassadors, Novo Club by ParagonCorp, and LPM Kentingan Research Desk, I translate complex data into clear narratives, product strategies, and collaborative execution."
+    "value_id": "Berangkat dari disiplin Matematika FMIPA UNS, saya terbiasa membedah persoalan kompleks ke dalam kerangka kuantitatif yang terukur, mulai dari arsitektur Star-Schema Power BI, klasterisasi machine learning, hingga simulasi persamaan diferensial parsial. Melalui peran di Google Student Ambassador, Novo Club by ParagonCorp, dan Redaksi Riset LPM Kentingan, saya menerjemahkan temuan analitis tersebut menjadi cerita data, strategi produk, dan eksekusi kolaboratif yang berdampak nyata.",
+    "value_en": "Rooted in Mathematics at Universitas Sebelas Maret, I break down ambiguous challenges into measurable quantitative frameworks, from Star-Schema Power BI models and machine learning clustering to partial differential equation simulations. Through leadership and editorial roles at Google Student Ambassadors, Novo Club by ParagonCorp, and LPM Kentingan Research Desk, I translate complex data into clear narratives, product strategies, and collaborative execution."
   },
   {
     "key": "cv_summary_all",
@@ -124,8 +124,8 @@ export const FALLBACK_RAW_PROFILE_ROWS: RawProfileRow[] = [
   },
   {
     "key": "education_hs",
-    "value_id": "MAN 1 Tegal — Matematika dan Ilmu Pengetahuan Alam (MIPA)",
-    "value_en": "MAN 1 Tegal — Mathematics and Natural Sciences (MIPA)"
+    "value_id": "MAN 1 Tegal, Matematika dan Ilmu Pengetahuan Alam (MIPA)",
+    "value_en": "MAN 1 Tegal, Mathematics and Natural Sciences (MIPA)"
   },
   {
     "key": "education_hs_period",
@@ -312,8 +312,8 @@ const RAW_CASE_STUDIES = [
     "title_en": "Omnichannel Ad-Spend Efficiency & E-Commerce Conversion Funnel BI (VISBI 2026)",
     "pillars": "Math, Storytelling, Leadership",
     "period": "Jul 2026",
-    "my_role_id": "Analis Business Intelligence & Pencerita Data — merancang arsitektur data Star-Schema di Power BI, membangun metrik DAX evaluasi 8 kanal pemasaran, dan menyusun laporan rekomendasi realokasi anggaran tingkat eksekutif.",
-    "my_role_en": "Business Intelligence Analyst & Data Storyteller — architected the Star-Schema data model in Power BI, engineered DAX performance metrics across 8 marketing channels, and authored executive budget-reallocation recommendations.",
+    "my_role_id": "Analis Business Intelligence & Pencerita Data: merancang arsitektur data Star-Schema di Power BI, membangun metrik DAX evaluasi 8 kanal pemasaran, dan menyusun laporan rekomendasi realokasi anggaran tingkat eksekutif.",
+    "my_role_en": "Business Intelligence Analyst & Data Storyteller: architected the Star-Schema data model in Power BI, engineered DAX performance metrics across 8 marketing channels, and authored executive budget-reallocation recommendations.",
     "problem_id": "Perusahaan menghadapi pembengkakan biaya iklan digital hingga miliaran rupiah sepanjang tahun 2025 dengan total realisasi pendapatan Rp455,8 juta, disertai tingginya kehilangan calon pembeli pada alur perjalanan situs web.",
     "problem_en": "The business suffered multi-billion-rupiah digital ad overspending across 2025 against IDR 455.8M in realized revenue, compounded by severe customer drop-offs across its web purchase funnel.",
     "approach_id": "Mengintegrasikan tabel transaksi, anggaran, konten iklan (dim_ad_content), dan 26.000 log aktivitas pengguna (fact_web_events) ke dalam model Star-Schema Power BI untuk mengukur ROAS per kanal, konversi funnel 5 tahap, dan efektivitas teks Call-to-Action (CTA).",
@@ -338,8 +338,8 @@ const RAW_CASE_STUDIES = [
     "title_en": "Human Development Index (HDI) Welfare Clustering Across 38 Indonesian Provinces",
     "pillars": "Math, Storytelling, Teamwork",
     "period": "Des 2025",
-    "my_role_id": "Analis Data & Pengembang Dashboard (Proyek Kolaboratif 3 Mahasiswa Matematika UNS) — memimpin standarisasi dataset BPS 38 provinsi, pemodelan klaster K-Means, uji korelasi antar-indikator, serta perumusan rekomendasi kebijakan asimetris.",
-    "my_role_en": "Data Analyst & Dashboard Developer (3-Person Mathematics Team Project at UNS) — led BPS 38-province data standardization, K-Means clustering, cross-indicator correlation analysis, and asymmetric policy synthesis.",
+    "my_role_id": "Analis Data & Pengembang Dashboard (Proyek Kolaboratif 3 Mahasiswa Matematika UNS): memimpin standarisasi dataset BPS 38 provinsi, pemodelan klaster K-Means, uji korelasi antar-indikator, serta perumusan rekomendasi kebijakan asimetris.",
+    "my_role_en": "Data Analyst & Dashboard Developer (3-Person Mathematics Team Project at UNS): led BPS 38-province data standardization, K-Means clustering, cross-indicator correlation analysis, and asymmetric policy synthesis.",
     "problem_id": "Kebijakan pembangunan seragam belum efektif menjawab ketimpangan struktural Barat-Timur Indonesia, tercermin dari daya beli warga DKI Jakarta (Rp20,6 juta) yang mencapai 4x lipat Papua Pegunungan (Rp5,8 juta) dan jurang harapan hidup puluhan tahun.",
     "problem_en": "Uniform development policies fail to address Indonesia's stark regional disparities, where Jakarta's adjusted per-capita purchasing power (IDR 20.6M) is nearly 4x that of Highland Papua (IDR 5.8M) alongside multi-decade life-expectancy gaps.",
     "approach_id": "Menerapkan algoritma Unsupervised Machine Learning (K-Means Clustering) menggunakan Python (Scikit-Learn) atas 4 dimensi pembentuk IPM BPS 2025 pada 38 provinsi (Umur Harapan Hidup, Harapan Lama Sekolah, Rata-rata Lama Sekolah, dan Pengeluaran Per Kapita), lalu menyajikannya sebagai dashboard geospasial interaktif di Streamlit & Plotly.",
@@ -364,8 +364,8 @@ const RAW_CASE_STUDIES = [
     "title_en": "Real Analysis Structural Certification of Machine Learning Surrogates for Nonlinear Sensor Systems",
     "pillars": "Math, Teamwork, Storytelling",
     "period": "Nov 2026",
-    "my_role_id": "Penulis Pertama & Perumus Model Analitik (Tim Riset 3 Mahasiswa Matematika UNS) — merumuskan definisi formal Model Prediksi Tersertifikasi, membuktikan eksistensi ambang via Sifat Kelengkapan R & konvergensi Babilonia, serta menyusun Bagian 1–4 naskah ilmiah.",
-    "my_role_en": "First Author & Lead Analytical Modeler (3-Person UNS Mathematics Research Team) — formulated the Certified Predictive Model definition, proved alarm-threshold existence via Completeness of R and Babylonian quadratic convergence, and authored Sections 1–4.",
+    "my_role_id": "Penulis Pertama & Perumus Model Analitik (Tim Riset 3 Mahasiswa Matematika UNS): merumuskan definisi formal Model Prediksi Tersertifikasi, membuktikan eksistensi ambang via Sifat Kelengkapan R & konvergensi Babilonia, serta menyusun Bagian 1–4 naskah ilmiah.",
+    "my_role_en": "First Author & Lead Analytical Modeler (3-Person UNS Mathematics Research Team): formulated the Certified Predictive Model definition, proved alarm-threshold existence via Completeness of R and Babylonian quadratic convergence, and authored Sections 1–4.",
     "problem_id": "Pemilihan model Machine Learning untuk kalibrasi sensor kritis yang hanya mengandalkan RMSE/MAE kecil berisiko meloloskan model dengan osilasi turunan palsu, pergeseran titik jenuh maksimum, atau keterlambatan aktivasi peringatan dini (false negative).",
     "problem_en": "Selecting Machine Learning surrogate models for safety-critical sensors solely by low test RMSE/MAE risks deploying models that violate physical monotonicity, mislocate saturation peaks, or trigger delayed alarm thresholds.",
     "approach_id": "Membangun kerangka sertifikasi matematis berbasis Analisis Real (Kekontinuan Seragam Lipschitz, Teorema Rolle & Nilai Rata-rata, batas konkavitas kuat) dan mengujinya melalui simulasi Monte Carlo 600 replikasi terhadap 9 model regresi ML (Polinomial, Spline Kubik, k-NN, Decision Tree) menggunakan uji Wilcoxon berpasangan dan korelasi Kendall.",
@@ -390,8 +390,8 @@ const RAW_CASE_STUDIES = [
     "title_en": "2D Reaction–Diffusion–Advection (RDA) Numerical Modeling of Central Kalimantan Peat Fires",
     "pillars": "Math, Storytelling",
     "period": "Nov 2026",
-    "my_role_id": "Pemodel Matematika & Komputasi Geospasial — mengimplementasikan solver beda hingga (finite difference) 2D di Python, memproses data satelit meteorologi ERA5 & hotspot VIIRS NOAA-20, serta menyusun audit konsistensi kalibrasi parameter.",
-    "my_role_en": "Mathematical & Geospatial Modeler — implemented the 2D finite-difference PDE solver in Python, processed ERA5 meteorological reanalysis and VIIRS NOAA-20 hotspot datasets, and conducted parameter-calibration consistency audits.",
+    "my_role_id": "Pemodel Matematika & Komputasi Geospasial: mengimplementasikan solver beda hingga (finite difference) 2D di Python, memproses data satelit meteorologi ERA5 & hotspot VIIRS NOAA-20, serta menyusun audit konsistensi kalibrasi parameter.",
+    "my_role_en": "Mathematical & Geospatial Modeler: implemented the 2D finite-difference PDE solver in Python, processed ERA5 meteorological reanalysis and VIIRS NOAA-20 hotspot datasets, and conducted parameter-calibration consistency audits.",
     "problem_id": "Dinamika penyebaran api di lahan gambut Kalimantan Tengah dikendalikan secara simultan oleh transpor angin, difusi panas lokal, dan kelembapan tanah, sehingga membutuhkan pemodelan numerik berbasis fisika untuk mengestimasi area berisiko secara spasial.",
     "problem_en": "Peatland fire propagation in Central Kalimantan is jointly driven by atmospheric wind advection, thermal diffusion, and soil moisture, requiring physics-based spatial PDE modeling to evaluate spread dynamics accurately.",
     "approach_id": "Menyelesaikan Persamaan Diferensial Parsial Reaksi–Difusi–Adveksi (RDA) menggunakan skema Finite Difference (Euler eksplisit, adveksi upwind, dan difusi beda pusat) pada grid 0,03 derajat selama 720 langkah jam (1–30 September) dengan input angin ERA5 u100/v100, kelembapan tanah swvl1, dan validasi observasi hotspot VIIRS NOAA-20.",
@@ -412,12 +412,12 @@ const RAW_CASE_STUDIES = [
   },
   {
     "slug": "saku-sehat-gojek-case",
-    "title_id": "Saku Sehat — Perancangan Produk (PRD) & Studi Kasus Bisnis Fintech Kesehatan Finansial Muda",
-    "title_en": "Saku Sehat — Product Requirements (PRD) & Freemium Business Case for Youth Financial Wellness",
+    "title_id": "Saku Sehat: Perancangan Produk (PRD) & Studi Kasus Bisnis Fintech Kesehatan Finansial Muda",
+    "title_en": "Saku Sehat: Product Requirements (PRD) & Freemium Business Case for Youth Financial Wellness",
     "pillars": "Storytelling, Leadership, Teamwork",
     "period": "Apr 2026",
-    "my_role_id": "Perancang Strategi Produk & Riset Pengguna (Proyek Tim Kolaboratif Inovasi Digital) — memetakan perilaku finansial mahasiswa kos & first jobber, merancang alur fitur preventif CekDulu AI & Cicilan Waras, serta menyusun model bisnis freemium-B2B.",
-    "my_role_en": "Product Strategist & User Researcher (Collaborative Digital Innovation Team Project) — mapped student and first-jobber financial pain points, designed CekDulu AI & Cicilan Waras preventive workflows, and structured the ethical freemium-B2B business model.",
+    "my_role_id": "Perancang Strategi Produk & Riset Pengguna (Proyek Tim Kolaboratif Inovasi Digital): memetakan perilaku finansial mahasiswa kos & first jobber, merancang alur fitur preventif CekDulu AI & Cicilan Waras, serta menyusun model bisnis freemium-B2B.",
+    "my_role_en": "Product Strategist & User Researcher (Collaborative Digital Innovation Team Project): mapped student and first-jobber financial pain points, designed CekDulu AI & Cicilan Waras preventive workflows, and structured the ethical freemium-B2B business model.",
     "problem_id": "Kelompok usia muda (19–34 tahun) menyumbang 48,65% kredit macet pinjaman daring nasional akibat belanja impulsif dan ketiadaan alat bantu hitung yang menguji keamanan arus kas sebelum pengguna mengambil cicilan atau paylater.",
     "problem_en": "Young adults (ages 19–34) account for 48.65% of non-performing online loans nationally due to impulsive spending and passive expense trackers that record transactions only after cash flow is already compromised.",
     "approach_id": "Menyusun Product Requirements Document (PRD), empathy map, ekosistem 9 fitur preventif (CekDulu AI, Sisa Aman, Cicilan Waras, Mode Tanggal Tua), roadmap peluncuran MVP 12 bulan, serta skema monetisasi freemium (Rp9.000–Rp29.000/bulan) dan kemitraan literasi B2B kampus/korporasi.",
@@ -442,8 +442,8 @@ const RAW_CASE_STUDIES = [
     "title_en": "PDE, Fourier Series & Machine Learning Surrogate Modeling for Smart Thermal Plates",
     "pillars": "Math, Teamwork",
     "period": "Jun 2026",
-    "my_role_id": "Anggota Tim Pemodelan Matematika & Simulasi Python (Team-Based Project FMIPA UNS) — berkontribusi pada penurunan solusi analitik deret Fourier & metode karakteristik, simulasi numerik distribusi panas, dan evaluasi akurasi model surrogate ML.",
-    "my_role_en": "Mathematical Modeling & Python Simulation Team Member (FMIPA UNS Team-Based Project) — contributed to analytical Fourier series and method-of-characteristics derivations, numerical heat-transfer simulations, and ML surrogate benchmarking.",
+    "my_role_id": "Anggota Tim Pemodelan Matematika & Simulasi Python (Team-Based Project FMIPA UNS): berkontribusi pada penurunan solusi analitik deret Fourier & metode karakteristik, simulasi numerik distribusi panas, dan evaluasi akurasi model surrogate ML.",
+    "my_role_en": "Mathematical Modeling & Python Simulation Team Member (FMIPA UNS Team-Based Project): contributed to analytical Fourier series and method-of-characteristics derivations, numerical heat-transfer simulations, and ML surrogate benchmarking.",
     "problem_id": "Densitas daya tinggi pada prosesor modern memicu distribusi panas tak seragam, getaran ekspansi termal, hingga risiko thermal runaway yang memerlukan prediksi lokasi hotspot cepat dan akurat.",
     "problem_en": "High power density in modern processors creates non-uniform heat flux, thermo-mechanical resonance, and thermal-runaway risks requiring rapid, accurate hotspot localization.",
     "approach_id": "Mengombinasikan ekspansi deret Fourier sinus, persamaan transport & relaksasi termal (Sturm–Liouville), persamaan Laplace 2D steady-state, dan simulasi blow-up nonlinier di Python untuk melatih model Machine Learning prediktif.",
@@ -844,8 +844,8 @@ export function buildPortfolioProfile(rows: RawProfileRow[]): PortfolioProfile {
     bio_short: pick("bio_short"),
     about_title: pick(
       "about_title",
-      "Berpikir Terstruktur dengan Logika, Bergerak Bersama Tim",
-      "Thinking in Equations, Leading with Empathy"
+      "Dari Model Matematika ke Eksekusi Tim",
+      "From Mathematical Models to Team Execution"
     ),
     about_narrative: pick("about_narrative"),
     cv_summary_all: pick("cv_summary_all"),
@@ -874,8 +874,8 @@ export function buildPortfolioProfile(rows: RawProfileRow[]): PortfolioProfile {
     education_uni: pick("education_uni", "Universitas Sebelas Maret (UNS)"),
     education_major: pick(
       "education_major",
-      "Sarjana Matematika (S1) — FMIPA",
-      "Bachelor of Science in Mathematics — FMIPA"
+      "Sarjana Matematika (S1), FMIPA",
+      "Bachelor of Science in Mathematics, FMIPA"
     ),
     education_period: pick(
       "education_period",
@@ -884,8 +884,8 @@ export function buildPortfolioProfile(rows: RawProfileRow[]): PortfolioProfile {
     ),
     education_hs: pick(
       "education_hs",
-      "MAN 1 Tegal — Matematika dan Ilmu Pengetahuan Alam (MIPA)",
-      "MAN 1 Tegal — Mathematics and Natural Sciences (MIPA)"
+      "MAN 1 Tegal, Matematika dan Ilmu Pengetahuan Alam (MIPA)",
+      "MAN 1 Tegal, Mathematics and Natural Sciences (MIPA)"
     ),
     education_hs_period: pick(
       "education_hs_period",
@@ -925,7 +925,7 @@ export const FALLBACK_GITHUB_REPOS: GitHubLabRepo[] = [
   {
     "id": 1001,
     "name": "pemodelan-matematika",
-    "displayTitle": "Pemodelan Matematika — Karhutla RDA 2D",
+    "displayTitle": "Pemodelan Matematika, Karhutla RDA 2D",
     "description": "Numerical 2D Reaction–Diffusion–Advection (RDA) PDE simulation for Central Kalimantan peatland fire spread using ERA5 wind/soil-moisture & VIIRS satellite hotspots.",
     "htmlUrl": "https://github.com/nur-rohman2084/pemodelan-matematika",
     "homepageUrl": null,
@@ -943,7 +943,7 @@ export const FALLBACK_GITHUB_REPOS: GitHubLabRepo[] = [
   {
     "id": 1002,
     "name": "arsip1.0",
-    "displayTitle": "Archive Academy — Gamified EdTech Platform",
+    "displayTitle": "Archive Academy, Gamified EdTech Platform",
     "description": "Full-stack gamified archiving learning platform built with React, Express.js REST API, and SQLite featuring an interactive 8-turret student map and teacher analytics dashboard.",
     "htmlUrl": "https://github.com/nur-rohman2084/arsip1.0",
     "homepageUrl": "https://folder-baru-git-main-mee-eb0b.vercel.app",
@@ -960,7 +960,7 @@ export const FALLBACK_GITHUB_REPOS: GitHubLabRepo[] = [
   {
     "id": 1003,
     "name": "datsa",
-    "displayTitle": "Datsa — Household Power & Tariff ML Estimator",
+    "displayTitle": "Datsa, Household Power & Tariff ML Estimator",
     "description": "Python & Scikit-Learn linear regression web application predicting household electrical load and tariff classification across appliance usage features.",
     "htmlUrl": "https://github.com/nur-rohman2084/datsa",
     "homepageUrl": null,
